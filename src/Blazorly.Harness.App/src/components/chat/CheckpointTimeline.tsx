@@ -15,6 +15,7 @@ const KIND_LABEL: Record<string, string> = {
   'pre-restore': 'safety',
 };
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::CheckpointTimeline
 export function CheckpointTimeline({ sessionId, running }: { sessionId: string; running: boolean }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -121,7 +122,7 @@ export function CheckpointTimeline({ sessionId, running }: { sessionId: string; 
             Full-workspace snapshots at turn boundaries — not just Git. Roll the files back or fork the chat from a checkpoint. Restoring always creates a safety checkpoint first.
           </p>
         </div>
-        <Button size="sm" variant="outline" disabled={creating} onClick={() => void handleCreate()}>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::CheckpointTimeline.button */ data-eval-moment="evm-1cx8y1s8vhb" size="sm" variant="outline" disabled={creating} onClick={() => void handleCreate()}>
           <Camera className="h-3.5 w-3.5" /> {creating ? 'Saving…' : 'Save checkpoint'}
         </Button>
       </div>
@@ -141,7 +142,7 @@ export function CheckpointTimeline({ sessionId, running }: { sessionId: string; 
             return (
               <div key={checkpoint.id} className="rounded-xl border border-neutral-200 bg-neutral-50/50">
                 <div className="flex flex-wrap items-center gap-2 px-3 py-2">
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::CheckpointTimeline.button-2 */
                     type="button"
                     className="flex min-w-0 flex-1 items-center gap-2 text-left"
                     onClick={() => void togglePreview(checkpoint)}
@@ -158,10 +159,10 @@ export function CheckpointTimeline({ sessionId, running }: { sessionId: string; 
                     {checkpoint.fileCount} files · {formatBytes(checkpoint.totalBytes)} · {new Date(checkpoint.createdAt).toLocaleTimeString()}
                   </span>
                   <div className="flex shrink-0 gap-1">
-                    <Button size="icon-sm" variant="ghost" title="Restore workspace to this checkpoint" disabled={busy} onClick={() => void handleRestore(checkpoint)}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::CheckpointTimeline.button-3 */ size="icon-sm" variant="ghost" title="Restore workspace to this checkpoint" disabled={busy} onClick={() => void handleRestore(checkpoint)}>
                       <RotateCcw className="h-3.5 w-3.5" />
                     </Button>
-                    <Button size="icon-sm" variant="ghost" title={checkpoint.canFork ? 'Fork chat from this checkpoint' : 'Checkpoint belongs to another chat or is before a completed turn'} disabled={busy || !checkpoint.canFork} onClick={() => void handleFork(checkpoint)}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::CheckpointTimeline.button-4 */ size="icon-sm" variant="ghost" title={checkpoint.canFork ? 'Fork chat from this checkpoint' : 'Checkpoint belongs to another chat or is before a completed turn'} disabled={busy || !checkpoint.canFork} onClick={() => void handleFork(checkpoint)}>
                       <GitFork className="h-3.5 w-3.5" />
                     </Button>
                   </div>
@@ -188,6 +189,7 @@ export function CheckpointTimeline({ sessionId, running }: { sessionId: string; 
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/CheckpointTimeline::DeltaColumn
 function DeltaColumn({ title, count, items, tone }: { title: string; count: number; items: string[]; tone: 'emerald' | 'amber' | 'rose' }) {
   return (
     <div>

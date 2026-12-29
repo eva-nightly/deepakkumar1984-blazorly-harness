@@ -64,6 +64,7 @@ function innerConsumesUpScroll(target: EventTarget | null, root: HTMLElement): b
   return false;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::MessageList
 export function MessageList({
   nodes,
   hiddenCount,
@@ -282,7 +283,7 @@ export function MessageList({
 
   return (
     <div className="relative min-h-0 flex-1 overflow-hidden bg-white">
-      <div
+      <div /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::MessageList.div */
         ref={scrollRef}
         onScroll={handleScroll}
         onWheel={handleWheel}
@@ -299,7 +300,7 @@ export function MessageList({
         <div ref={contentRef} className="mx-auto w-full max-w-[76ch] space-y-2.5">
           {hiddenCount > 0 && (
             <div className="flex justify-center pb-2">
-              <DepthOutlineButton size="xs" onClick={onLoadEarlier}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::MessageList.depthoutlinebutton */ size="xs" onClick={onLoadEarlier}>
                 Load earlier ({hiddenCount} more)
               </DepthOutlineButton>
             </div>
@@ -325,14 +326,14 @@ export function MessageList({
           )}
 
           {nodes.map((node) => (
-            <TranscriptRow key={node.key} node={node} onForkAt={onForkAt} />
+            <TranscriptRow /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::MessageList.transcriptrow */ key={node.key} node={node} onForkAt={onForkAt} />
           ))}
         </div>
       </div>
 
       {showJump && (
         <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2">
-          <SoftPillButton
+          <SoftPillButton /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::MessageList.softpillbutton */
             size="xs"
             variant="light"
             onClick={jumpToBottom}
@@ -347,16 +348,18 @@ export function MessageList({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::TranscriptRow
 function TranscriptRow({ node, onForkAt }: { node: ConversationNode; onForkAt?: (seq: number) => void }) {
   if (node.kind === 'user') return <UserRow node={node} />;
   if (node.kind === 'assistant') return <AssistantRow node={node} />;
   if (node.kind === 'tool') return <ToolCard node={node} />;
   if (node.kind === 'command') return <CommandRow node={node} />;
-  if (node.kind === 'turn-ok') return <TurnOkRow node={node} onForkAt={onForkAt} />;
+  if (node.kind === 'turn-ok') return <TurnOkRow /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::TranscriptRow.turnokrow */ node={node} onForkAt={onForkAt} />;
   if (node.kind === 'turn-end') return <TurnEndRow node={node} />;
   return null;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::UserRow
 function UserRow({ node }: { node: ConversationNode }) {
   const blocks = node.message?.content ?? [];
   const textParts = blocks.filter((b): b is Extract<ContentBlock, { type: 'text' }> => b.type === 'text');
@@ -369,7 +372,7 @@ function UserRow({ node }: { node: ConversationNode }) {
         {images.length > 0 && (
           <div className="mb-2 flex flex-wrap gap-2">
             {images.map((img) => (
-              <a
+              <a /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::UserRow.link */
                 key={img.attachmentId}
                 href={`/api/session.attachment?id=${encodeURIComponent(img.attachmentId)}`}
                 target="_blank"
@@ -391,6 +394,7 @@ function UserRow({ node }: { node: ConversationNode }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::AssistantRow
 function AssistantRow({ node }: { node: ConversationNode }) {
   const blocks = node.blocks ?? [];
   const streaming = node.stepStatus === 'streaming' || node.stepStatus === 'thinking';
@@ -455,6 +459,7 @@ function AssistantRow({ node }: { node: ConversationNode }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::ReasoningBlockView
 function ReasoningBlockView({
   text,
   active,
@@ -494,7 +499,7 @@ function ReasoningBlockView({
 
   return (
     <div className="flex max-h-[25dvh] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50/70">
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::ReasoningBlockView.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -510,7 +515,7 @@ function ReasoningBlockView({
         )}
       </button>
       {open && (
-        <div
+        <div /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::ReasoningBlockView.div */
           ref={scrollRef}
           role="region"
           aria-label="Thought process details"
@@ -527,6 +532,7 @@ function ReasoningBlockView({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::BodyBlockView
 function BodyBlockView({ block, streaming }: { block: ContentBlock; streaming: boolean }) {
   if (block.type === 'text') {
     return <MarkdownView markdown={block.text} settled={!streaming} />;
@@ -545,6 +551,7 @@ function BodyBlockView({ block, streaming }: { block: ContentBlock; streaming: b
   return null;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::CommandRow
 function CommandRow({ node }: { node: ConversationNode }) {
   const isError = node.commandOk === false;
   return (
@@ -575,6 +582,7 @@ function CommandRow({ node }: { node: ConversationNode }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::TurnOkRow
 function TurnOkRow({ node, onForkAt }: { node: ConversationNode; onForkAt?: (seq: number) => void }) {
   const seqMatch = /^te-(\d+)$/.exec(node.key);
   const seq = seqMatch ? Number(seqMatch[1]) : null;
@@ -587,7 +595,7 @@ function TurnOkRow({ node, onForkAt }: { node: ConversationNode; onForkAt?: (seq
         {node.tokensPerSecond != null && ` · ${formatTokenSpeed(node.tokensPerSecond)} tok/s`}
       </span>
       {seq !== null && onForkAt && (
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::TurnOkRow.button */
           type="button"
           onClick={() => onForkAt(seq)}
           title="Fork chat from this turn"
@@ -602,6 +610,7 @@ function TurnOkRow({ node, onForkAt }: { node: ConversationNode; onForkAt?: (seq
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MessageList::TurnEndRow
 function TurnEndRow({ node }: { node: ConversationNode }) {
   const reason = node.reason;
   const isUserStop = reason?.kind === 'aborted' && reason.cause === 'user';

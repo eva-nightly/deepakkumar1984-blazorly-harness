@@ -32,6 +32,7 @@ function extractText(blocks?: ContentBlock[] | null): string {
     .trim();
 }
 
+// @uxid mobile/src/screens/ChatsScreen::ChatsScreen
 export function ChatsScreen() {
   const {
     palette,
@@ -238,7 +239,7 @@ export function ChatsScreen() {
         {/* Workspace selector chips */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {workspaces.map((ws) => (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity */
               key={ws.id}
               onPress={() => setActiveWorkspace(ws.id)}
               style={[
@@ -262,7 +263,7 @@ export function ChatsScreen() {
           ))}
         </ScrollView>
 
-        <TouchableOpacity
+        <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-2 */
           onPress={() => void handleNewChat()}
           style={[styles.newChatBtn, { backgroundColor: palette.primary }]}
         >
@@ -275,7 +276,7 @@ export function ChatsScreen() {
           </Text>
         ) : (
           sessions.map((s) => (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-3 */
               key={s.id}
               onPress={() => setActiveSession(s.id)}
               style={[styles.sessionCard, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -302,14 +303,14 @@ export function ChatsScreen() {
     >
       {/* Active Session Subheader */}
       <View style={[styles.subHeader, { backgroundColor: palette.surface, borderBottomColor: palette.border }]}>
-        <TouchableOpacity onPress={() => setActiveSession(null)} style={{ paddingVertical: 4, paddingRight: 10 }}>
+        <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-4 */ onPress={() => setActiveSession(null)} style={{ paddingVertical: 4, paddingRight: 10 }}>
           <Text style={{ color: palette.accent, fontWeight: '600', fontSize: 13 }}>← Chats</Text>
         </TouchableOpacity>
         <Text style={{ color: palette.text, fontWeight: '600', fontSize: 13, flex: 1 }} numberOfLines={1}>
           {snapshot?.title ?? 'Loading…'}
         </Text>
         {snapshot?.running && (
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-5 */
             onPress={() => void mobileApi.cancelSession(activeEnv, activeSessionId)}
             style={[styles.stopBtn, { borderColor: palette.danger }]}
           >
@@ -381,13 +382,13 @@ export function ChatsScreen() {
               </Text>
               {inter.reason && <Text style={{ color: palette.text, fontSize: 13 }}>{inter.reason}</Text>}
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 4 }}>
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-6 */
                   onPress={() => void handleApproval(inter.id, 'allowed')}
                   style={[styles.actionBtn, { backgroundColor: palette.success }]}
                 >
                   <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>Allow once</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-7 */
                   onPress={() => void handleApproval(inter.id, 'rejected')}
                   style={[styles.actionBtn, { backgroundColor: palette.danger }]}
                 >
@@ -410,7 +411,7 @@ export function ChatsScreen() {
                     {(q.options ?? []).map((opt) => {
                       const active = chosen.includes(opt.label);
                       return (
-                        <TouchableOpacity
+                        <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-8 */
                           key={opt.label}
                           onPress={() => toggleQuestionChoice(inter.id, q, opt.label)}
                           style={[
@@ -426,7 +427,7 @@ export function ChatsScreen() {
                       );
                     })}
                     {!!q.options?.length && (
-                      <TouchableOpacity
+                      <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-9 */
                         onPress={() => toggleQuestionOther(inter.id, q)}
                         style={[
                           styles.optionBtn,
@@ -440,7 +441,7 @@ export function ChatsScreen() {
                       </TouchableOpacity>
                     )}
                     {(!q.options?.length || otherActive) && (
-                      <TextInput
+                      <TextInput /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.textinput */
                         value={otherTexts[inter.id]?.[q.id] ?? ''}
                         onChangeText={(text) => setQuestionOtherText(inter.id, q.id, text)}
                         placeholder="Write your own answer…"
@@ -459,7 +460,7 @@ export function ChatsScreen() {
                   </View>
                 );
               })}
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-10 */
                 onPress={() => void submitQuestionInteraction(inter)}
                 style={[styles.actionBtn, { backgroundColor: palette.primary, alignSelf: 'flex-start' }]}
               >
@@ -472,7 +473,7 @@ export function ChatsScreen() {
 
       {/* Composer */}
       <View style={[styles.composer, { backgroundColor: palette.surface, borderTopColor: palette.border }]}>
-        <TextInput
+        <TextInput /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.textinput-2 */
           value={prompt}
           onChangeText={setPrompt}
           placeholder="Message agent…"
@@ -480,7 +481,7 @@ export function ChatsScreen() {
           multiline
           style={[styles.composerInput, { color: palette.text, backgroundColor: palette.card, borderColor: palette.border }]}
         />
-        <TouchableOpacity
+        <TouchableOpacity /* @uxid mobile/src/screens/ChatsScreen::ChatsScreen.touchableopacity-11 */
           disabled={sending || !prompt.trim()}
           onPress={() => void handleSend()}
           style={[styles.sendBtn, { backgroundColor: palette.primary, opacity: prompt.trim() ? 1 : 0.45 }]}

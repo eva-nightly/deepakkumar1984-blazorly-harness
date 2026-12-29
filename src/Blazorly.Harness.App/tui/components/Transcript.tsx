@@ -24,6 +24,7 @@ interface TranscriptProps {
  * snapshot/width and mount only the visible window, so history size no longer affects
  * typing latency.
  */
+// @uxid src/Blazorly.Harness.App/tui/components/Transcript::TranscriptView
 function TranscriptView({
   snapshot,
   workspaceRoot,

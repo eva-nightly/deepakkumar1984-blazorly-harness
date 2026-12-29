@@ -29,6 +29,7 @@ export type SwitchFieldInputProps = Readonly<
 };
 
 // Opensource UI — SwitchFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/switch-field-input::SwitchFieldInput
 export const SwitchFieldInput = forwardRef<
   HTMLButtonElement,
   SwitchFieldInputProps
@@ -89,7 +90,7 @@ export const SwitchFieldInput = forwardRef<
       className={cn('w-full font-sans', containerClassName)}
     >
       {name || required ? (
-        <input
+        <input /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/switch-field-input::SwitchFieldInput.checkbox */
           type="checkbox"
           name={name}
           value="on"
@@ -123,7 +124,7 @@ export const SwitchFieldInput = forwardRef<
           ) : null}
         </div>
 
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/switch-field-input::SwitchFieldInput.button */
           ref={ref}
           id={switchId}
           type="button"
@@ -162,7 +163,7 @@ export const SwitchFieldInput = forwardRef<
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+        <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/switch-field-input::SwitchFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
           {errorMessage}
         </p>
       ) : null}

@@ -70,6 +70,7 @@ interface UnifiedGroup {
   tools: UnifiedToolItem[];
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection
 export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesSectionProps) {
   const [subTab, setSubTab] = useState<CapSubTab>('capabilities');
   const [filter, setFilter] = useState('');
@@ -331,7 +332,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
           </p>
         </div>
 
-        <SegmentedToggleButton
+        <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.segmentedtogglebutton */
           aria-label="Capabilities sections"
           size="xs"
           value={subTab}
@@ -361,7 +362,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
         <div className="space-y-5">
           {/* Shared search + summary bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <SearchInput
+            <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.searchinput */
               compact
               containerClassName="min-w-[200px] max-w-xs flex-1"
               value={filter}
@@ -376,7 +377,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                 {enabledToolSet.size} / {allCatalogToolNames.length} tools
               </span>
               {missingLoadedCount > 0 && (
-                <Button size="xs" variant="outline" onClick={enableAllLoaded}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.button */ size="xs" variant="outline" onClick={enableAllLoaded}>
                   <RotateCcw className="h-3 w-3" />
                   Enable all loaded
                 </Button>
@@ -405,9 +406,9 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                 Tools &amp; capability modules
               </span>
               {mcpModule && mcpServerTools.length > 0 && (
-                <label className="inline-flex cursor-pointer items-center gap-2 text-[0.6875rem] text-muted-foreground">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.label */ className="inline-flex cursor-pointer items-center gap-2 text-[0.6875rem] text-muted-foreground">
                   <span>MCP servers</span>
-                  <Switch
+                  <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.switch */
                     aria-label="Enable MCP servers"
                     checked={mcpEnabled && mcpServerTools.some((n) => enabledToolSet.has(n))}
                     onCheckedChange={(v) => toggleFeatureModule('mcp', v)}
@@ -437,8 +438,8 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                       className="flex flex-col justify-between rounded-xl border border-border bg-card p-3"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <label className="flex min-w-0 cursor-pointer items-start gap-2 select-none">
-                          <Checkbox
+                        <label /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.label-2 */ className="flex min-w-0 cursor-pointer items-start gap-2 select-none">
+                          <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.checkbox */
                             className="mt-0.5"
                             checked={allChecked ? true : someChecked ? 'indeterminate' : false}
                             onCheckedChange={(v) => toggleTools(names, v === true)}
@@ -485,7 +486,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                           }
 
                           return (
-                            <button
+                            <button /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.button-2 */
                               key={tool.name}
                               type="button"
                               onClick={() => toggleTools([tool.name], !on)}
@@ -527,7 +528,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                         </div>
                         <span className="block text-[0.6875rem] text-muted-foreground">{mcpModule.hint}</span>
                       </div>
-                      <Switch
+                      <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.switch-2 */
                         aria-label="Enable MCP servers"
                         checked={mcpEnabled}
                         onCheckedChange={(v) => toggleFeatureModule('mcp', v)}
@@ -580,9 +581,9 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                         <div className="flex items-center gap-2">
                           <span className="truncate text-xs font-medium text-foreground">{item.label}</span>
                           {item.key === 'autoPlan' && checked && (
-                            <label className="inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
+                            <label /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.label-3 */ className="inline-flex items-center gap-1 text-[0.6875rem] text-muted-foreground">
                               <span>≥</span>
-                              <input
+                              <input /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.number */
                                 type="number"
                                 min={0}
                                 max={100}
@@ -607,7 +608,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                           {gatedOff ? 'Requires exit_plan_mode (Plan mode) above' : item.hint}
                         </p>
                       </div>
-                      <Switch
+                      <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.switch-3 */
                         aria-label={item.label}
                         disabled={gatedOff}
                         checked={checked}
@@ -636,7 +637,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-muted-foreground">{webEnabled ? 'Enabled' : 'Disabled'}</span>
-                <Switch
+                <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.switch-4 */
                   aria-label="Enable web tools"
                   checked={webEnabled}
                   onCheckedChange={(v) => toggleFeatureModule('web', v)}
@@ -646,11 +647,11 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
 
             {webEnabled && (
               <>
-                <div role="radiogroup" aria-label="Web search provider" className="grid gap-2 sm:grid-cols-3">
+                <div /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.div */ role="radiogroup" aria-label="Web search provider" className="grid gap-2 sm:grid-cols-3">
                   {SEARCH_BACKENDS.map((opt) => {
                     const active = draft.webSearchBackend === opt.id;
                     return (
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.button-3 */
                         key={opt.id}
                         type="button"
                         role="radio"
@@ -680,7 +681,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                 </div>
 
                 {draft.webSearchBackend === 'tavily' && (
-                  <SecretKeyField
+                  <SecretKeyField /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.secretkeyfield */
                     id="tavily-api-key"
                     label="Tavily API key"
                     placeholder="tvly-…"
@@ -693,7 +694,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
                 )}
 
                 {draft.webSearchBackend === 'brave' && (
-                  <SecretKeyField
+                  <SecretKeyField /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::CapabilitiesSection.secretkeyfield-2 */
                     id="brave-api-key"
                     label="Brave API key"
                     placeholder="BSA…"
@@ -745,6 +746,7 @@ export function CapabilitiesSection({ settings, draft, onChange }: CapabilitiesS
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::SecretKeyField
 export function SecretKeyField({
   id,
   label,
@@ -769,19 +771,19 @@ export function SecretKeyField({
   return (
     <div className="max-w-md space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="flex items-center gap-2 text-xs font-medium text-foreground">
+        <label /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::SecretKeyField.label */ htmlFor={id} className="flex items-center gap-2 text-xs font-medium text-foreground">
           <span>{label}</span>
           {hasSavedKey && !clearing && <Badge variant="success">saved</Badge>}
           {clearing && <Badge variant="warning">will clear</Badge>}
         </label>
         {hasSavedKey && (
-          <label className="flex cursor-pointer items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
-            <Checkbox checked={clearing} onCheckedChange={(v) => onChange(v === true ? '' : undefined)} />
+          <label /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::SecretKeyField.label-2 */ className="flex cursor-pointer items-center gap-1.5 text-[0.6875rem] text-muted-foreground">
+            <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::SecretKeyField.checkbox */ checked={clearing} onCheckedChange={(v) => onChange(v === true ? '' : undefined)} />
             <span>Clear saved key</span>
           </label>
         )}
       </div>
-      <PasswordFieldInput
+      <PasswordFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/CapabilitiesSection::SecretKeyField.passwordfieldinput */
         id={id}
         disabled={clearing}
         value={clearing ? '' : value ?? ''}

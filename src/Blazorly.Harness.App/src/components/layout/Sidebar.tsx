@@ -90,6 +90,7 @@ interface SidebarProps {
   onNavigateMobile?: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar
 export function Sidebar({
   activeSessionId,
   connectionState,
@@ -316,7 +317,7 @@ export function Sidebar({
     <aside className="flex h-full w-full flex-col border-r border-neutral-200 bg-neutral-50 text-neutral-900 select-none">
       {/* Top brand & collapse bar */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-2 px-3">
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button */
           type="button"
           onClick={() => {
             navigate('/');
@@ -330,7 +331,7 @@ export function Sidebar({
 
         <div className="flex items-center gap-1">
           {onOpenEnvironments && (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-2 */
               type="button"
               onClick={onOpenEnvironments}
               title={activeRemoteEnv ? `Connected to ${activeRemoteEnv.name} (click to switch)` : 'Switch or connect remote machine'}
@@ -350,7 +351,7 @@ export function Sidebar({
               <span className="truncate">{activeRemoteEnv ? activeRemoteEnv.name : 'Local'}</span>
             </button>
           )}
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-3 */
             size="icon-sm"
             variant="ghost"
             onClick={onCollapse}
@@ -365,7 +366,7 @@ export function Sidebar({
       {/* Opensource UI WorkspaceSwitcherDropdown + options menu */}
       <div className="px-2.5 pb-2.5">
         <div className="flex items-start gap-1">
-          <WorkspaceSwitcherDropdown
+          <WorkspaceSwitcherDropdown /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.workspaceswitcherdropdown */
             loading={loadingWs}
             emptyLabel={unfiledCount > 0 ? 'Unfiled' : 'No workspace'}
             createLabel="Add workspace…"
@@ -391,7 +392,7 @@ export function Sidebar({
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem
+                <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.dropdownmenuitem */
                   onSelect={() => {
                     setRenameTarget(currentWorkspace);
                     setRenameValue(currentWorkspace.name);
@@ -400,12 +401,12 @@ export function Sidebar({
                   <Pencil className="h-3.5 w-3.5 text-neutral-400" />
                   <span>Rename workspace</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => setAgentTarget(currentWorkspace)}>
+                <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.dropdownmenuitem-2 */ onSelect={() => setAgentTarget(currentWorkspace)}>
                   <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-400" />
                   <span>Agent setup</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem destructive onSelect={() => setRemoveTarget(currentWorkspace)}>
+                <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.dropdownmenuitem-3 */ destructive onSelect={() => setRemoveTarget(currentWorkspace)}>
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Remove workspace…</span>
                 </DropdownMenuItem>
@@ -417,7 +418,7 @@ export function Sidebar({
 
       {/* Opensource UI SegmentedToggleButton: Chats / Files / Changes */}
       <div className="px-2.5 pb-2.5">
-        <SegmentedToggleButton
+        <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.segmentedtogglebutton */
           aria-label="Workspace panels"
           size="xs"
           fullWidth
@@ -431,7 +432,7 @@ export function Sidebar({
       {sidebarSection === 'chats' ? (
         <div className="flex min-h-0 flex-1 flex-col">
           <div className="space-y-2 px-2.5 pb-2.5">
-            <ThreeDButton
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.threedbutton */
               variant="solid"
               size="sm"
               className="w-full"
@@ -441,7 +442,7 @@ export function Sidebar({
               New chat
             </ThreeDButton>
 
-            <SearchInput
+            <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.searchinput */
               compact
               value={search}
               onChange={(val) => setSearch(val)}
@@ -468,7 +469,7 @@ export function Sidebar({
                   </p>
                 ) : (
                   filteredHits.map((hit, idx) => (
-                    <button
+                    <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-4 */
                       key={`${hit.sessionId}-${idx}`}
                       type="button"
                       onClick={() => {
@@ -509,7 +510,7 @@ export function Sidebar({
                                 : 'border-transparent text-neutral-700 hover:bg-neutral-100/80 hover:text-neutral-900',
                             )}
                           >
-                            <button
+                            <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-5 */
                               type="button"
                               onClick={() => {
                                 navigate(`/session/${session.id}`);
@@ -539,7 +540,7 @@ export function Sidebar({
                             </button>
 
                             <div className="flex shrink-0 items-center opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                              <button
+                              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-6 */
                                 type="button"
                                 aria-label={`Archive ${session.title}`}
                                 title="Archive chat"
@@ -548,7 +549,7 @@ export function Sidebar({
                               >
                                 <Archive className="h-3.5 w-3.5" />
                               </button>
-                              <button
+                              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-7 */
                                 type="button"
                                 aria-label={`Delete ${session.title}`}
                                 title="Delete chat"
@@ -566,7 +567,7 @@ export function Sidebar({
 
                   {archivedSessions.length > 0 && (
                     <div className="mt-4">
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-8 */
                         type="button"
                         onClick={() => setArchivedOpen((v) => !v)}
                         className="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-neutral-500 hover:text-neutral-900"
@@ -585,7 +586,7 @@ export function Sidebar({
                               key={session.id}
                               className="group flex items-center gap-1 rounded-lg px-2 py-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
                             >
-                              <button
+                              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-9 */
                                 type="button"
                                 onClick={() => {
                                   navigate(`/session/${session.id}`);
@@ -595,7 +596,7 @@ export function Sidebar({
                               >
                                 {session.title}
                               </button>
-                              <button
+                              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-10 */
                                 type="button"
                                 aria-label={`Restore ${session.title}`}
                                 title="Restore chat"
@@ -604,7 +605,7 @@ export function Sidebar({
                               >
                                 <ArchiveRestore className="h-3.5 w-3.5" />
                               </button>
-                              <button
+                              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-11 */
                                 type="button"
                                 aria-label={`Delete ${session.title}`}
                                 title="Delete chat"
@@ -625,7 +626,7 @@ export function Sidebar({
           </div>
         </div>
       ) : sidebarSection === 'files' ? (
-        <WorkspaceExplorer
+        <WorkspaceExplorer /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.workspaceexplorer */
           workspace={currentWorkspace}
           onFileOpened={() => {
             if (!location.pathname.startsWith('/session/')) {
@@ -635,7 +636,7 @@ export function Sidebar({
           }}
         />
       ) : (
-        <SourceControlPanel
+        <SourceControlPanel /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.sourcecontrolpanel */
           workspace={currentWorkspace}
           onSelectChange={() => {
             if (!location.pathname.startsWith('/session/')) {
@@ -649,7 +650,7 @@ export function Sidebar({
       {/* Inbox leads; settings and display controls share a compact utility row. */}
       <div className="shrink-0 border-t border-neutral-200 px-2.5 py-2">
         {showUpdateBanner && (
-          <div
+          <div /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.div */
             role="status"
             className={cn(
               'mb-1.5 flex items-center gap-1 rounded-lg border transition-colors',
@@ -658,7 +659,7 @@ export function Sidebar({
                 : 'border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success-text)]',
             )}
           >
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-12 */
               type="button"
               onClick={() => {
                 navigate('/settings?tab=updates');
@@ -701,7 +702,7 @@ export function Sidebar({
               <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-75" />
             </button>
             {updateAvailable && (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-13 */
                 type="button"
                 onClick={handleDismissUpdate}
                 aria-label="Dismiss update notification"
@@ -715,7 +716,7 @@ export function Sidebar({
         )}
 
         <div className="space-y-1.5">
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-14 */
             type="button"
             onClick={() => {
               navigate('/graph');
@@ -733,7 +734,7 @@ export function Sidebar({
             </span>
           </Button>
 
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-15 */
             type="button"
             onClick={() => {
               navigate('/inbox');
@@ -763,7 +764,7 @@ export function Sidebar({
           </Button>
 
           <div className="flex items-center gap-1">
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-16 */
               type="button"
               onClick={() => {
                 navigate('/settings');
@@ -804,7 +805,7 @@ export function Sidebar({
             </Button>
 
             <div className="flex shrink-0 items-center gap-1">
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-17 */
                 type="button"
                 onClick={toggleDarkLight}
                 variant="outline"
@@ -815,7 +816,7 @@ export function Sidebar({
               >
                 {darkSurface ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
               </Button>
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-18 */
                 type="button"
                 onClick={onOpenCommandPalette}
                 variant="outline"
@@ -833,20 +834,20 @@ export function Sidebar({
       </div>
 
       {/* Rename workspace modal */}
-      <Dialog open={Boolean(renameTarget)} onOpenChange={(o) => !o && setRenameTarget(null)}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.dialog */ open={Boolean(renameTarget)} onOpenChange={(o) => !o && setRenameTarget(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Rename workspace</DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleRenameSubmit} className="space-y-4">
-            <Input
+          <form /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.form */ data-eval-moment="evm-0hf51bdkaiy" onSubmit={handleRenameSubmit} className="space-y-4">
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.input */
               value={renameValue}
               onChange={(e) => setRenameValue(e.target.value)}
               placeholder="Workspace name"
               autoFocus
             />
             <DialogFooter>
-              <Button variant="outline" onClick={() => setRenameTarget(null)}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.button-19 */ variant="outline" onClick={() => setRenameTarget(null)}>
                 Cancel
               </Button>
               <ThreeDButton type="submit" size="sm" disabled={!renameValue.trim()}>
@@ -858,17 +859,17 @@ export function Sidebar({
       </Dialog>
 
       {/* Safe workspace removal / optional disk deletion */}
-      <RemoveWorkspaceDialog
+      <RemoveWorkspaceDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.removeworkspacedialog */
         workspace={removeTarget}
         onOpenChange={(o) => !o && setRemoveTarget(null)}
         onRemoved={() => navigate('/')}
       />
 
       {/* Per-workspace agent setup */}
-      <WorkspaceAgentDialog workspace={agentTarget} onOpenChange={(o) => !o && setAgentTarget(null)} />
+      <WorkspaceAgentDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.workspaceagentdialog */ workspace={agentTarget} onOpenChange={(o) => !o && setAgentTarget(null)} />
 
       {/* Delete session confirm with Opensource UI HoldToDeleteButton */}
-      <AlertDialog open={Boolean(deleteSessionTarget)} onOpenChange={(o) => !o && setDeleteSessionTarget(null)}>
+      <AlertDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.alertdialog */ open={Boolean(deleteSessionTarget)} onOpenChange={(o) => !o && setDeleteSessionTarget(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete chat?</AlertDialogTitle>
@@ -879,7 +880,7 @@ export function Sidebar({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deletingSession}>Cancel</AlertDialogCancel>
-            <HoldToDeleteButton
+            <HoldToDeleteButton /* @uxid src/Blazorly.Harness.App/src/components/layout/Sidebar::Sidebar.holdtodeletebutton */
               key={deleteSessionTarget?.id ?? 'none'}
               size="sm"
               holdMs={700}

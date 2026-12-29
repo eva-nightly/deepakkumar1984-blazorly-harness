@@ -20,6 +20,7 @@ const SIZE: Record<SpinLoaderSize, number> = {
 };
 
 // Opensource UI — SpinLoader
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/spin-loader::SpinLoader
 export function SpinLoader({
   size = 'md',
   icon: Icon = Loader,
@@ -30,7 +31,7 @@ export function SpinLoader({
   const iconSize = SIZE[size];
 
   return (
-    <div
+    <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/spin-loader::SpinLoader.div */
       data-slot="spin-loader"
       data-size={size}
       className={cn('inline-flex items-center justify-center', className)}

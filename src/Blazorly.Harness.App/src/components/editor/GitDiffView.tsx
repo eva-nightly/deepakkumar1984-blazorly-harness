@@ -50,6 +50,7 @@ function parseUnifiedDiff(raw: string): DiffLine[] {
   return result;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView
 export function GitDiffView({ diff }: { diff: ActiveGitDiff }) {
   const queryClient = useQueryClient();
   const openFileTab = useWorkspaceStore((s) => s.openFileTab);
@@ -103,15 +104,15 @@ export function GitDiffView({ diff }: { diff: ActiveGitDiff }) {
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
-          <Button size="xs" variant="outline" disabled={busy} onClick={() => void handleToggleStage()}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView.button */ size="xs" variant="outline" disabled={busy} onClick={() => void handleToggleStage()}>
             {diff.staged ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
             {diff.staged ? 'Unstage' : 'Stage'}
           </Button>
-          <Button size="xs" variant="outline" onClick={() => openFileTab(diff.workspaceId, diff.path)}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView.button-2 */ size="xs" variant="outline" onClick={() => openFileTab(diff.workspaceId, diff.path)}>
             <FileCode2 className="h-3.5 w-3.5" />
             Edit file
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView.button-3 */
             size="icon-sm"
             variant={wrap ? 'secondary' : 'ghost'}
             aria-label="Toggle word wrap"
@@ -120,7 +121,7 @@ export function GitDiffView({ diff }: { diff: ActiveGitDiff }) {
           >
             <WrapText className="h-3.5 w-3.5" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView.button-4 */
             size="icon-sm"
             variant="ghost"
             aria-label="Refresh diff"
@@ -128,7 +129,7 @@ export function GitDiffView({ diff }: { diff: ActiveGitDiff }) {
           >
             <RefreshCw className={cn('h-3.5 w-3.5 text-muted-foreground', isFetching && 'animate-spin')} />
           </Button>
-          <Button size="icon-sm" variant="ghost" aria-label="Close diff" onClick={closeGitDiff}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/GitDiffView::GitDiffView.button-5 */ size="icon-sm" variant="ghost" aria-label="Close diff" onClick={closeGitDiff}>
             <X className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
         </div>

@@ -28,6 +28,7 @@ interface MarkdownWorkspaceScopeValue {
 const MarkdownWorkspaceContext = createContext<MarkdownWorkspaceScopeValue | null>(null);
 
 /** Lets relative markdown image/link targets resolve inside the session's workspace. */
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::MarkdownWorkspaceScope
 export function MarkdownWorkspaceScope({
   sessionId,
   workspaceId,
@@ -72,6 +73,7 @@ function looksLikeAsciiTree(code: string): boolean {
   return /^[│├└─\s]*[├└]──/m.test(code);
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::CodeBlock
 function CodeBlock({ language, code }: { language: string; code: string }) {
   const normalizedLang = language.toLowerCase();
 
@@ -108,10 +110,12 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::PreNode
 function PreNode({ children }: React.ComponentPropsWithoutRef<'pre'>) {
   return <InsidePreContext.Provider value={true}>{children}</InsidePreContext.Provider>;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::CodeNode
 function CodeNode({ className: codeClass, children, ...props }: React.ComponentPropsWithoutRef<'code'>) {
   const insidePre = useContext(InsidePreContext);
   const settled = useContext(SettledContext);
@@ -135,6 +139,7 @@ function CodeNode({ className: codeClass, children, ...props }: React.ComponentP
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::LinkNode
 function LinkNode({ href, children, ...props }: React.ComponentPropsWithoutRef<'a'>) {
   const scope = useContext(MarkdownWorkspaceContext);
   const openFileTab = useWorkspaceStore((s) => s.openFileTab);
@@ -150,7 +155,7 @@ function LinkNode({ href, children, ...props }: React.ComponentPropsWithoutRef<'
       }
     : undefined;
   return (
-    <a
+    <a /* @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::LinkNode.link */
       href={href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noopener noreferrer' : undefined}
@@ -162,6 +167,7 @@ function LinkNode({ href, children, ...props }: React.ComponentPropsWithoutRef<'
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::ImageNode
 function ImageNode({
   src,
   alt,
@@ -194,6 +200,7 @@ const MARKDOWN_COMPONENTS: Components = {
   img: ImageNode,
 };
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MarkdownView::MarkdownView
 export const MarkdownView = memo(function MarkdownView({
   markdown,
   settled = true,

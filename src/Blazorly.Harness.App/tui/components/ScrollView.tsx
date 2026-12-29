@@ -20,6 +20,7 @@ interface ScrollViewProps {
  * Ink 8 scroll container built on measured layout and contentOffsetY. Using Ink's own
  * layout means wrapped markdown/tool output scrolls correctly without manual line math.
  */
+// @uxid src/Blazorly.Harness.App/tui/components/ScrollView::ScrollView
 export function ScrollView({
   children,
   isActive = true,

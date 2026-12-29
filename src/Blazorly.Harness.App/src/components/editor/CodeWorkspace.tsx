@@ -26,6 +26,7 @@ import { useWorkspaceStore } from '@/stores/workspace';
 import { harnessEditorTheme, harnessSyntaxHighlighting, languageForPath } from './codemirrorTheme';
 import { GitDiffView } from './GitDiffView';
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::CodeWorkspace
 export function CodeWorkspace() {
   const queryClient = useQueryClient();
   const activeFile = useWorkspaceStore((s) => s.activeFile);
@@ -46,7 +47,7 @@ export function CodeWorkspace() {
         <p className="mt-1 max-w-sm text-sm text-muted-foreground">
           Choose a file from the Files tab to edit with syntax highlighting, search, and conflict protection.
         </p>
-        <Button
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::CodeWorkspace.button */
           size="sm"
           variant="outline"
           className="mt-4"
@@ -64,7 +65,7 @@ export function CodeWorkspace() {
   }
 
   return (
-    <FileEditorSurface
+    <FileEditorSurface /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::CodeWorkspace.fileeditorsurface */
       key={`${activeFile.workspaceId}:${activeFile.path}`}
       workspaceId={activeFile.workspaceId}
       relativePath={activeFile.path}
@@ -76,6 +77,7 @@ export function CodeWorkspace() {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface
 function FileEditorSurface({
   workspaceId,
   relativePath,
@@ -257,7 +259,7 @@ function FileEditorSurface({
         <p className="text-sm text-destructive-text">
           {error instanceof Error ? error.message : 'Unable to open file.'}
         </p>
-        <Button size="sm" variant="outline" className="mt-3" onClick={() => void refetch()}>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.button */ size="sm" variant="outline" className="mt-3" onClick={() => void refetch()}>
           Retry
         </Button>
       </div>
@@ -281,7 +283,7 @@ function FileEditorSurface({
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {conflict && (
-        <div
+        <div /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.div */
           role="alert"
           className="flex items-center justify-between gap-3 border-b border-warning/40 bg-[var(--warning-soft)] px-3.5 py-2 text-xs text-warning"
         >
@@ -290,10 +292,10 @@ function FileEditorSurface({
             This file changed on disk while you had unsaved edits.
           </span>
           <div className="flex items-center gap-1.5">
-            <Button size="xs" variant="outline" onClick={() => void refetch()}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.button-2 */ size="xs" variant="outline" onClick={() => void refetch()}>
               Reload from disk
             </Button>
-            <Button size="xs" variant="destructive" onClick={() => void saveNow(true)}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.button-3 */ data-eval-moment="evm-1l925zjk75y" size="xs" variant="destructive" onClick={() => void saveNow(true)}>
               Overwrite disk
             </Button>
           </div>
@@ -318,18 +320,18 @@ function FileEditorSurface({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <Button size="xs" variant="ghost" onClick={handleReloadRequest}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.button-4 */ size="xs" variant="ghost" onClick={handleReloadRequest}>
             <RefreshCw className="h-3.5 w-3.5" />
             Reload
           </Button>
-          <ThreeDButton size="xs" disabled={!dirty || saving} onClick={() => void saveNow(false)}>
+          <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.threedbutton */ data-eval-moment="evm-1l925zjk75y" size="xs" disabled={!dirty || saving} onClick={() => void saveNow(false)}>
             <Save className="h-3.5 w-3.5" />
             {saving ? 'Saving…' : 'Save'}
           </ThreeDButton>
         </div>
       </div>
 
-      <AlertDialog open={confirmReload} onOpenChange={setConfirmReload}>
+      <AlertDialog /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.alertdialog */ open={confirmReload} onOpenChange={setConfirmReload}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Discard unsaved edits?</AlertDialogTitle>
@@ -340,7 +342,7 @@ function FileEditorSurface({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
+            <AlertDialogAction /* @uxid src/Blazorly.Harness.App/src/components/editor/CodeWorkspace::FileEditorSurface.alertdialogaction */
               onClick={() => {
                 setConfirmReload(false);
                 void refetch();

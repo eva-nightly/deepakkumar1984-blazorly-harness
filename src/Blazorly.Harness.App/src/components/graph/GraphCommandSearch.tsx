@@ -12,6 +12,7 @@ interface Props {
   onAdd: (item: GraphSearchItem) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch
 export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -78,7 +79,7 @@ export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Pro
         style={{ background: 'var(--popover)', boxShadow: '0 10px 34px rgba(0,0,0,0.18)' }}
       >
         <Search className="pointer-events-none absolute left-3 h-4 w-4 text-muted-foreground" />
-        <input
+        <input /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.input */
           ref={inputRef}
           value={query}
           onChange={(event) => {
@@ -108,7 +109,7 @@ export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Pro
           }}
         />
         {query ? (
-          <button type="button" onClick={() => setQuery('')} className="absolute right-12 rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Clear graph search">
+          <button /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.button */ type="button" onClick={() => setQuery('')} className="absolute right-12 rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Clear graph search">
             <X className="h-3.5 w-3.5" />
           </button>
         ) : null}
@@ -116,14 +117,14 @@ export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Pro
       </div>
 
       {open && hasIndex && (
-        <div id="graph-search-results" role="listbox" className="mt-2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-xl" style={{ boxShadow: '0 18px 50px rgba(0,0,0,0.24)' }}>
+        <div /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.div */ id="graph-search-results" role="listbox" className="mt-2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-xl" style={{ boxShadow: '0 18px 50px rgba(0,0,0,0.24)' }}>
           <div className="flex items-center justify-between border-b border-border px-3 py-2 text-[10px] text-muted-foreground">
             <span>{debouncedQuery ? `Matches for “${debouncedQuery}”` : 'Most connected symbols'}</span>
             {searchQuery.isFetching && <Loader2 className="h-3 w-3 animate-spin" />}
           </div>
           <div className="max-h-[min(430px,60vh)] overflow-y-auto p-1.5">
             {items.map((item, index) => (
-              <div
+              <div /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.div-2 */
                 id={`graph-search-${index}`}
                 key={item.id}
                 role="option"
@@ -131,7 +132,7 @@ export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Pro
                 className={cn('group flex items-center gap-1 rounded-lg px-1.5 py-1', index === activeIndex ? 'bg-accent' : 'hover:bg-accent/60')}
                 onMouseEnter={() => setActiveIndex(index)}
               >
-                <button type="button" onClick={() => openItem(item)} className="flex min-w-0 flex-1 items-center gap-2.5 py-1 text-left">
+                <button /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.button-2 */ type="button" onClick={() => openItem(item)} className="flex min-w-0 flex-1 items-center gap-2.5 py-1 text-left">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border/70" style={{ backgroundColor: `${kindStyle(item.kind).hex}16` }}>
                     <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: kindStyle(item.kind).hex }} />
                   </span>
@@ -147,7 +148,7 @@ export function GraphCommandSearch({ workspaceId, hasIndex, onOpen, onAdd }: Pro
                     {item.inCalls} in<br />{item.outCalls} out
                   </span>
                 </button>
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/graph/GraphCommandSearch::GraphCommandSearch.button-3 */ data-eval-moment="evm-01flnagwp5u"
                   type="button"
                   onClick={() => {
                     onAdd(item);

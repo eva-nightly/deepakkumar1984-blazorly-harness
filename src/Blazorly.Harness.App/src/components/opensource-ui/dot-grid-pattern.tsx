@@ -6,6 +6,7 @@ export interface DotGridPatternProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 // Opensource UI — DotGridPattern
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/dot-grid-pattern::DotGridPattern
 export const DotGridPattern = forwardRef<HTMLDivElement, DotGridPatternProps>(
   ({ children, className, ...props }, ref) => {
     return (

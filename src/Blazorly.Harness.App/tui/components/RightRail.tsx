@@ -4,6 +4,7 @@ import type {SessionSnapshot} from '../../src/api/types';
 import {orderedDelegations} from '../lib/commands';
 import {formatDuration, formatSpeed, formatTokens} from '../lib/format';
 
+// @uxid src/Blazorly.Harness.App/tui/components/RightRail::ProgressBar
 export function ProgressBar({percent, width, tone = 'green'}: {percent: number; width: number; tone?: string}) {
   const clamped = Math.max(0, Math.min(100, percent));
   const filled = Math.round((clamped / 100) * width);
@@ -17,6 +18,7 @@ export function ProgressBar({percent, width, tone = 'green'}: {percent: number; 
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/RightRail::SectionTitle
 function SectionTitle({label, trailing}: {label: string; trailing?: string}) {
   return (
     <Text bold color="cyan">
@@ -25,6 +27,7 @@ function SectionTitle({label, trailing}: {label: string; trailing?: string}) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/RightRail::RightRail
 export const RightRail = memo(function RightRail({snapshot}: {snapshot: SessionSnapshot}) {
   const context = snapshot.context;
   const todos = snapshot.todos;

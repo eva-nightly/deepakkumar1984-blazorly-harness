@@ -54,6 +54,7 @@ interface WorkspaceExplorerProps {
 
 type CreateKind = 'file' | 'folder';
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer
 export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorerProps) {
   const queryClient = useQueryClient();
   const activeFile = useWorkspaceStore((s) => s.activeFile);
@@ -177,7 +178,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
       <div className="flex items-center justify-between gap-1 px-2.5 pb-1.5">
         <span className="truncate text-[0.6875rem] font-medium text-muted-foreground">Files</span>
         <div className="flex items-center gap-0.5">
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.button */
             size="icon-sm"
             variant="ghost"
             aria-label="New file"
@@ -189,7 +190,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
           >
             <FilePlus className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.button-2 */
             size="icon-sm"
             variant="ghost"
             aria-label="New folder"
@@ -201,7 +202,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
           >
             <FolderPlus className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.button-3 */
             size="icon-sm"
             variant="ghost"
             aria-label="Refresh files"
@@ -214,7 +215,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
       </div>
 
       {/* Tree */}
-      <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-2" role="tree" aria-label="Workspace files">
+      <div /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.div */ className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-2" role="tree" aria-label="Workspace files">
         {isLoading && (
           <div className="space-y-1.5 px-2 py-1">
             <Skeleton className="h-6 w-4/5" />
@@ -231,7 +232,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
           <p className="px-3 py-6 text-center text-xs text-muted-foreground">Empty workspace folder.</p>
         )}
         {(rootList?.entries ?? []).map((entry) => (
-          <TreeNode
+          <TreeNode /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.treenode */
             key={entry.relativePath}
             wsId={wsId}
             entry={entry}
@@ -254,7 +255,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
       </div>
 
       {/* New file / folder modal */}
-      <Dialog open={Boolean(createState)} onOpenChange={(o) => !o && setCreateState(null)}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.dialog */ open={Boolean(createState)} onOpenChange={(o) => !o && setCreateState(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>{createState?.kind === 'file' ? 'New file' : 'New folder'}</DialogTitle>
@@ -262,8 +263,8 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
               <DialogDescription className="font-mono text-xs">Inside {createState.parentDir}/</DialogDescription>
             )}
           </DialogHeader>
-          <form onSubmit={handleCreate} className="space-y-4">
-            <Input
+          <form /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.form */ data-eval-moment="evm-1hsyhdolpd3" onSubmit={handleCreate} className="space-y-4">
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.input */
               value={createName}
               onChange={(e) => setCreateName(e.target.value)}
               placeholder={createState?.kind === 'file' ? 'path/to/file.ts' : 'folder-name'}
@@ -271,7 +272,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
               autoFocus
             />
             <DialogFooter>
-              <Button variant="outline" onClick={() => setCreateState(null)} disabled={busy}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.button-4 */ variant="outline" onClick={() => setCreateState(null)} disabled={busy}>
                 Cancel
               </Button>
               <Button type="submit" disabled={busy || !createName.trim()}>
@@ -283,21 +284,21 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
       </Dialog>
 
       {/* Rename modal */}
-      <Dialog open={Boolean(renameTarget)} onOpenChange={(o) => !o && setRenameTarget(null)}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.dialog-2 */ open={Boolean(renameTarget)} onOpenChange={(o) => !o && setRenameTarget(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Rename {renameTarget?.isDirectory ? 'folder' : 'file'}</DialogTitle>
             <DialogDescription className="font-mono text-xs">{renameTarget?.relativePath}</DialogDescription>
           </DialogHeader>
-          <form onSubmit={handleRename} className="space-y-4">
-            <Input
+          <form /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.form-2 */ data-eval-moment="evm-29mbfq3urd4" onSubmit={handleRename} className="space-y-4">
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.input-2 */
               value={renameName}
               onChange={(e) => setRenameName(e.target.value)}
               className="font-mono text-xs"
               autoFocus
             />
             <DialogFooter>
-              <Button variant="outline" onClick={() => setRenameTarget(null)} disabled={busy}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.button-5 */ variant="outline" onClick={() => setRenameTarget(null)} disabled={busy}>
                 Cancel
               </Button>
               <Button type="submit" disabled={busy || !renameName.trim() || renameName.trim() === renameTarget?.name}>
@@ -309,7 +310,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
       </Dialog>
 
       {/* Delete confirm */}
-      <AlertDialog open={Boolean(deleteTarget)} onOpenChange={(o) => !o && setDeleteTarget(null)}>
+      <AlertDialog /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.alertdialog */ open={Boolean(deleteTarget)} onOpenChange={(o) => !o && setDeleteTarget(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete “{deleteTarget?.name}”?</AlertDialogTitle>
@@ -320,7 +321,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
-            <HoldToDeleteButton
+            <HoldToDeleteButton /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::WorkspaceExplorer.holdtodeletebutton */
               key={deleteTarget?.relativePath ?? 'none'}
               size="sm"
               holdMs={700}
@@ -336,6 +337,7 @@ export function WorkspaceExplorer({ workspace, onFileOpened }: WorkspaceExplorer
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode
 function TreeNode({
   wsId,
   entry,
@@ -369,7 +371,7 @@ function TreeNode({
   });
 
   return (
-    <div role="treeitem" aria-expanded={entry.isDirectory ? isOpen : undefined} aria-selected={isActive}>
+    <div /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.div */ role="treeitem" aria-expanded={entry.isDirectory ? isOpen : undefined} aria-selected={isActive}>
       <div
         className={cn(
           'group flex items-center gap-1 rounded-md pr-1 text-xs transition-colors',
@@ -379,7 +381,7 @@ function TreeNode({
         )}
         style={{ paddingLeft: 6 + depth * 12 }}
       >
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.button */
           type="button"
           onClick={() => (entry.isDirectory ? onToggleDir(entry.relativePath) : onOpenFile(entry.relativePath))}
           className="flex min-w-0 flex-1 items-center gap-1.5 py-1.5 text-left cursor-pointer"
@@ -408,7 +410,7 @@ function TreeNode({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.button-2 */
               type="button"
               aria-label={`Actions for ${entry.name}`}
               className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground group-hover:opacity-100 focus:opacity-100 cursor-pointer"
@@ -419,22 +421,22 @@ function TreeNode({
           <DropdownMenuContent align="end">
             {entry.isDirectory && (
               <>
-                <DropdownMenuItem onSelect={() => onNewInDir(entry.relativePath, 'file')}>
+                <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.dropdownmenuitem */ onSelect={() => onNewInDir(entry.relativePath, 'file')}>
                   <FilePlus className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>New file here</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => onNewInDir(entry.relativePath, 'folder')}>
+                <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.dropdownmenuitem-2 */ onSelect={() => onNewInDir(entry.relativePath, 'folder')}>
                   <FolderPlus className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>New folder here</span>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
               </>
             )}
-            <DropdownMenuItem onSelect={() => onRename(entry)}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.dropdownmenuitem-3 */ onSelect={() => onRename(entry)}>
               <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
               <span>Rename</span>
             </DropdownMenuItem>
-            <DropdownMenuItem destructive onSelect={() => onDelete(entry)}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.dropdownmenuitem-4 */ destructive onSelect={() => onDelete(entry)}>
               <Trash2 className="h-3.5 w-3.5" />
               <span>Delete</span>
             </DropdownMenuItem>
@@ -443,14 +445,14 @@ function TreeNode({
       </div>
 
       {isOpen && (
-        <div role="group">
+        <div /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.div-2 */ role="group">
           {isLoading && (
             <div className="py-1 text-[0.6875rem] text-muted-foreground" style={{ paddingLeft: 26 + depth * 12 }}>
               Loading…
             </div>
           )}
           {(children?.entries ?? []).map((child) => (
-            <TreeNode
+            <TreeNode /* @uxid src/Blazorly.Harness.App/src/components/editor/WorkspaceExplorer::TreeNode.treenode */
               key={child.relativePath}
               wsId={wsId}
               entry={child}

@@ -16,6 +16,7 @@ import type { EarnedPlaybook } from '@/api/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel
 export function PlaybookPanel({ sessionId, running }: { sessionId: string; running: boolean }) {
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
@@ -131,15 +132,15 @@ export function PlaybookPanel({ sessionId, running }: { sessionId: string; runni
                         {gate.passed && !gateStale ? <CheckCircle2 className="h-3 w-3" /> : <XCircle className="h-3 w-3" />}
                         <span>gate {gateStale ? 'stale' : gate.passed ? 'passed' : 'failed'} · exit {gate.exitCode ?? '—'} · {Math.round(gate.durationMs / 100) / 10}s</span>
                         {gate.output && (
-                          <details className="w-full">
-                            <summary className="cursor-pointer text-neutral-500">show gate output</summary>
+                          <details /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.details */ className="w-full">
+                            <summary /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.summary */ className="cursor-pointer text-neutral-500">show gate output</summary>
                             <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap break-words rounded bg-neutral-950 p-2 font-mono text-[0.625rem] text-neutral-100">{gate.output}</pre>
                           </details>
                         )}
                       </div>
                     )}
-                    <details className="mt-2 text-[0.6875rem] text-neutral-500">
-                      <summary className="cursor-pointer">captured evidence · {playbook.evidence.length} check{playbook.evidence.length === 1 ? '' : 's'}</summary>
+                    <details /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.details-2 */ className="mt-2 text-[0.6875rem] text-neutral-500">
+                      <summary /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.summary-2 */ className="cursor-pointer">captured evidence · {playbook.evidence.length} check{playbook.evidence.length === 1 ? '' : 's'}</summary>
                       <ul className="mt-1 space-y-1">
                         {playbook.evidence.slice(0, 6).map((ref) => (
                           <li key={`${ref.sessionId}-${ref.evidenceSeq}`} className="flex items-center gap-1.5">
@@ -154,15 +155,15 @@ export function PlaybookPanel({ sessionId, running }: { sessionId: string; runni
                   <div className="flex shrink-0 flex-wrap gap-1.5">
                     {!isAdopted && (
                       <>
-                        <Button size="xs" variant="outline" disabled={isBusy} onClick={() => void runGate(playbook)}>
+                        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.button */ size="xs" variant="outline" disabled={isBusy} onClick={() => void runGate(playbook)}>
                           <FlaskConical className="h-3 w-3" /> Run gate
                         </Button>
-                        <Button size="xs" disabled={isBusy} onClick={() => void adopt(playbook)}>
+                        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.button-2 */ size="xs" disabled={isBusy} onClick={() => void adopt(playbook)}>
                           <ShieldCheck className="h-3 w-3" /> Adopt
                         </Button>
                       </>
                     )}
-                    <Button size="xs" variant="ghost" disabled={isBusy} onClick={() => void reject(playbook)}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/PlaybookPanel::PlaybookPanel.button-3 */ size="xs" variant="ghost" disabled={isBusy} onClick={() => void reject(playbook)}>
                       {isAdopted ? <X className="mr-0.5 h-3 w-3" /> : <X className="h-3 w-3" />}
                       {isAdopted ? 'Revoke' : 'Dismiss'}
                     </Button>

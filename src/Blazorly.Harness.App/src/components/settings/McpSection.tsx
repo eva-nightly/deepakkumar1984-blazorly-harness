@@ -272,6 +272,7 @@ const inputClass =
   'h-9 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-xs text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-neutral-500 disabled:opacity-60';
 const selectClass = inputClass;
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection
 export function McpSection() {
   const queryClient = useQueryClient();
   const { data, isLoading, refetch } = useQuery({
@@ -522,19 +523,19 @@ export function McpSection() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="mr-1 inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-600">
-            <Switch
+          <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label */ className="mr-1 inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-600">
+            <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.switch */
               aria-label="Enable all MCP servers"
               checked={data?.enableMcp ?? true}
               onCheckedChange={(v) => void handleToggleGlobal(v)}
             />
             MCP enabled
           </label>
-          <DepthOutlineButton size="sm" onClick={() => setImportOpen(true)}>
+          <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.depthoutlinebutton */ size="sm" onClick={() => setImportOpen(true)}>
             <Upload className="h-3.5 w-3.5" />
             Import JSON
           </DepthOutlineButton>
-          <ThreeDButton size="sm" onClick={() => openAdd('global')}>
+          <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.threedbutton */ size="sm" onClick={() => openAdd('global')}>
             <Plus className="h-3.5 w-3.5" />
             Add server
           </ThreeDButton>
@@ -551,7 +552,7 @@ export function McpSection() {
           {PRESETS.map((p) => {
             const alreadyAdded = servers.some((s) => s.name === p.id && s.scope === 'global');
             return (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button */
                 key={p.id}
                 type="button"
                 onClick={() => openAdd('global', p)}
@@ -583,7 +584,7 @@ export function McpSection() {
             Sign-in needed to finish connecting
           </div>
           {pendingOAuth.map((p) => (
-            <OAuthPendingCard
+            <OAuthPendingCard /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.oauthpendingcard */
               key={p.key}
               url={p.authorizationUrl}
               server={p.server}
@@ -622,11 +623,11 @@ export function McpSection() {
             Pick one of the popular servers above for a one-click start, or add any MCP server by command or URL.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <ThreeDButton size="sm" onClick={() => openAdd('global')}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.threedbutton-2 */ size="sm" onClick={() => openAdd('global')}>
               <Plus className="h-3.5 w-3.5" />
               Add your first server
             </ThreeDButton>
-            <DepthOutlineButton size="sm" onClick={() => setImportOpen(true)}>
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.depthoutlinebutton-2 */ size="sm" onClick={() => setImportOpen(true)}>
               <Upload className="h-3.5 w-3.5" />
               Paste mcp.json / mcpServers JSON
             </DepthOutlineButton>
@@ -638,7 +639,7 @@ export function McpSection() {
       ) : (
         <>
           {globalServers.length > 0 && (
-            <ServerGroup
+            <ServerGroup /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.servergroup */
               title="Global servers"
               hint="Available in every workspace"
               icon={<Server className="h-3.5 w-3.5 text-neutral-500" />}
@@ -653,7 +654,7 @@ export function McpSection() {
             />
           )}
           {projectServers.length > 0 && (
-            <ServerGroup
+            <ServerGroup /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.servergroup-2 */
               title="Project servers"
               hint="Only available inside their workspace; saved in <workspace>/.blazorly/mcp.json"
               icon={<FolderGit2 className="h-3.5 w-3.5 text-neutral-500" />}
@@ -671,7 +672,7 @@ export function McpSection() {
       )}
 
       {/* Add / Edit modal */}
-      <Dialog open={editorOpen} onOpenChange={setEditorOpen}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.dialog */ open={editorOpen} onOpenChange={setEditorOpen}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{ed.previousName ? `Edit ${ed.previousName}` : 'Add MCP server'}</DialogTitle>
@@ -680,7 +681,7 @@ export function McpSection() {
             </DialogDescription>
           </DialogHeader>
 
-          <form
+          <form /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.form */ data-eval-moment="evm-0u25prccwoe"
             className="space-y-4"
             onSubmit={(e) => {
               e.preventDefault();
@@ -691,7 +692,7 @@ export function McpSection() {
             {!ed.previousName && (
               <div className="flex flex-wrap gap-1.5">
                 {PRESETS.map((p) => (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button-2 */
                     key={p.id}
                     type="button"
                     onClick={() => applyPresetInEditor(p)}
@@ -705,8 +706,8 @@ export function McpSection() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700">Name *</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-2 */ className="mb-1 block text-xs font-medium text-neutral-700">Name *</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input */
                   value={ed.name}
                   onChange={(e) =>
                     setEd({
@@ -719,8 +720,8 @@ export function McpSection() {
                 <p className="mt-1 text-[0.625rem] text-neutral-500">Tools appear as mcp__{ed.name || 'name'}__…</p>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700">Scope</label>
-                <select
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-3 */ className="mb-1 block text-xs font-medium text-neutral-700">Scope</label>
+                <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select */
                   className={selectClass}
                   value={ed.scope}
                   disabled={Boolean(ed.previousName)}
@@ -728,13 +729,13 @@ export function McpSection() {
                     setEd({ ...ed, scope: e.target.value as 'global' | 'project', projectRoot: firstWorkspaceRoot })
                   }
                 >
-                  <option value="global">Global (all workspaces)</option>
-                  <option value="project">Project (one workspace)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option */ value="global">Global (all workspaces)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-2 */ value="project">Project (one workspace)</option>
                 </select>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700">Connection type</label>
-                <select
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-4 */ className="mb-1 block text-xs font-medium text-neutral-700">Connection type</label>
+                <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-2 */
                   className={selectClass}
                   value={ed.transport}
                   onChange={(e) => {
@@ -742,30 +743,30 @@ export function McpSection() {
                     setEd({ ...ed, transport: t });
                   }}
                 >
-                  <option value="stdio">Local command (stdio)</option>
-                  <option value="http">Remote URL (HTTP)</option>
-                  <option value="sse">Remote URL (SSE)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-3 */ value="stdio">Local command (stdio)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-4 */ value="http">Remote URL (HTTP)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-5 */ value="sse">Remote URL (SSE)</option>
                 </select>
               </div>
             </div>
 
             {ed.scope === 'project' && (
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700">Workspace</label>
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-5 */ className="mb-1 block text-xs font-medium text-neutral-700">Workspace</label>
                 {data && data.workspaces.length > 0 ? (
-                  <select
+                  <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-3 */
                     className={selectClass}
                     value={ed.projectRoot}
                     onChange={(e) => setEd({ ...ed, projectRoot: e.target.value })}
                   >
                     {data.workspaces.map((w) => (
-                      <option key={w.id} value={w.root}>
+                      <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-6 */ key={w.id} value={w.root}>
                         {w.name} — {w.root}
                       </option>
                     ))}
                   </select>
                 ) : (
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-2 */
                     value={ed.projectRoot}
                     onChange={(e) => setEd({ ...ed, projectRoot: e.target.value })}
                     placeholder="/path/to/project"
@@ -777,8 +778,8 @@ export function McpSection() {
             {ed.transport === 'stdio' ? (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-700">Command *</label>
-                  <Input
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-6 */ className="mb-1 block text-xs font-medium text-neutral-700">Command *</label>
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-3 */
                     value={ed.command}
                     onChange={(e) => setEd({ ...ed, command: e.target.value })}
                     placeholder="npx"
@@ -789,8 +790,8 @@ export function McpSection() {
                   </p>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-700">Arguments</label>
-                  <Input
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-7 */ className="mb-1 block text-xs font-medium text-neutral-700">Arguments</label>
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-4 */
                     value={ed.argsText}
                     onChange={(e) => setEd({ ...ed, argsText: e.target.value })}
                     placeholder="-y @modelcontextprotocol/server-filesystem /tmp"
@@ -801,17 +802,17 @@ export function McpSection() {
                   </p>
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-700">
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-8 */ className="mb-1 block text-xs font-medium text-neutral-700">
                     Working directory <span className="font-normal text-neutral-400">(optional)</span>
                   </label>
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-5 */
                     value={ed.workingDirectory}
                     onChange={(e) => setEd({ ...ed, workingDirectory: e.target.value })}
                     placeholder="Defaults to the project folder"
                     className="font-mono"
                   />
                 </div>
-                <KeyValueEditor
+                <KeyValueEditor /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.keyvalueeditor */
                   title="Environment variables"
                   hint="Use ${VAR} to reference an existing environment variable or a saved credential name."
                   rows={ed.envRows}
@@ -823,8 +824,8 @@ export function McpSection() {
             ) : (
               <>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-700">Server URL *</label>
-                  <Input
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-9 */ className="mb-1 block text-xs font-medium text-neutral-700">Server URL *</label>
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-6 */
                     value={ed.url}
                     onChange={(e) => setEd({ ...ed, url: e.target.value })}
                     placeholder="https://mcp.example.com/mcp"
@@ -832,15 +833,15 @@ export function McpSection() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-neutral-700">Authentication</label>
-                  <select
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-10 */ className="mb-1 block text-xs font-medium text-neutral-700">Authentication</label>
+                  <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-4 */
                     className={selectClass}
                     value={ed.authType}
                     onChange={(e) => setEd({ ...ed, authType: e.target.value as 'none' | 'bearer' | 'oauth' })}
                   >
-                    <option value="none">None</option>
-                    <option value="bearer">Bearer token / API key</option>
-                    <option value="oauth">OAuth — sign in with browser</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-7 */ value="none">None</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-8 */ value="bearer">Bearer token / API key</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-9 */ value="oauth">OAuth — sign in with browser</option>
                   </select>
                   {ed.authType === 'bearer' && oauthOnlyProviderHint(ed.url) && (
                     <p className="mt-1.5 text-[0.6875rem] leading-snug text-amber-700">
@@ -851,8 +852,8 @@ export function McpSection() {
                 {ed.authType === 'bearer' && (
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-neutral-700">Bearer token</label>
-                      <Input
+                      <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-11 */ className="mb-1 block text-xs font-medium text-neutral-700">Bearer token</label>
+                      <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-7 */
                         type="password"
                         value={ed.bearerToken}
                         onChange={(e) => setEd({ ...ed, bearerToken: e.target.value })}
@@ -860,10 +861,10 @@ export function McpSection() {
                       />
                     </div>
                     <div>
-                      <label className="mb-1 block text-xs font-medium text-neutral-700">
+                      <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-12 */ className="mb-1 block text-xs font-medium text-neutral-700">
                         Or env var name <span className="font-normal text-neutral-400">(optional)</span>
                       </label>
-                      <Input
+                      <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.input-8 */
                         value={ed.bearerTokenEnv}
                         onChange={(e) => setEd({ ...ed, bearerTokenEnv: e.target.value })}
                         placeholder="GITHUB_TOKEN"
@@ -871,7 +872,7 @@ export function McpSection() {
                     </div>
                   </div>
                 )}
-                <KeyValueEditor
+                <KeyValueEditor /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.keyvalueeditor-2 */
                   title="Custom HTTP headers"
                   hint="Optional extra headers (e.g. X-Api-Key). Authorization is set automatically for Bearer/OAuth."
                   rows={ed.headerRows}
@@ -884,20 +885,20 @@ export function McpSection() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-medium text-neutral-700">Tool approval</label>
-                <select
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-13 */ className="mb-1 block text-xs font-medium text-neutral-700">Tool approval</label>
+                <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-5 */
                   className={selectClass}
                   value={ed.approval}
                   onChange={(e) => setEd({ ...ed, approval: e.target.value as 'default' | 'always' | 'never' })}
                 >
-                  <option value="default">Follow session permissions</option>
-                  <option value="always">Always ask before calling tools</option>
-                  <option value="never">Never ask (run automatically)</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-10 */ value="default">Follow session permissions</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-11 */ value="always">Always ask before calling tools</option>
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-12 */ value="never">Never ask (run automatically)</option>
                 </select>
               </div>
               <div className="flex items-end pb-2">
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-700">
-                  <Switch
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.label-14 */ className="inline-flex cursor-pointer items-center gap-2 text-xs text-neutral-700">
+                  <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.switch-2 */
                     checked={ed.enabled}
                     onCheckedChange={(v) => setEd({ ...ed, enabled: v })}
                   />
@@ -940,14 +941,14 @@ export function McpSection() {
 
             <DialogFooter className="flex-wrap gap-2 sm:justify-between">
               <div>
-                <DepthOutlineButton type="button" size="sm" onClick={() => void handleTest()} disabled={testing || saving}>
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.depthoutlinebutton-3 */ type="button" size="sm" onClick={() => void handleTest()} disabled={testing || saving}>
                   {testing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plug className="h-3.5 w-3.5" />}
                   Test connection
                 </DepthOutlineButton>
               </div>
               <div className="flex flex-wrap gap-2">
                 {ed.transport !== 'stdio' && ed.authType === 'oauth' && (
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.depthoutlinebutton-4 */ data-eval-moment="evm-197ebri9nt4"
                     type="button"
                     size="sm"
                     onClick={() => void handleSave(true)}
@@ -957,7 +958,7 @@ export function McpSection() {
                     Save &amp; Sign in
                   </DepthOutlineButton>
                 )}
-                <Button type="button" variant="outline" size="sm" onClick={() => setEditorOpen(false)}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button-3 */ type="button" variant="outline" size="sm" onClick={() => setEditorOpen(false)}>
                   Cancel
                 </Button>
                 <ThreeDButton type="submit" size="sm" disabled={saving}>
@@ -971,7 +972,7 @@ export function McpSection() {
       </Dialog>
 
       {/* Import JSON modal */}
-      <Dialog open={importOpen} onOpenChange={setImportOpen}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.dialog-2 */ open={importOpen} onOpenChange={setImportOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>Import MCP configuration JSON</DialogTitle>
@@ -982,25 +983,25 @@ export function McpSection() {
           </DialogHeader>
           <div className="space-y-3">
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <select
+              <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-6 */
                 className={selectClass}
                 value={importScope}
                 onChange={(e) => setImportScope(e.target.value as 'global' | 'project')}
               >
-                <option value="global">Import into Global</option>
-                <option value="project">Import into Project</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-13 */ value="global">Import into Global</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-14 */ value="project">Import into Project</option>
               </select>
               {importScope === 'project' && (
-                <select className={selectClass} value={importProjectRoot} onChange={(e) => setImportProjectRoot(e.target.value)}>
+                <select /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.select-7 */ className={selectClass} value={importProjectRoot} onChange={(e) => setImportProjectRoot(e.target.value)}>
                   {(data?.workspaces ?? []).map((w) => (
-                    <option key={w.id} value={w.root}>
+                    <option /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.option-15 */ key={w.id} value={w.root}>
                       {w.name}
                     </option>
                   ))}
                 </select>
               )}
             </div>
-            <Textarea
+            <Textarea /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.textarea */
               value={importJson}
               onChange={(e) => setImportJson(e.target.value)}
               rows={12}
@@ -1009,10 +1010,10 @@ export function McpSection() {
             />
           </div>
           <DialogFooter>
-            <Button variant="outline" size="sm" onClick={() => setImportOpen(false)}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button-4 */ variant="outline" size="sm" onClick={() => setImportOpen(false)}>
               Cancel
             </Button>
-            <ThreeDButton size="sm" onClick={() => void handleImport()} disabled={importing || !importJson.trim()}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.threedbutton-3 */ size="sm" onClick={() => void handleImport()} disabled={importing || !importJson.trim()}>
               {importing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
               Import servers
             </ThreeDButton>
@@ -1021,7 +1022,7 @@ export function McpSection() {
       </Dialog>
 
       {/* Logs modal */}
-      <Dialog open={logsModal !== null} onOpenChange={(open) => { if (!open) setLogsModal(null); }}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.dialog-3 */ open={logsModal !== null} onOpenChange={(open) => { if (!open) setLogsModal(null); }}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
             <DialogTitle>{logsModal?.title}</DialogTitle>
@@ -1030,13 +1031,13 @@ export function McpSection() {
             {logsModal && logsModal.lines.length > 0 ? logsModal.lines.join('\n') : 'No server logs recorded yet.'}
           </pre>
           <DialogFooter>
-            <Button variant="outline" size="sm" onClick={() => setLogsModal(null)}>Close</Button>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button-5 */ variant="outline" size="sm" onClick={() => setLogsModal(null)}>Close</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {/* Remove confirm modal */}
-      <Dialog open={confirmRemove !== null} onOpenChange={(open) => { if (!open) setConfirmRemove(null); }}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.dialog-4 */ open={confirmRemove !== null} onOpenChange={(open) => { if (!open) setConfirmRemove(null); }}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle>Remove {confirmRemove?.name}?</DialogTitle>
@@ -1046,8 +1047,8 @@ export function McpSection() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="outline" size="sm" onClick={() => setConfirmRemove(null)}>Cancel</Button>
-            <ThreeDButton variant="danger" size="sm" onClick={() => void handleRemove()}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.button-6 */ variant="outline" size="sm" onClick={() => setConfirmRemove(null)}>Cancel</Button>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::McpSection.threedbutton-4 */ variant="danger" size="sm" onClick={() => void handleRemove()}>
               <Trash2 className="h-3.5 w-3.5" />
               Remove
             </ThreeDButton>
@@ -1058,6 +1059,7 @@ export function McpSection() {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup
 function ServerGroup({
   title,
   hint,
@@ -1123,8 +1125,8 @@ function ServerGroup({
                     </p>
                   )}
                   {s.tools.length > 0 && (
-                    <details className="mt-1.5">
-                      <summary className="cursor-pointer text-[0.6875rem] text-neutral-600 hover:text-neutral-900">
+                    <details /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.details */ className="mt-1.5">
+                      <summary /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.summary */ className="cursor-pointer text-[0.6875rem] text-neutral-600 hover:text-neutral-900">
                         <Wrench className="mr-1 inline h-3 w-3" />
                         {s.toolCount} tools · click to inspect
                       </summary>
@@ -1143,19 +1145,19 @@ function ServerGroup({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <Switch
+                  <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.switch */
                     aria-label={`Enable ${s.name}`}
                     checked={s.enabled}
                     disabled={isBusy}
                     onCheckedChange={(v) => onToggle(s, v)}
                   />
                   {s.authType === 'oauth' && (
-                    <DepthOutlineButton size="xs" disabled={isBusy} onClick={() => onSignIn(s)}>
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.depthoutlinebutton */ size="xs" disabled={isBusy} onClick={() => onSignIn(s)}>
                       <KeyRound className="h-3 w-3" />
                       {s.hasOAuthToken ? 'Re-sign in' : 'Sign in'}
                     </DepthOutlineButton>
                   )}
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.depthoutlinebutton-2 */
                     size="xs"
                     disabled={isBusy || !s.enabled}
                     onClick={() => onRestart(s)}
@@ -1163,13 +1165,13 @@ function ServerGroup({
                   >
                     <RotateCw className={cn('h-3 w-3', s.state === 'starting' && 'animate-spin')} />
                   </DepthOutlineButton>
-                  <DepthOutlineButton size="xs" onClick={() => onLogs(s)} title="View server logs">
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.depthoutlinebutton-3 */ size="xs" onClick={() => onLogs(s)} title="View server logs">
                     Logs
                   </DepthOutlineButton>
-                  <DepthOutlineButton size="xs" onClick={() => onEdit(s)} title="Edit server">
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.depthoutlinebutton-4 */ size="xs" onClick={() => onEdit(s)} title="Edit server">
                     <Pencil className="h-3 w-3" />
                   </DepthOutlineButton>
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::ServerGroup.button */
                     variant="outline"
                     size="icon"
                     className="h-7 w-7 text-red-600 hover:bg-red-50"
@@ -1188,6 +1190,7 @@ function ServerGroup({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::StatusBadge
 function StatusBadge({ server: s }: { server: McpServerStatusDto }) {
   if (!s.enabled || s.state === 'disabled')
     return <Badge variant="secondary" className="text-[0.625rem] font-normal">Disabled</Badge>;
@@ -1211,6 +1214,7 @@ function StatusBadge({ server: s }: { server: McpServerStatusDto }) {
   return <Badge variant="destructive" className="text-[0.625rem] font-normal">Failed</Badge>;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard
 function OAuthPendingCard({
   url,
   server,
@@ -1233,24 +1237,24 @@ function OAuthPendingCard({
         Authorize <strong>{server}</strong> in your browser to finish connecting.
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
-        <ThreeDButton size="sm" onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}>
+        <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.threedbutton */ size="sm" onClick={() => window.open(url, '_blank', 'noopener,noreferrer')}>
           <ExternalLink className="h-3.5 w-3.5" />
           Open sign-in page
         </ThreeDButton>
-        <Button variant="outline" size="sm" onClick={() => void onCancel()}>Cancel sign-in</Button>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.button */ variant="outline" size="sm" onClick={() => void onCancel()}>Cancel sign-in</Button>
       </div>
-      <details className="mt-2.5">
-        <summary className="cursor-pointer text-[0.6875rem] text-neutral-500 hover:text-neutral-800">
+      <details /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.details */ className="mt-2.5">
+        <summary /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.summary */ className="cursor-pointer text-[0.6875rem] text-neutral-500 hover:text-neutral-800">
           Browser opened on a different machine? Paste the redirect URL here
         </summary>
         <div className="mt-2 flex gap-2">
-          <Input
+          <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.input */
             value={redirect}
             onChange={(e) => setRedirect(e.target.value)}
             placeholder="http://127.0.0.1:PORT/callback?code=…&state=…"
             className="font-mono text-xs"
           />
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::OAuthPendingCard.button-2 */ data-eval-moment="evm-2dnj9056yok"
             size="sm"
             disabled={!redirect.trim() || submitting}
             onClick={async () => {
@@ -1267,6 +1271,7 @@ function OAuthPendingCard({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor
 function KeyValueEditor({
   title,
   hint,
@@ -1285,8 +1290,8 @@ function KeyValueEditor({
   return (
     <div>
       <div className="mb-1.5 flex items-center justify-between">
-        <label className="text-xs font-medium text-neutral-700">{title}</label>
-        <button
+        <label /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor.label */ className="text-xs font-medium text-neutral-700">{title}</label>
+        <button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor.button */ data-eval-moment="evm-0lvr6n9jevp"
           type="button"
           onClick={() => onChange([...rows, { key: '', value: '' }])}
           className="inline-flex items-center gap-1 text-[0.6875rem] text-neutral-600 hover:text-neutral-900"
@@ -1301,7 +1306,7 @@ function KeyValueEditor({
         <div className="space-y-1.5">
           {rows.map((row, idx) => (
             <div key={idx} className="flex gap-1.5">
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor.input */
                 value={row.key}
                 onChange={(e) =>
                   onChange(rows.map((r, i) => (i === idx ? { ...r, key: e.target.value, isSet: false } : r)))
@@ -1309,14 +1314,14 @@ function KeyValueEditor({
                 placeholder={keyPlaceholder}
                 className={cn(inputClass, 'w-2/5 font-mono')}
               />
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor.input-2 */
                 type={row.isSet ? 'text' : 'password'}
                 value={row.isSet ? '' : row.value}
                 onChange={(e) => onChange(rows.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r)))}
                 placeholder={row.isSet ? `Saved (${row.hint ?? '••••'}) — type to replace` : valuePlaceholder}
                 className={cn(inputClass, 'flex-1 font-mono')}
               />
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/settings/McpSection::KeyValueEditor.button-2 */
                 type="button"
                 onClick={() => onChange(rows.filter((_, i) => i !== idx))}
                 className="px-1.5 text-neutral-400 hover:text-red-600"

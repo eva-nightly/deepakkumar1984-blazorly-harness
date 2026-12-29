@@ -21,6 +21,7 @@ export type PasswordFieldInputProps = Readonly<
 >;
 
 // Opensource UI — PasswordFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/password-field-input::PasswordFieldInput
 export const PasswordFieldInput = forwardRef<
   HTMLInputElement,
   PasswordFieldInputProps
@@ -59,7 +60,7 @@ export const PasswordFieldInput = forwardRef<
       className={cn('w-full font-sans', containerClassName)}
     >
       {label ? (
-        <label
+        <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/password-field-input::PasswordFieldInput.label */
           htmlFor={inputId}
           className="mb-1.5 block text-xs font-medium text-neutral-900"
         >
@@ -73,7 +74,7 @@ export const PasswordFieldInput = forwardRef<
       ) : null}
 
       <div className="relative">
-        <input
+        <input /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/password-field-input::PasswordFieldInput.input */
           ref={ref}
           id={inputId}
           type={visible ? 'text' : 'password'}
@@ -92,7 +93,7 @@ export const PasswordFieldInput = forwardRef<
           {...props}
         />
 
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/password-field-input::PasswordFieldInput.button */
           type="button"
           disabled={disabled}
           aria-label={visible ? hideLabel : showLabel}
@@ -109,7 +110,7 @@ export const PasswordFieldInput = forwardRef<
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+        <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/password-field-input::PasswordFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
           {errorMessage}
         </p>
       ) : hint ? (

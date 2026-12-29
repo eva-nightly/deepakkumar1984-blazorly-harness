@@ -26,6 +26,7 @@ interface SourceControlPanelProps {
   onSelectChange?: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel
 export function SourceControlPanel({ workspace, onSelectChange }: SourceControlPanelProps) {
   const queryClient = useQueryClient();
   const activeGitDiff = useWorkspaceStore((s) => s.activeGitDiff);
@@ -131,7 +132,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
         </div>
 
         <div className="flex shrink-0 items-center gap-0.5">
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.button */
             size="icon-sm"
             variant="ghost"
             disabled={busyAction !== null}
@@ -141,7 +142,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
           >
             <ArrowDown className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.button-2 */
             size="icon-sm"
             variant="ghost"
             disabled={busyAction !== null}
@@ -151,7 +152,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
           >
             <ArrowUp className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.button-3 */
             size="icon-sm"
             variant="ghost"
             disabled={busyAction !== null}
@@ -161,7 +162,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
           >
             <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.button-4 */
             size="icon-sm"
             variant="ghost"
             aria-label="Refresh Git status"
@@ -175,7 +176,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
 
       {/* Commit box */}
       <div className="space-y-1.5 border-b border-border px-2.5 pb-2.5">
-        <Textarea
+        <Textarea /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.textarea */
           rows={2}
           value={commitMessage}
           onChange={(e) => setCommitMessage(e.target.value)}
@@ -188,7 +189,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
           placeholder="Commit message (⌘Enter)…"
           className="min-h-[54px] resize-none text-xs"
         />
-        <Button
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.button-5 */
           size="xs"
           className="w-full"
           disabled={busyAction !== null || !commitMessage.trim() || status.staged.length === 0}
@@ -208,7 +209,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
         ) : (
           <>
             {status.staged.length > 0 && (
-              <ChangeGroup
+              <ChangeGroup /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.changegroup */
                 title="Staged"
                 badgeVariant="success"
                 items={status.staged}
@@ -227,7 +228,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
             )}
 
             {status.unstaged.length > 0 && (
-              <ChangeGroup
+              <ChangeGroup /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.changegroup-2 */
                 title="Modified"
                 badgeVariant="warning"
                 items={status.unstaged}
@@ -250,7 +251,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
             )}
 
             {status.untracked.length > 0 && (
-              <ChangeGroup
+              <ChangeGroup /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::SourceControlPanel.changegroup-3 */
                 title="Untracked"
                 badgeVariant="secondary"
                 items={status.untracked}
@@ -278,6 +279,7 @@ export function SourceControlPanel({ workspace, onSelectChange }: SourceControlP
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::ChangeGroup
 function ChangeGroup({
   title,
   badgeVariant,
@@ -312,7 +314,7 @@ function ChangeGroup({
             {items.length}
           </Badge>
         </div>
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::ChangeGroup.button */
           type="button"
           onClick={onGroupAction}
           className="text-[0.6875rem] text-muted-foreground hover:text-foreground cursor-pointer"
@@ -334,7 +336,7 @@ function ChangeGroup({
                   : 'text-foreground/85 hover:bg-accent/70 hover:text-foreground',
               )}
             >
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::ChangeGroup.button-2 */
                 type="button"
                 onClick={() => onClickItem(item.path)}
                 title={`View diff for ${item.display}`}
@@ -344,7 +346,7 @@ function ChangeGroup({
               </button>
 
               <div className="flex shrink-0 items-center opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::ChangeGroup.button-3 */
                   type="button"
                   title="Open in editor"
                   aria-label={`Open ${item.path} in editor`}
@@ -353,7 +355,7 @@ function ChangeGroup({
                 >
                   <FileCode2 className="h-3 w-3" />
                 </button>
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/editor/SourceControlPanel::ChangeGroup.button-4 */
                   type="button"
                   title={itemActionTitle}
                   aria-label={`${itemActionTitle} ${item.path}`}

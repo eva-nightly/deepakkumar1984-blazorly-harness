@@ -24,6 +24,7 @@ const defaultShortcuts: KeyboardShortcut[] = [
 ];
 
 // Opensource UI — KeyboardShortcutsCard
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/keyboard-shortcuts-card::KeyboardShortcutsCard
 export const KeyboardShortcutsCard = forwardRef<
   HTMLDivElement,
   KeyboardShortcutsCardProps

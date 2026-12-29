@@ -24,6 +24,7 @@ export type CheckboxFieldInputProps = Readonly<
 >;
 
 // Opensource UI — CheckboxFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/checkbox-field-input::CheckboxFieldInput
 export const CheckboxFieldInput = forwardRef<
   HTMLInputElement,
   CheckboxFieldInputProps
@@ -69,7 +70,7 @@ export const CheckboxFieldInput = forwardRef<
       data-error={error || undefined}
       className={cn('w-full font-sans', containerClassName)}
     >
-      <label
+      <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/checkbox-field-input::CheckboxFieldInput.label */
         htmlFor={inputId}
         className={cn(
           'flex cursor-pointer items-start gap-2.5 select-none',
@@ -77,7 +78,7 @@ export const CheckboxFieldInput = forwardRef<
         )}
       >
         <span className="relative mt-0.5 shrink-0">
-          <input
+          <input /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/checkbox-field-input::CheckboxFieldInput.checkbox */
             ref={ref}
             id={inputId}
             type="checkbox"
@@ -134,7 +135,7 @@ export const CheckboxFieldInput = forwardRef<
       </label>
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+        <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/checkbox-field-input::CheckboxFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
           {errorMessage}
         </p>
       ) : null}

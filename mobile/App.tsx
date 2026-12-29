@@ -19,6 +19,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'machines', label: 'Machines' },
 ];
 
+// @uxid mobile/App::MainShell
 function MainShell() {
   const { hydrated, palette, themeMode, activeEnv } = useMobileStore();
   const [tab, setTab] = useState<TabKey>('chats');
@@ -40,7 +41,7 @@ function MainShell() {
       {/* Top Machine Bar */}
       <View style={[styles.header, { backgroundColor: palette.surface, borderBottomColor: palette.border }]}>
         <Text style={[styles.brand, { color: palette.text }]}>Blazorly</Text>
-        <TouchableOpacity
+        <TouchableOpacity /* @uxid mobile/App::MainShell.touchableopacity */
           onPress={() => setTab('machines')}
           style={[styles.machineChip, { backgroundColor: palette.card, borderColor: palette.border }]}
         >
@@ -64,7 +65,7 @@ function MainShell() {
         {effectiveTab === 'files' && <FilesAndGitScreen />}
         {effectiveTab === 'terminal' && <TerminalScreen />}
         {effectiveTab === 'services' && <ServicesScreen />}
-        {effectiveTab === 'machines' && <MachinesScreen onConnected={() => setTab('chats')} />}
+        {effectiveTab === 'machines' && <MachinesScreen /* @uxid mobile/App::MainShell.machinesscreen */ onConnected={() => setTab('chats')} />}
       </View>
 
       {/* Bottom Tab Bar */}
@@ -73,7 +74,7 @@ function MainShell() {
           const active = effectiveTab === item.key;
           const disabled = !activeEnv && item.key !== 'machines';
           return (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/App::MainShell.touchableopacity-2 */
               key={item.key}
               disabled={disabled}
               onPress={() => setTab(item.key)}
@@ -96,6 +97,7 @@ function MainShell() {
   );
 }
 
+// @uxid mobile/App::App
 export default function App() {
   return (
     <SafeAreaProvider>

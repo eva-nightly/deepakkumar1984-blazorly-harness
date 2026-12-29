@@ -62,6 +62,7 @@ interface TokenInputProps {
  * on blur or Enter. Clamping on every keystroke made the field unusable: clearing it reset the
  * value and the first digit snapped up to the minimum, so only the preset buttons worked.
  */
+// @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::TokenInput
 function TokenInput({ id, value, min, max, onCommit }: TokenInputProps) {
   const [text, setText] = useState(String(value));
   const [editing, setEditing] = useState(false);
@@ -86,7 +87,7 @@ function TokenInput({ id, value, min, max, onCommit }: TokenInputProps) {
   };
 
   return (
-    <Input
+    <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::TokenInput.input */
       id={id}
       type="text"
       inputMode="numeric"
@@ -132,6 +133,7 @@ function sumToolCalls(toolCalls: Record<string, number> | number | null | undefi
   return total;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection
 export function ContextSection({
   draft,
   onChange,
@@ -222,7 +224,7 @@ export function ContextSection({
             <span className="text-xs font-medium text-foreground">Session storage</span>
             <span className="text-[0.6875rem] text-muted-foreground">Applies after restart</span>
           </div>
-          <div role="radiogroup" aria-label="Session storage backend" className="grid grid-cols-2 gap-1.5">
+          <div /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.div */ role="radiogroup" aria-label="Session storage backend" className="grid grid-cols-2 gap-1.5">
             {(
               [
                 { id: 'sqlite', label: 'SQLite', sub: 'Single database', icon: Database },
@@ -232,7 +234,7 @@ export function ContextSection({
               const Icon = opt.icon;
               const active = draft.persistence === opt.id;
               return (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button */
                   key={opt.id}
                   type="button"
                   role="radio"
@@ -256,10 +258,10 @@ export function ContextSection({
           </div>
         </div>
 
-        <label className="flex flex-col justify-between gap-1.5">
+        <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label */ className="flex flex-col justify-between gap-1.5">
           <span className="text-xs font-medium text-foreground">First-byte timeout</span>
           <div className="relative">
-            <Input
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.input */
               type="number"
               min={0}
               max={600}
@@ -279,7 +281,7 @@ export function ContextSection({
       <section className="space-y-4 rounded-xl border border-border bg-card p-4">
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="compaction-threshold" className="text-xs font-medium text-foreground">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label-2 */ htmlFor="compaction-threshold" className="text-xs font-medium text-foreground">
               Auto-compaction trigger
             </label>
             <div className="flex items-center gap-2">
@@ -289,7 +291,7 @@ export function ContextSection({
             </div>
           </div>
 
-          <input
+          <input /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.range */
             id="compaction-threshold"
             type="range"
             min={0.2}
@@ -306,7 +308,7 @@ export function ContextSection({
               {[0.6, 0.75, 0.85, 0.9].map((v) => {
                 const active = Math.abs(draft.compactionThreshold - v) < 0.01;
                 return (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button-2 */
                     key={v}
                     type="button"
                     onClick={() => onChange({ compactionThreshold: v })}
@@ -330,14 +332,14 @@ export function ContextSection({
           {/* Context Window cap / fallback with quick presets */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="ctx-window-input" className="text-xs font-medium text-foreground">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label-3 */ htmlFor="ctx-window-input" className="text-xs font-medium text-foreground">
                 Context window limit
               </label>
               <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">
                 {formatTokens(draft.contextWindowTokens)}
               </span>
             </div>
-            <TokenInput
+            <TokenInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.tokeninput */
               id="ctx-window-input"
               value={draft.contextWindowTokens}
               min={WINDOW_MIN}
@@ -346,7 +348,7 @@ export function ContextSection({
             />
             <div className="flex flex-wrap gap-1">
               {WINDOW_PRESETS.map((p) => (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button-3 */
                   key={p.label}
                   type="button"
                   onClick={() => onChange({ contextWindowTokens: p.value })}
@@ -376,7 +378,7 @@ export function ContextSection({
                     <span className="font-mono">{formatTokens(draft.contextWindowTokens)}</span>.
                   </span>{' '}
                   {onJumpToProviders && (
-                    <button
+                    <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button-4 */
                       type="button"
                       onClick={onJumpToProviders}
                       className="cursor-pointer font-medium underline underline-offset-2 hover:opacity-80"
@@ -400,14 +402,14 @@ export function ContextSection({
           {/* Max Output Tokens with quick presets */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <label htmlFor="max-output-input" className="text-xs font-medium text-foreground">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label-4 */ htmlFor="max-output-input" className="text-xs font-medium text-foreground">
                 Max output per turn
               </label>
               <span className="font-mono text-[0.6875rem] tabular-nums text-muted-foreground">
                 {formatTokens(draft.maxOutputTokens)}
               </span>
             </div>
-            <TokenInput
+            <TokenInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.tokeninput-2 */
               id="max-output-input"
               value={draft.maxOutputTokens}
               min={OUTPUT_MIN}
@@ -416,7 +418,7 @@ export function ContextSection({
             />
             <div className="flex flex-wrap gap-1">
               {OUTPUT_PRESETS.map((p) => (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button-5 */
                   key={p.label}
                   type="button"
                   onClick={() => onChange({ maxOutputTokens: p.value })}
@@ -436,7 +438,7 @@ export function ContextSection({
 
         {/* Collapsible Advanced pruning / spill limits */}
         <div className="border-t border-border/70 pt-3">
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.button-6 */
             type="button"
             aria-expanded={advancedOpen}
             onClick={() => setAdvancedOpen((v) => !v)}
@@ -452,9 +454,9 @@ export function ContextSection({
 
           {advancedOpen && (
             <div className="mt-3 grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label-5 */ className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-foreground">Tool-output spill threshold (chars)</span>
-                <TokenInput
+                <TokenInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.tokeninput-3 */
                   id="spill-threshold-input"
                   value={draft.spillThresholdChars}
                   min={1000}
@@ -466,9 +468,9 @@ export function ContextSection({
                 </span>
               </label>
 
-              <label className="flex flex-col gap-1.5">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.label-6 */ className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-foreground">Compaction pruner limit (chars)</span>
-                <TokenInput
+                <TokenInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.tokeninput-4 */
                   id="pruner-limit-input"
                   value={draft.compactionPrunerChars}
                   min={256}
@@ -493,7 +495,7 @@ export function ContextSection({
               Daily turns, tokens, cache hits, and tool counts stored locally. Never leaves this machine.
             </p>
           </div>
-          <Switch
+          <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/ContextSection::ContextSection.switch */
             aria-label="Local usage telemetry"
             checked={draft.telemetryEnabled}
             onCheckedChange={(v) => onChange({ telemetryEnabled: v })}

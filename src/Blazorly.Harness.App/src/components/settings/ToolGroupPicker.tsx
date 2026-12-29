@@ -17,6 +17,7 @@ interface ToolGroupPickerProps {
   columns?: 1 | 2;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker
 export function ToolGroupPicker({
   groups,
   allToolNames,
@@ -76,7 +77,7 @@ export function ToolGroupPicker({
       {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <SearchInput
+        <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker.searchinput */
           compact
           containerClassName="min-w-[200px] max-w-xs flex-1"
           value={filter}
@@ -91,7 +92,7 @@ export function ToolGroupPicker({
             {isAllEnabled ? `All ${allToolNames.length} enabled` : `${activeSet.size} / ${allToolNames.length}`}
           </span>
           {!isAllEnabled && (
-            <Button size="xs" variant="outline" onClick={() => onChange(null)}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker.button */ size="xs" variant="outline" onClick={() => onChange(null)}>
               <RotateCcw className="h-3 w-3" />
               Enable all
             </Button>
@@ -119,8 +120,8 @@ export function ToolGroupPicker({
             return (
               <div key={group.id} className="flex flex-col justify-between rounded-xl border border-border bg-card p-3">
                 <div className="flex items-start justify-between gap-2">
-                  <label className="flex min-w-0 items-start gap-2 cursor-pointer select-none">
-                    <Checkbox
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker.label */ className="flex min-w-0 items-start gap-2 cursor-pointer select-none">
+                    <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker.checkbox */
                       className="mt-0.5"
                       checked={allChecked ? true : someChecked ? 'indeterminate' : false}
                       onCheckedChange={(v) => toggleGroup(names, v === true)}
@@ -143,7 +144,7 @@ export function ToolGroupPicker({
                   {group.tools.map((tool) => {
                     const on = activeSet.has(tool.name);
                     return (
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ToolGroupPicker::ToolGroupPicker.button-2 */
                         key={tool.name}
                         type="button"
                         onClick={() => toggleTool(tool.name, !on)}

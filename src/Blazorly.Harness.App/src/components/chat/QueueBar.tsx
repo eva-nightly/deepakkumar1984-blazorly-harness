@@ -14,6 +14,7 @@ interface QueueBarProps {
   onMutated: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar
 export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
@@ -77,14 +78,14 @@ export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarP
               </Badge>
 
               {isEditing ? (
-                <form
+                <form /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.form */ data-eval-moment="evm-26ymh4w438v"
                   className="flex min-w-0 flex-1 items-center gap-1.5"
                   onSubmit={(e) => {
                     e.preventDefault();
                     void handleSaveEdit(item.id);
                   }}
                 >
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.input */
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     className="h-7 text-xs"
@@ -93,7 +94,7 @@ export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarP
                   <Button size="icon-sm" type="submit" disabled={busy || !draft.trim()} aria-label="Save edit">
                     <Check className="h-3.5 w-3.5" />
                   </Button>
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.button */
                     size="icon-sm"
                     variant="ghost"
                     onClick={() => setEditingId(null)}
@@ -107,7 +108,7 @@ export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarP
                   <span className="min-w-0 flex-1 truncate text-foreground">{item.text}</span>
                   <div className="flex shrink-0 items-center gap-0.5">
                     {item.lane === 'next-turn' && (
-                      <Button
+                      <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.button-2 */ data-eval-moment="evm-14stwvrgo5s"
                         size="xs"
                         variant="ghost"
                         disabled={busy}
@@ -119,7 +120,7 @@ export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarP
                       </Button>
                     )}
                     {item.editable && (
-                      <Button
+                      <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.button-3 */
                         size="icon-sm"
                         variant="ghost"
                         disabled={busy}
@@ -132,7 +133,7 @@ export function QueueBar({ sessionId, nextTurn, nextStep, onMutated }: QueueBarP
                         <Pencil className="h-3.5 w-3.5 text-muted-foreground" />
                       </Button>
                     )}
-                    <Button
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/QueueBar::QueueBar.button-4 */
                       size="icon-sm"
                       variant="ghost"
                       disabled={busy}

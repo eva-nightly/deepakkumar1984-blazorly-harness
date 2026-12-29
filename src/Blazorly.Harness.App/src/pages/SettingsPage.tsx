@@ -136,6 +136,7 @@ function normalizeTab(raw: string | null): SettingsTabId {
   return 'providers';
 }
 
+// @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage
 export function SettingsPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -330,7 +331,7 @@ export function SettingsPage() {
       {/* Top settings bar */}
       <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4">
         <div className="flex min-w-0 items-center gap-2">
-          <Button size="icon-sm" variant="ghost" onClick={() => navigate(-1)} aria-label="Back">
+          <Button /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.button */ size="icon-sm" variant="ghost" onClick={() => navigate(-1)} aria-label="Back">
             <ArrowLeft className="h-4 w-4 text-neutral-600" />
           </Button>
           <h1 className="text-sm font-semibold tracking-tight text-neutral-900">Settings</h1>
@@ -340,11 +341,11 @@ export function SettingsPage() {
         <div className="flex shrink-0 items-center gap-2">
           {isDirty ? (
             <>
-              <Button size="xs" variant="ghost" disabled={saving} onClick={handleDiscard}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.button-2 */ size="xs" variant="ghost" disabled={saving} onClick={handleDiscard}>
                 <RotateCcw className="h-3.5 w-3.5" />
                 Discard
               </Button>
-              <ThreeDButton size="xs" disabled={saving || Boolean(loadError)} onClick={() => void handleSave()}>
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.threedbutton */ data-eval-moment="evm-1wws37d4hjo" size="xs" disabled={saving || Boolean(loadError)} onClick={() => void handleSave()}>
                 {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Save className="h-3.5 w-3.5" />}
                 {saving ? 'Saving…' : 'Save changes'}
               </ThreeDButton>
@@ -371,7 +372,7 @@ export function SettingsPage() {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
           return (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.button-3 */
               key={tab.id}
               type="button"
               aria-current={active ? 'page' : undefined}
@@ -404,7 +405,7 @@ export function SettingsPage() {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.button-4 */
                 key={tab.id}
                 type="button"
                 aria-current={active ? 'page' : undefined}
@@ -465,14 +466,14 @@ export function SettingsPage() {
                 <p className="text-sm text-destructive-text">
                   {error instanceof Error ? error.message : 'Unable to load settings.'}
                 </p>
-                <Button size="sm" variant="outline" onClick={() => void refetch()}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.button-5 */ size="sm" variant="outline" onClick={() => void refetch()}>
                   Retry
                 </Button>
               </div>
             ) : activeTab === 'providers' ? (
               <ProvidersSection settings={settings} disabled={Boolean(loadError)} />
             ) : activeTab === 'answers' ? (
-              <AnswersSection
+              <AnswersSection /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.answerssection */
                 value={draft.answerStyle}
                 onChange={(answerStyle) => setDraft((cur) => (cur ? { ...cur, answerStyle } : cur))}
                 terseOutputOn={draft.tokenSaver.terseOutput}
@@ -480,7 +481,7 @@ export function SettingsPage() {
                 onJumpToTokenSaver={() => selectTab('tokensaver')}
               />
             ) : activeTab === 'tokensaver' ? (
-              <TokenSaverSection
+              <TokenSaverSection /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.tokensaversection */
                 draft={draft.tokenSaver}
                 onChange={(patch) =>
                   setDraft((cur) => (cur ? { ...cur, tokenSaver: { ...cur.tokenSaver, ...patch } } : cur))
@@ -488,7 +489,7 @@ export function SettingsPage() {
                 compressionStats={settings.tokenSaver.compressionStats}
               />
             ) : activeTab === 'context' ? (
-              <ContextSection
+              <ContextSection /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.contextsection */
                 draft={draft.context}
                 onChange={(patch) =>
                   setDraft((cur) => (cur ? { ...cur, context: { ...cur.context, ...patch } } : cur))
@@ -503,7 +504,7 @@ export function SettingsPage() {
             ) : activeTab === 'mcp' ? (
               <McpSection />
             ) : activeTab === 'capabilities' ? (
-              <CapabilitiesSection
+              <CapabilitiesSection /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.capabilitiessection */
                 settings={settings}
                 draft={draft.capabilities}
                 onChange={(patch) =>
@@ -511,7 +512,7 @@ export function SettingsPage() {
                 }
               />
             ) : (
-              <SandboxSection
+              <SandboxSection /* @uxid src/Blazorly.Harness.App/src/pages/SettingsPage::SettingsPage.sandboxsection */
                 settings={settings}
                 draft={draft.sandbox}
                 onChange={(patch) =>

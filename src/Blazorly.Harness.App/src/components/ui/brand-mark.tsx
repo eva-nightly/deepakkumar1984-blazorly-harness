@@ -1,5 +1,6 @@
 import { cn } from '@/lib/utils';
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/brand-mark::BrandMark
 export function BrandMark({ className, size = 22 }: { className?: string; size?: number }) {
   return (
     <svg

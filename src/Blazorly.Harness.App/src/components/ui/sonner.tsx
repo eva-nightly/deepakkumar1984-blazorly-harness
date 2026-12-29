@@ -2,6 +2,7 @@ import { Toaster as Sonner } from 'sonner';
 import { resolveTheme, useAppearanceStore } from '@/stores/appearance';
 
 // Styled to match Opensource UI ToastNotificationBanner across all light & dark themes
+// @uxid src/Blazorly.Harness.App/src/components/ui/sonner::Toaster
 export function Toaster() {
   const surface = useAppearanceStore((s) => s.surface);
 

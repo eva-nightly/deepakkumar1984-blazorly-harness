@@ -34,6 +34,7 @@ export type WorkspaceSwitcherDropdownProps = Readonly<
   } & ComponentPropsWithoutRef<'div'>
 >;
 
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceRow
 function WorkspaceRow({
   item,
   onSelect,
@@ -50,7 +51,7 @@ function WorkspaceRow({
   const isCreate = item.id === 'create';
 
   return (
-    <button
+    <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceRow.button */
       type="button"
       role="menuitem"
       aria-label={isCreate ? createLabel : item.name}
@@ -94,6 +95,7 @@ function WorkspaceRow({
 }
 
 // Opensource UI — WorkspaceSwitcherDropdown (inline-expanding bordered bar)
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceSwitcherDropdown
 export const WorkspaceSwitcherDropdown = forwardRef<
   HTMLDivElement,
   WorkspaceSwitcherDropdownProps
@@ -169,7 +171,7 @@ export const WorkspaceSwitcherDropdown = forwardRef<
               : 'border-neutral-200 hover:border-neutral-300',
           )}
         >
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceSwitcherDropdown.button */
             type="button"
             title={activeWorkspace?.subtitle}
             aria-label={`${triggerAriaLabel}: ${activeWorkspace?.name ?? emptyLabel}`}
@@ -205,14 +207,14 @@ export const WorkspaceSwitcherDropdown = forwardRef<
           </button>
 
           {open ? (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceSwitcherDropdown.div */
               id={menuId}
               role="menu"
               aria-label={menuAriaLabel}
               className="max-h-64 overflow-y-auto border-t border-neutral-100 py-1"
             >
               {workspaces.map((item) => (
-                <WorkspaceRow
+                <WorkspaceRow /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/workspace-switcher-dropdown::WorkspaceSwitcherDropdown.workspacerow */
                   key={item.id}
                   item={item}
                   createLabel={createLabel}

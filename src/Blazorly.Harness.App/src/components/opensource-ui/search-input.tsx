@@ -28,6 +28,7 @@ export type SearchInputProps = Readonly<
 };
 
 // Opensource UI — SearchInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/search-input::SearchInput
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
   function SearchInput(
     {
@@ -102,7 +103,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         data-error={error || undefined}
         className={cn('w-full font-sans', containerClassName)}
       >
-        <label htmlFor={inputId} className="sr-only">
+        <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/search-input::SearchInput.label */ htmlFor={inputId} className="sr-only">
           {label}
         </label>
 
@@ -117,7 +118,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
             )}
           />
 
-          <input
+          <input /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/search-input::SearchInput.search */
             ref={setRefs}
             id={inputId}
             type="search"
@@ -141,7 +142,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
           />
 
           {hasValue && !disabled ? (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/search-input::SearchInput.button */
               type="button"
               aria-label={clearLabel}
               onClick={handleClear}
@@ -156,7 +157,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
         </div>
 
         {error ? (
-          <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+          <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/search-input::SearchInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
             {errorMessage}
           </p>
         ) : hint ? (

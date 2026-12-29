@@ -7,6 +7,7 @@ import type { AppShellContext } from '@/components/layout/AppShell';
 import { ThreeDButton } from '@/components/opensource-ui';
 import { useWorkspaceStore } from '@/stores/workspace';
 
+// @uxid src/Blazorly.Harness.App/src/pages/CodePage::CodePage
 export function CodePage() {
   const { createNewChat } = useOutletContext<AppShellContext>();
   const activeWorkspaceId = useWorkspaceStore((s) => s.activeWorkspaceId);
@@ -33,7 +34,7 @@ export function CodePage() {
             {workspace?.name ?? 'Workspace editor'}
           </h1>
         </div>
-        <ThreeDButton size="xs" onClick={() => void createNewChat()}>
+        <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/CodePage::CodePage.threedbutton */ data-eval-moment="evm-2657ezzewzx" size="xs" onClick={() => void createNewChat()}>
           <MessageSquarePlus className="h-3.5 w-3.5" />
           New chat
         </ThreeDButton>

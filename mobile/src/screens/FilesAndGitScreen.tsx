@@ -17,6 +17,7 @@ import type {
 } from '../api/types';
 import { useMobileStore } from '../store/useMobileStore';
 
+// @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen
 export function FilesAndGitScreen() {
   const { palette, activeEnv, activeWorkspaceId, setActiveWorkspace } = useMobileStore();
 
@@ -144,7 +145,7 @@ export function FilesAndGitScreen() {
       {/* Top 3-way subtab */}
       <View style={[styles.topStrip, { backgroundColor: palette.surface, borderBottomColor: palette.border }]}>
         {(['files', 'git', 'browse'] as const).map((t) => (
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity */
             key={t}
             onPress={() => setSubTab(t)}
             style={[
@@ -166,14 +167,14 @@ export function FilesAndGitScreen() {
         openDoc ? (
           <View style={{ flex: 1 }}>
             <View style={[styles.docHeader, { borderBottomColor: palette.border, backgroundColor: palette.card }]}>
-              <TouchableOpacity onPress={() => setOpenDoc(null)}>
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-2 */ onPress={() => setOpenDoc(null)}>
                 <Text style={{ color: palette.accent, fontWeight: '600', fontSize: 13 }}>← Tree</Text>
               </TouchableOpacity>
               <Text style={{ color: palette.text, fontSize: 12, fontWeight: '600', flex: 1 }} numberOfLines={1}>
                 {openDoc.relativePath}
               </Text>
               {!openDoc.binary && !openDoc.tooLarge && (
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-3 */
                   disabled={savingFile || docDraft === openDoc.text}
                   onPress={() => void handleSaveFile()}
                   style={[styles.saveBtn, { backgroundColor: palette.primary, opacity: docDraft !== openDoc.text ? 1 : 0.4 }]}
@@ -184,7 +185,7 @@ export function FilesAndGitScreen() {
                 </TouchableOpacity>
               )}
             </View>
-            <TextInput
+            <TextInput /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.textinput */
               value={openDoc.binary ? '(Binary file)' : docDraft}
               onChangeText={setDocDraft}
               editable={!openDoc.binary && !openDoc.tooLarge}
@@ -197,7 +198,7 @@ export function FilesAndGitScreen() {
         ) : (
           <ScrollView contentContainerStyle={{ padding: 12, gap: 6 }}>
             {relDir !== '' && (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-4 */
                 onPress={() => {
                   const parent = relDir.includes('/') ? relDir.slice(0, relDir.lastIndexOf('/')) : '';
                   void loadFiles(parent);
@@ -208,7 +209,7 @@ export function FilesAndGitScreen() {
               </TouchableOpacity>
             )}
             {entries.map((entry) => (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-5 */
                 key={entry.relativePath}
                 onPress={() => void handleOpenFile(entry)}
                 style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -225,7 +226,7 @@ export function FilesAndGitScreen() {
         selectedDiffPath ? (
           <View style={{ flex: 1 }}>
             <View style={[styles.docHeader, { borderBottomColor: palette.border, backgroundColor: palette.card }]}>
-              <TouchableOpacity onPress={() => setSelectedDiffPath(null)}>
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-6 */ onPress={() => setSelectedDiffPath(null)}>
                 <Text style={{ color: palette.accent, fontWeight: '600', fontSize: 13 }}>← Changes</Text>
               </TouchableOpacity>
               <Text style={{ color: palette.text, fontSize: 12, fontWeight: '600', flex: 1 }} numberOfLines={1}>
@@ -250,7 +251,7 @@ export function FilesAndGitScreen() {
                   Branch: {gitStatus.branch} · {gitStatus.total} changed file(s)
                 </Text>
                 {gitStatus.staged.map((c) => (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-7 */
                     key={`s:${c.path}`}
                     onPress={() => void handleViewDiff(c.path, true, false)}
                     style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -261,7 +262,7 @@ export function FilesAndGitScreen() {
                   </TouchableOpacity>
                 ))}
                 {gitStatus.unstaged.map((c) => (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-8 */
                     key={`u:${c.path}`}
                     onPress={() => void handleViewDiff(c.path, false, false)}
                     style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -272,7 +273,7 @@ export function FilesAndGitScreen() {
                   </TouchableOpacity>
                 ))}
                 {gitStatus.untracked.map((c) => (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-9 */
                     key={`n:${c.path}`}
                     onPress={() => void handleViewDiff(c.path, false, true)}
                     style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}
@@ -293,14 +294,14 @@ export function FilesAndGitScreen() {
               {hostBrowse?.path ?? '…'}
             </Text>
             <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
-              <TextInput
+              <TextInput /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.textinput-2 */
                 value={newWsName}
                 onChangeText={setNewWsName}
                 placeholder="Workspace name"
                 placeholderTextColor={palette.textMuted}
                 style={[styles.nameInput, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surface }]}
               />
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-10 */
                 onPress={() => void handleAddWorkspaceFromBrowse()}
                 style={[styles.saveBtn, { backgroundColor: palette.primary, justifyContent: 'center' }]}
               >
@@ -310,7 +311,7 @@ export function FilesAndGitScreen() {
           </View>
 
           {hostBrowse?.parent && (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-11 */
               onPress={() => void loadHostBrowse(hostBrowse.parent!)}
               style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}
             >
@@ -321,7 +322,7 @@ export function FilesAndGitScreen() {
           {hostBrowse?.entries
             .filter((e) => e.isDirectory)
             .map((dir) => (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/FilesAndGitScreen::FilesAndGitScreen.touchableopacity-12 */
                 key={dir.fullPath}
                 onPress={() => void loadHostBrowse(dir.fullPath)}
                 style={[styles.rowItem, { backgroundColor: palette.card, borderColor: palette.border }]}

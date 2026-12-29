@@ -14,6 +14,7 @@ import { mobileApi } from '../api/client';
 import type { HostServiceItem, ManagedServiceConfig, ServicesListResponse, UpdateStatus } from '../api/types';
 import { useMobileStore } from '../store/useMobileStore';
 
+// @uxid mobile/src/screens/ServicesScreen::ServicesScreen
 export function ServicesScreen() {
   const { palette, activeEnv, upsertEnvironment } = useMobileStore();
 
@@ -194,7 +195,7 @@ export function ServicesScreen() {
           {updateStatus?.message ?? 'Check GitHub Releases and update Blazorly remotely.'}
         </Text>
         <View style={styles.btnWrap}>
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity */
             onPress={() => void handleCheckBlazorlyUpdate()}
             style={[styles.outlineBtn, { borderColor: palette.border }]}
           >
@@ -202,7 +203,7 @@ export function ServicesScreen() {
           </TouchableOpacity>
 
           {updState === 'available' && !updateStatus?.updateBlockedReason && (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-2 */
               onPress={() => void handleInstallBlazorlyUpdate()}
               style={[styles.solidBtn, { backgroundColor: palette.accent }]}
             >
@@ -212,7 +213,7 @@ export function ServicesScreen() {
             </TouchableOpacity>
           )}
 
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-3 */
             onPress={() => void handleRestartRemoteEngine()}
             style={[styles.solidBtn, { backgroundColor: palette.primary }]}
           >
@@ -231,7 +232,7 @@ export function ServicesScreen() {
         </Text>
         <View style={styles.btnWrap}>
           {daemon && !daemon.installed ? (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-4 */
               onPress={() => void handleDaemon('install')}
               style={[styles.solidBtn, { backgroundColor: palette.primary }]}
             >
@@ -243,33 +244,33 @@ export function ServicesScreen() {
             daemon && (
               <>
                 {!daemon.running ? (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-5 */
                     onPress={() => void handleDaemon('start')}
                     style={[styles.solidBtn, { backgroundColor: palette.primary }]}
                   >
                     <Text style={{ color: palette.primaryText, fontSize: 12, fontWeight: '700' }}>Start Service</Text>
                   </TouchableOpacity>
                 ) : (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-6 */
                     onPress={() => void handleDaemon('stop')}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
                     <Text style={{ color: palette.text, fontSize: 12, fontWeight: '600' }}>Stop</Text>
                   </TouchableOpacity>
                 )}
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-7 */
                   onPress={() => void handleDaemon('restart')}
                   style={[styles.outlineBtn, { borderColor: palette.border }]}
                 >
                   <Text style={{ color: palette.text, fontSize: 12, fontWeight: '600' }}>Restart</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-8 */
                   onPress={() => void handleDaemon('logs')}
                   style={[styles.outlineBtn, { borderColor: palette.border }]}
                 >
                   <Text style={{ color: palette.text, fontSize: 12, fontWeight: '600' }}>Logs</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+                <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-9 */
                   onPress={() => void handleDaemon('uninstall')}
                   style={[styles.outlineBtn, { borderColor: palette.border }]}
                 >
@@ -287,7 +288,7 @@ export function ServicesScreen() {
           <Text style={[styles.cardTitle, { color: palette.text }]}>
             Remote Machine Services ({servicesData?.services.length ?? 0})
           </Text>
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-10 */
             onPress={() => setAddOpen(true)}
             style={[styles.solidBtn, { backgroundColor: palette.primary }]}
           >
@@ -314,7 +315,7 @@ export function ServicesScreen() {
               </Text>
               <View style={[styles.btnWrap, { marginTop: 6 }]}>
                 {svc.canUpdate && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-11 */
                     onPress={() => void handleServiceAction(svc, 'update')}
                     style={[styles.solidBtn, { backgroundColor: palette.accent }]}
                   >
@@ -322,7 +323,7 @@ export function ServicesScreen() {
                   </TouchableOpacity>
                 )}
                 {svc.canRestart && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-12 */
                     onPress={() => void handleServiceAction(svc, 'restart')}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
@@ -330,7 +331,7 @@ export function ServicesScreen() {
                   </TouchableOpacity>
                 )}
                 {svc.canStart && svc.status !== 'running' && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-13 */
                     onPress={() => void handleServiceAction(svc, 'start')}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
@@ -338,7 +339,7 @@ export function ServicesScreen() {
                   </TouchableOpacity>
                 )}
                 {svc.canStop && svc.status === 'running' && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-14 */
                     onPress={() => void handleServiceAction(svc, 'stop')}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
@@ -346,7 +347,7 @@ export function ServicesScreen() {
                   </TouchableOpacity>
                 )}
                 {svc.canLogs && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-15 */
                     onPress={() => void handleServiceAction(svc, 'logs')}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
@@ -354,7 +355,7 @@ export function ServicesScreen() {
                   </TouchableOpacity>
                 )}
                 {svc.editable && (
-                  <TouchableOpacity
+                  <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-16 */
                     onPress={() => void mobileApi.removeService(activeEnv, svc.id).then(() => loadAll(false))}
                     style={[styles.outlineBtn, { borderColor: palette.border }]}
                   >
@@ -379,7 +380,7 @@ export function ServicesScreen() {
               </Text>
             </View>
             {tool.canUpdate && (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-17 */
                 onPress={() => void handleUpdateCli(tool.id, tool.name)}
                 style={[styles.outlineBtn, { borderColor: palette.border }]}
               >
@@ -391,11 +392,11 @@ export function ServicesScreen() {
       </View>
 
       {/* Output Log Modal */}
-      <Modal visible={Boolean(logModal)} animationType="slide" onRequestClose={() => setLogModal(null)}>
+      <Modal /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.modal */ visible={Boolean(logModal)} animationType="slide" onRequestClose={() => setLogModal(null)}>
         <View style={{ flex: 1, backgroundColor: palette.terminalBg, paddingTop: 52 }}>
           <View style={styles.modalHeader}>
             <Text style={{ color: '#fff', fontWeight: '700', fontSize: 15 }}>{logModal?.title}</Text>
-            <TouchableOpacity onPress={() => setLogModal(null)}>
+            <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-18 */ onPress={() => setLogModal(null)}>
               <Text style={{ color: palette.accent, fontWeight: '700' }}>Close</Text>
             </TouchableOpacity>
           </View>
@@ -408,22 +409,22 @@ export function ServicesScreen() {
       </Modal>
 
       {/* Add Custom Service Modal */}
-      <Modal visible={addOpen} animationType="slide" onRequestClose={() => setAddOpen(false)}>
+      <Modal /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.modal-2 */ visible={addOpen} animationType="slide" onRequestClose={() => setAddOpen(false)}>
         <View style={{ flex: 1, backgroundColor: palette.bg, paddingTop: 52, paddingHorizontal: 16, gap: 10 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
             <Text style={{ color: palette.text, fontWeight: '700', fontSize: 16 }}>Add Remote Service</Text>
-            <TouchableOpacity onPress={() => setAddOpen(false)}>
+            <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-19 */ onPress={() => setAddOpen(false)}>
               <Text style={{ color: palette.textMuted, fontWeight: '600' }}>Cancel</Text>
             </TouchableOpacity>
           </View>
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.textinput */
             value={svcDraft.name}
             onChangeText={(name) => setSvcDraft({ ...svcDraft, name })}
             placeholder="Service Name (e.g. Web API / Worker)"
             placeholderTextColor={palette.textMuted}
             style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.card }]}
           />
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.textinput-2 */
             value={svcDraft.workingDirectory}
             onChangeText={(workingDirectory) => setSvcDraft({ ...svcDraft, workingDirectory })}
             placeholder="Working directory (/home/user/app)"
@@ -431,7 +432,7 @@ export function ServicesScreen() {
             autoCapitalize="none"
             style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.card }]}
           />
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.textinput-3 */
             value={svcDraft.updateCommand ?? ''}
             onChangeText={(updateCommand) => setSvcDraft({ ...svcDraft, updateCommand })}
             placeholder="Update command (git pull && docker compose up -d)"
@@ -439,7 +440,7 @@ export function ServicesScreen() {
             autoCapitalize="none"
             style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.card }]}
           />
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.textinput-4 */
             value={svcDraft.restartCommand ?? ''}
             onChangeText={(restartCommand) => setSvcDraft({ ...svcDraft, restartCommand })}
             placeholder="Restart command (systemctl --user restart app)"
@@ -447,7 +448,7 @@ export function ServicesScreen() {
             autoCapitalize="none"
             style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.card }]}
           />
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.textinput-5 */
             value={svcDraft.logsCommand ?? ''}
             onChangeText={(logsCommand) => setSvcDraft({ ...svcDraft, logsCommand })}
             placeholder="Logs command (journalctl --user -u app -n 100)"
@@ -455,7 +456,7 @@ export function ServicesScreen() {
             autoCapitalize="none"
             style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.card }]}
           />
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/ServicesScreen::ServicesScreen.touchableopacity-20 */
             onPress={() => void handleSaveCustomService()}
             style={[styles.solidBtn, { backgroundColor: palette.primary, paddingVertical: 13, alignItems: 'center' }]}
           >

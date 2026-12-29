@@ -9,7 +9,7 @@ export async function runInkTui(options: TuiRunOptions): Promise<number> {
   let signalCode: number | null = null;
 
   const app = render(
-    <TuiApp
+    <TuiApp /* @uxid src/Blazorly.Harness.App/tui/runner::runInkTui.tuiapp */
       client={client}
       options={options}
       onSessionMeta={value => {

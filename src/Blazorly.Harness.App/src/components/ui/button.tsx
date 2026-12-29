@@ -41,6 +41,7 @@ export interface ButtonProps
   asChild?: boolean;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/button::Button
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, type = 'button', ...props }, ref) => {
     const Comp = asChild ? Slot : 'button';

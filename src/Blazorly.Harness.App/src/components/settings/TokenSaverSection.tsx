@@ -28,6 +28,7 @@ interface TokenSaverSectionProps {
   compressionStats: { callsCompressed: number; estimatedTokensSaved: number };
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection
 export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSaverSectionProps) {
   const [checkingHeadroom, setCheckingHeadroom] = useState(false);
   const [headroomResult, setHeadroomResult] = useState<HeadroomCheckResponse | null>(null);
@@ -78,7 +79,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
                 the model reads them. File reads and errors stay untouched.
               </p>
             </div>
-            <Switch
+            <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.switch */
               aria-label="Compress tool output"
               checked={draft.toolOutput}
               onCheckedChange={(v) => onChange({ toolOutput: v })}
@@ -112,7 +113,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
                 Drops prose filler and replies in short fragments. Code, paths, commands, and errors stay exact.
               </p>
             </div>
-            <Switch
+            <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.switch-2 */
               aria-label="Terse output"
               checked={draft.terseOutput}
               onCheckedChange={(v) => onChange({ terseOutput: v })}
@@ -147,7 +148,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
                 tests.
               </p>
             </div>
-            <Switch
+            <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.switch-3 */
               aria-label="Minimal code"
               checked={draft.minimalCode}
               onCheckedChange={(v) => onChange({ minimalCode: v })}
@@ -172,7 +173,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
                 Routes prompts through a local{' '}
-                <a
+                <a /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.link */
                   href="https://github.com/chopratejas/headroom"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -184,7 +185,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
                 proxy to compress full context, files, and history.
               </p>
             </div>
-            <Switch
+            <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.switch-4 */
               aria-label="Compress context with Headroom"
               checked={draft.headroom}
               onCheckedChange={(v) => onChange({ headroom: v })}
@@ -197,9 +198,9 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
       {draft.headroom && (
         <section className="space-y-3 rounded-2xl border border-primary bg-white p-4">
           <div className="flex flex-wrap items-end gap-2">
-            <label className="flex min-w-[220px] flex-1 flex-col gap-1.5">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.label */ className="flex min-w-[220px] flex-1 flex-col gap-1.5">
               <span className="text-xs font-medium text-foreground">Headroom proxy URL</span>
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.input */
                 value={draft.headroomUrl}
                 onChange={(e) => {
                   onChange({ headroomUrl: e.target.value });
@@ -210,7 +211,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
                 className="h-8 font-mono text-xs"
               />
             </label>
-            <DepthOutlineButton
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.depthoutlinebutton */
               size="sm"
               type="button"
               disabled={checkingHeadroom}
@@ -222,7 +223,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
           </div>
 
           {headroomResult && (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.div */
               role="status"
               className={cn(
                 'flex items-center gap-2 rounded-lg border px-3 py-2 text-xs',
@@ -241,7 +242,7 @@ export function TokenSaverSection({ draft, onChange, compressionStats }: TokenSa
           )}
 
           {headroomErr && (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/settings/TokenSaverSection::TokenSaverSection.div-2 */
               role="alert"
               className="flex items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text"
             >

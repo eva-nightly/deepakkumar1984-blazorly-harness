@@ -44,6 +44,7 @@ function cleanOutput(raw: string): string {
   return raw.replace(ANSI_REGEX, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::BottomDock
 export function BottomDock({ sessionId, workspaceId }: BottomDockProps) {
   const dockTab = useWorkspaceStore((s) => s.dockTab);
   const dockHeight = useWorkspaceStore((s) => s.dockHeight);
@@ -113,7 +114,7 @@ export function BottomDock({ sessionId, workspaceId }: BottomDockProps) {
       className="flex shrink-0 flex-col border-t border-neutral-200 bg-neutral-50"
     >
       {/* Top pointer-drag resize handle */}
-      <div
+      <div /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::BottomDock.div */
         role="separator"
         aria-orientation="horizontal"
         aria-label="Resize bottom dock"
@@ -141,14 +142,14 @@ export function BottomDock({ sessionId, workspaceId }: BottomDockProps) {
 
       {/* Tabbed dock content */}
       {dockTab === 'terminal' ? (
-        <TerminalPane
+        <TerminalPane /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::BottomDock.terminalpane */
           sessionId={sessionId}
           runningRunCount={runningCount}
           onSwitchTab={openDockTab}
           onClose={() => setDockOpen(false)}
         />
       ) : (
-        <RunPane
+        <RunPane /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::BottomDock.runpane */
           workspaceId={workspaceId}
           hasWorkspace={hasWorkspace}
           runs={runs}
@@ -163,6 +164,7 @@ export function BottomDock({ sessionId, workspaceId }: BottomDockProps) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::DockTabSwitcher
 function DockTabSwitcher({
   active,
   runningRunCount,
@@ -179,7 +181,7 @@ function DockTabSwitcher({
         <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
       </div>
-      <SegmentedToggleButton
+      <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::DockTabSwitcher.segmentedtogglebutton */
         aria-label="Dock panels"
         size="xs"
         options={[
@@ -207,6 +209,7 @@ function DockTabSwitcher({
  * Interactive Terminal Pane
  * ============================================================================ */
 
+// @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane
 function TerminalPane({
   sessionId,
   runningRunCount,
@@ -416,7 +419,7 @@ function TerminalPane({
       {/* Header bar */}
       <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
         <div className="flex items-center gap-2.5">
-          <DockTabSwitcher active="terminal" runningRunCount={runningRunCount} onSwitchTab={onSwitchTab} />
+          <DockTabSwitcher /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.docktabswitcher */ active="terminal" runningRunCount={runningRunCount} onSwitchTab={onSwitchTab} />
           {status?.supported && status?.enabled && terminalId && (
             <span
               className="hidden items-center gap-1.5 text-[0.6875rem] text-muted-foreground sm:inline-flex"
@@ -431,7 +434,7 @@ function TerminalPane({
         <div className="flex items-center gap-1">
           {status?.supported && status?.enabled && terminalId && (
             <>
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button */ data-eval-moment="evm-0p3x2cteg54"
                 size="xs"
                 variant="ghost"
                 onClick={() => void handleSignal()}
@@ -441,18 +444,18 @@ function TerminalPane({
                 <Ban className="h-3 w-3" />
                 <span className="hidden sm:inline">Ctrl+C</span>
               </Button>
-              <Button size="xs" variant="ghost" onClick={() => void handleClear()} title="Clear output">
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-2 */ size="xs" variant="ghost" onClick={() => void handleClear()} title="Clear output">
                 <Eraser className="h-3 w-3" />
                 <span className="hidden md:inline">Clear</span>
               </Button>
-              <Button size="xs" variant="ghost" onClick={() => void handleRestart()} disabled={opening} title="Restart shell">
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-3 */ size="xs" variant="ghost" onClick={() => void handleRestart()} disabled={opening} title="Restart shell">
                 <RotateCw className={cn('h-3 w-3', opening && 'animate-spin')} />
                 <span className="hidden md:inline">Restart</span>
               </Button>
               <CopyButton value={cleaned} label="Copy" copiedLabel="Copied" size="xs" iconOnly aria-label="Copy terminal output" />
             </>
           )}
-          <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close dock" title="Close dock">
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-4 */ size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close dock" title="Close dock">
             <X className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
         </div>
@@ -469,7 +472,7 @@ function TerminalPane({
           <p className="text-xs text-destructive-text">
             {statusError instanceof Error ? statusError.message : 'Unable to check terminal status.'}
           </p>
-          <Button size="xs" variant="outline" onClick={() => void refetchStatus()}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-5 */ size="xs" variant="outline" onClick={() => void refetchStatus()}>
             Retry
           </Button>
         </div>
@@ -479,7 +482,7 @@ function TerminalPane({
           <p className="max-w-md text-xs text-muted-foreground">
             Use the Run tab to execute discovered build, test, and dev commands in this workspace.
           </p>
-          <Button size="xs" variant="outline" onClick={() => onSwitchTab('run')}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-6 */ size="xs" variant="outline" onClick={() => onSwitchTab('run')}>
             <Play className="h-3 w-3" />
             Switch to Run
           </Button>
@@ -492,11 +495,11 @@ function TerminalPane({
             inside sessions.
           </p>
           <div className="flex items-center gap-2">
-            <Button size="xs" variant="outline" onClick={() => navigate('/settings?tab=capabilities')}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-7 */ size="xs" variant="outline" onClick={() => navigate('/settings?tab=capabilities')}>
               <Settings className="h-3 w-3" />
               Open Capabilities settings
             </Button>
-            <Button size="xs" variant="ghost" onClick={() => onSwitchTab('run')}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-8 */ size="xs" variant="ghost" onClick={() => onSwitchTab('run')}>
               Use Run tab
             </Button>
           </div>
@@ -504,7 +507,7 @@ function TerminalPane({
       ) : (
         <>
           <div className="relative min-h-0 flex-1 overflow-hidden bg-[#0d0d0d]">
-            <pre
+            <pre /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.pre */
               ref={outputRef}
               onScroll={handleScroll}
               className="h-full w-full overflow-auto px-3.5 py-2.5 font-mono text-xs leading-relaxed text-[#e5e5e5] whitespace-pre-wrap break-words"
@@ -513,7 +516,7 @@ function TerminalPane({
             </pre>
 
             {!followBottom && (
-              <SoftPillButton
+              <SoftPillButton /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.softpillbutton */
                 size="xs"
                 variant="light"
                 onClick={() => {
@@ -530,7 +533,7 @@ function TerminalPane({
 
           {/* Touch-friendly mobile terminal quick-keys */}
           <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-white/10 bg-[#121212] px-2.5 py-1 md:hidden">
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-9 */
               type="button"
               disabled={!terminalId}
               onClick={() => void handleSignal()}
@@ -538,7 +541,7 @@ function TerminalPane({
             >
               Ctrl+C
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-10 */
               type="button"
               disabled={!terminalId}
               onClick={() => setCommand((c) => c + '\t')}
@@ -546,7 +549,7 @@ function TerminalPane({
             >
               Tab
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-11 */ data-eval-moment="evm-0g7l9rowyiw"
               type="button"
               disabled={!terminalId}
               onClick={() => void api.sendTerminal(sessionId, '\u0004', terminalId ?? undefined)}
@@ -554,7 +557,7 @@ function TerminalPane({
             >
               Ctrl+D
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-12 */
               type="button"
               disabled={history.length === 0}
               onClick={() => {
@@ -567,7 +570,7 @@ function TerminalPane({
             >
               ↑ Prev
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.button-13 */
               type="button"
               disabled={!terminalId}
               onClick={() => void handleClear()}
@@ -577,14 +580,14 @@ function TerminalPane({
             </button>
           </div>
 
-          <form
+          <form /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.form */ data-eval-moment="evm-1extgc78m27"
             onSubmit={(e) => void handleSend(e)}
             className="flex shrink-0 items-center gap-2 border-t border-white/10 bg-[#0d0d0d] px-3 py-1.5"
           >
             <span className="select-none font-mono text-xs font-semibold text-emerald-400" aria-hidden="true">
               $
             </span>
-            <Input
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::TerminalPane.input */
               ref={inputRef}
               value={command}
               onChange={(e) => setCommand(e.target.value)}
@@ -615,6 +618,7 @@ function TerminalPane({
  * Project Run Supervisor Pane
  * ============================================================================ */
 
+// @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane
 function RunPane({
   workspaceId,
   hasWorkspace,
@@ -716,9 +720,9 @@ function RunPane({
       {/* Header bar */}
       <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-border px-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <DockTabSwitcher active="run" runningRunCount={runningRunCount} onSwitchTab={onSwitchTab} />
+          <DockTabSwitcher /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.docktabswitcher */ active="run" runningRunCount={runningRunCount} onSwitchTab={onSwitchTab} />
           {hasWorkspace && (
-            <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+            <Popover /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.popover */ open={menuOpen} onOpenChange={setMenuOpen}>
               <PopoverTrigger asChild>
                 <Button size="xs" variant="outline" className="gap-1">
                   <Play className="h-3 w-3" />
@@ -729,7 +733,7 @@ function RunPane({
               <PopoverContent align="start" className="w-80 p-2">
                 <div className="mb-1.5 flex items-center justify-between px-1.5">
                   <span className="text-xs font-semibold text-foreground">Project commands</span>
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button */
                     size="icon-sm"
                     variant="ghost"
                     aria-label="Refresh commands"
@@ -748,7 +752,7 @@ function RunPane({
                       <div key={group} className="space-y-0.5">
                         <div className="px-2 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">{group}</div>
                         {items.map((cmd) => (
-                          <button
+                          <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button-2 */
                             key={cmd.id}
                             type="button"
                             disabled={startingId === cmd.id}
@@ -775,7 +779,7 @@ function RunPane({
 
         <div className="flex items-center gap-1">
           {activeRun?.running && (
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button-3 */
               size="xs"
               variant="destructive"
               disabled={stoppingId === activeRun.id || activeRun.stopRequested}
@@ -788,7 +792,7 @@ function RunPane({
           {activeRun && (
             <CopyButton value={cleaned} label="Copy" copiedLabel="Copied" size="xs" iconOnly aria-label="Copy run output" />
           )}
-          <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close dock" title="Close dock">
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button-4 */ size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close dock" title="Close dock">
             <X className="h-3.5 w-3.5 text-muted-foreground" />
           </Button>
         </div>
@@ -812,7 +816,7 @@ function RunPane({
           {commands.length > 0 && (
             <div className="flex max-w-2xl flex-wrap items-center justify-center gap-1.5">
               {commands.slice(0, 6).map((cmd) => (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button-5 */
                   key={cmd.id}
                   size="xs"
                   variant="outline"
@@ -836,7 +840,7 @@ function RunPane({
               const ok = !run.running && run.exitCode === 0;
               const failed = !run.running && run.exitCode !== 0 && run.exitCode != null;
               return (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.button-6 */
                   key={run.id}
                   type="button"
                   onClick={() => {
@@ -892,7 +896,7 @@ function RunPane({
               </div>
 
               <div className="relative min-h-0 flex-1 overflow-hidden bg-[#0d0d0d]">
-                <pre
+                <pre /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.pre */
                   ref={outputRef}
                   onScroll={() => {
                     const el = outputRef.current;
@@ -905,7 +909,7 @@ function RunPane({
                 </pre>
 
                 {!followBottom && (
-                  <SoftPillButton
+                  <SoftPillButton /* @uxid src/Blazorly.Harness.App/src/components/dock/BottomDock::RunPane.softpillbutton */
                     size="xs"
                     variant="light"
                     onClick={() => {

@@ -12,6 +12,7 @@ export type TextFieldInputProps = Readonly<
 >;
 
 // Opensource UI — TextFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-field-input::TextFieldInput
 export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
   function TextFieldInput(
     {
@@ -41,7 +42,7 @@ export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
         className={cn('w-full font-sans', containerClassName)}
       >
         {label ? (
-          <label
+          <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-field-input::TextFieldInput.label */
             htmlFor={inputId}
             className="mb-1.5 block text-xs font-medium text-neutral-900"
           >
@@ -54,7 +55,7 @@ export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
           </label>
         ) : null}
 
-        <input
+        <input /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-field-input::TextFieldInput.input */
           ref={ref}
           id={inputId}
           type={type}
@@ -73,7 +74,7 @@ export const TextFieldInput = forwardRef<HTMLInputElement, TextFieldInputProps>(
         />
 
         {error ? (
-          <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+          <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-field-input::TextFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
             {errorMessage}
           </p>
         ) : hint ? (

@@ -43,6 +43,7 @@ const PRESETS = [
   },
 ] as const;
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection
 export function SandboxSection({ settings, draft, onChange }: SandboxSectionProps) {
   const confinementSupported = settings.sandbox.confinementSupported;
 
@@ -56,12 +57,12 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
       </div>
 
       {/* Default permission preset */}
-      <div role="radiogroup" aria-label="Default permission preset" className="grid gap-2.5 sm:grid-cols-3">
+      <div /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.div */ role="radiogroup" aria-label="Default permission preset" className="grid gap-2.5 sm:grid-cols-3">
         {PRESETS.map((preset) => {
           const Icon = preset.icon;
           const active = draft.mode === preset.id;
           return (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.button */
               key={preset.id}
               type="button"
               role="radio"
@@ -117,7 +118,7 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
               Off by default on macOS/Windows. Explicit per-session sandbox overrides always fail closed.
             </p>
           </div>
-          <Switch
+          <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.switch */
             aria-label="Fail closed when host cannot confine"
             checked={draft.failClosedWhenUnsupported}
             onCheckedChange={(v) => onChange({ failClosedWhenUnsupported: v })}
@@ -142,7 +143,7 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
               Execute agent tools inside isolated E2B cloud sandboxes. Applies after restart.
             </p>
           </div>
-          <Switch
+          <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.switch-2 */
             aria-label="Enable E2B remote sandbox"
             checked={draft.enableE2b}
             onCheckedChange={(v) => onChange({ enableE2b: v })}
@@ -151,7 +152,7 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
 
         {draft.enableE2b && (
           <div className="space-y-4 border-t border-border/70 bg-background/40 p-4">
-            <SecretKeyField
+            <SecretKeyField /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.secretkeyfield */
               id="e2b-api-key"
               label="E2B API key"
               placeholder="e2b_…"
@@ -163,9 +164,9 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.label */ className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-foreground">E2B template</span>
-                <Input
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.input */
                   value={draft.e2bTemplate}
                   onChange={(e) => onChange({ e2bTemplate: e.target.value })}
                   placeholder="base"
@@ -173,9 +174,9 @@ export function SandboxSection({ settings, draft, onChange }: SandboxSectionProp
                 />
               </label>
 
-              <label className="flex flex-col gap-1.5">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.label-2 */ className="flex flex-col gap-1.5">
                 <span className="text-xs font-medium text-foreground">E2B base URL</span>
-                <Input
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/SandboxSection::SandboxSection.input-2 */
                   value={draft.e2bBaseUrl}
                   onChange={(e) => onChange({ e2bBaseUrl: e.target.value })}
                   placeholder="https://api.e2b.app"

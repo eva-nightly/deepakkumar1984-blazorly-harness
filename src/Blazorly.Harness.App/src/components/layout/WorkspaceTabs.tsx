@@ -8,6 +8,7 @@ interface WorkspaceTabsProps {
   onNewChat: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs
 export function WorkspaceTabs({ onNewChat }: WorkspaceTabsProps) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,11 +56,11 @@ export function WorkspaceTabs({ onNewChat }: WorkspaceTabsProps) {
 
   return (
     <div className="flex h-9 shrink-0 items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 px-2">
-      <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1" role="tablist" aria-label="Open tabs">
+      <div /* @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs.div */ className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-1" role="tablist" aria-label="Open tabs">
         {openTabs.map((tab) => {
           const isActive = tab.key === activeTabKey;
           return (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs.div-2 */
               key={tab.key}
               role="tab"
               aria-selected={isActive}
@@ -85,7 +86,7 @@ export function WorkspaceTabs({ onNewChat }: WorkspaceTabsProps) {
               )}
               <span className="truncate">{tab.title}</span>
               {tab.dirty && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" title="Unsaved changes" />}
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs.button */
                 type="button"
                 aria-label={`Close ${tab.title}`}
                 onClick={(e) => handleClose(e, tab)}
@@ -99,11 +100,11 @@ export function WorkspaceTabs({ onNewChat }: WorkspaceTabsProps) {
       </div>
 
       <div className="flex shrink-0 items-center gap-1">
-        <Button size="icon-sm" variant="ghost" onClick={onNewChat} aria-label="New chat" title="New chat">
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs.button-2 */ size="icon-sm" variant="ghost" onClick={onNewChat} aria-label="New chat" title="New chat">
           <Plus className="h-3.5 w-3.5 text-neutral-600" />
         </Button>
         {openTabs.length > 1 && (
-          <Button size="xs" variant="ghost" onClick={handleCloseAll} className="text-neutral-500">
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/WorkspaceTabs::WorkspaceTabs.button-3 */ size="xs" variant="ghost" onClick={handleCloseAll} className="text-neutral-500">
             Close all
           </Button>
         )}

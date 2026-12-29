@@ -32,6 +32,7 @@ const STYLES = [
   },
 ] as const;
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/AnswersSection::AnswersSection
 export function AnswersSection({
   value,
   onChange,
@@ -54,7 +55,7 @@ export function AnswersSection({
           tone="warning"
           title="Paused while Terse output is enabled in Token saver"
           action={
-            <DepthOutlineButton size="xs" onClick={onJumpToTokenSaver}>
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/AnswersSection::AnswersSection.depthoutlinebutton */ size="xs" onClick={onJumpToTokenSaver}>
               Open Token saver
             </DepthOutlineButton>
           }
@@ -62,11 +63,11 @@ export function AnswersSection({
       )}
 
       {/* 3-column selectable style strip */}
-      <div role="radiogroup" aria-label="Answer style" className="grid gap-2.5 md:grid-cols-3">
+      <div /* @uxid src/Blazorly.Harness.App/src/components/settings/AnswersSection::AnswersSection.div */ role="radiogroup" aria-label="Answer style" className="grid gap-2.5 md:grid-cols-3">
         {STYLES.map((opt) => {
           const selected = value === opt.id;
           return (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/settings/AnswersSection::AnswersSection.button */
               key={opt.id}
               type="button"
               role="radio"

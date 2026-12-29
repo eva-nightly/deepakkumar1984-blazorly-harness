@@ -35,6 +35,7 @@ function AppearanceSync() {
   return null;
 }
 
+// @uxid src/Blazorly.Harness.App/src/App::App
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>

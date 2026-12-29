@@ -35,6 +35,7 @@ const EMPTY_SERVICE: ManagedServiceConfigDto = {
   logsCommand: '',
 };
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection
 export function ServicesSection() {
   const queryClient = useQueryClient();
 
@@ -165,7 +166,7 @@ export function ServicesSection() {
             agent CLIs up to date on the connected machine.
           </p>
         </div>
-        <ThreeDButton
+        <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.threedbutton */ data-eval-moment="evm-1wlt2zqmk9k"
           size="sm"
           onClick={() => {
             setDraft(EMPTY_SERVICE);
@@ -207,7 +208,7 @@ export function ServicesSection() {
 
           <div className="flex flex-wrap items-center gap-1.5">
             {daemon && !daemon.installed ? (
-              <ThreeDButton
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.threedbutton-2 */
                 size="sm"
                 disabled={daemonBusy !== null || !daemon.supported}
                 onClick={() => void handleDaemonAction('install')}
@@ -219,7 +220,7 @@ export function ServicesSection() {
               daemon && (
                 <>
                   {!daemon.running ? (
-                    <ThreeDButton
+                    <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.threedbutton-3 */
                       size="xs"
                       disabled={daemonBusy !== null}
                       onClick={() => void handleDaemonAction('start')}
@@ -228,7 +229,7 @@ export function ServicesSection() {
                       Start
                     </ThreeDButton>
                   ) : (
-                    <DepthOutlineButton
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton */
                       size="xs"
                       disabled={daemonBusy !== null}
                       onClick={() => void handleDaemonAction('stop')}
@@ -237,7 +238,7 @@ export function ServicesSection() {
                       Stop
                     </DepthOutlineButton>
                   )}
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-2 */
                     size="xs"
                     disabled={daemonBusy !== null}
                     onClick={() => void handleDaemonAction('restart')}
@@ -245,7 +246,7 @@ export function ServicesSection() {
                     <RotateCw className={cn('h-3 w-3', daemonBusy === 'restart' && 'animate-spin')} />
                     Restart
                   </DepthOutlineButton>
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-3 */
                     size="xs"
                     disabled={daemonBusy !== null}
                     onClick={() => void handleDaemonAction('logs')}
@@ -253,7 +254,7 @@ export function ServicesSection() {
                     <FileText className="h-3 w-3" />
                     Logs
                   </DepthOutlineButton>
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-4 */
                     size="xs"
                     disabled={daemonBusy !== null}
                     onClick={() => void handleDaemonAction('uninstall')}
@@ -274,7 +275,7 @@ export function ServicesSection() {
           <span className="text-xs font-semibold text-neutral-900">
             Machine Services ({services.length})
           </span>
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.button */
             type="button"
             onClick={() => void refetch()}
             className="inline-flex cursor-pointer items-center gap-1 text-[0.6875rem] font-medium text-neutral-500 hover:text-neutral-900"
@@ -319,7 +320,7 @@ export function ServicesSection() {
 
                 <div className="flex flex-wrap items-center gap-1.5">
                   {svc.canUpdate && (
-                    <ThreeDButton
+                    <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.threedbutton-4 */
                       size="xs"
                       disabled={serviceBusyKey !== null}
                       onClick={() => void handleServiceAction(svc, 'update')}
@@ -333,7 +334,7 @@ export function ServicesSection() {
                     </ThreeDButton>
                   )}
                   {svc.canStart && svc.status !== 'running' && (
-                    <DepthOutlineButton
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-5 */
                       size="xs"
                       disabled={serviceBusyKey !== null}
                       onClick={() => void handleServiceAction(svc, 'start')}
@@ -343,7 +344,7 @@ export function ServicesSection() {
                     </DepthOutlineButton>
                   )}
                   {svc.canStop && svc.status === 'running' && (
-                    <DepthOutlineButton
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-6 */
                       size="xs"
                       disabled={serviceBusyKey !== null}
                       onClick={() => void handleServiceAction(svc, 'stop')}
@@ -353,7 +354,7 @@ export function ServicesSection() {
                     </DepthOutlineButton>
                   )}
                   {svc.canRestart && (
-                    <DepthOutlineButton
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-7 */
                       size="xs"
                       disabled={serviceBusyKey !== null}
                       onClick={() => void handleServiceAction(svc, 'restart')}
@@ -363,7 +364,7 @@ export function ServicesSection() {
                     </DepthOutlineButton>
                   )}
                   {svc.canLogs && (
-                    <DepthOutlineButton
+                    <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-8 */
                       size="xs"
                       disabled={serviceBusyKey !== null}
                       onClick={() => void handleServiceAction(svc, 'logs')}
@@ -374,7 +375,7 @@ export function ServicesSection() {
                   )}
                   {svc.editable && svc.config && (
                     <>
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-9 */
                         size="xs"
                         onClick={() => {
                           setDraft(svc.config!);
@@ -383,7 +384,7 @@ export function ServicesSection() {
                       >
                         <Pencil className="h-3 w-3" />
                       </DepthOutlineButton>
-                      <DepthOutlineButton size="xs" onClick={() => void handleRemoveService(svc)}>
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-10 */ size="xs" onClick={() => void handleRemoveService(svc)}>
                         <Trash2 className="h-3 w-3" />
                       </DepthOutlineButton>
                     </>
@@ -402,7 +403,7 @@ export function ServicesSection() {
             <Terminal className="h-3.5 w-3.5 text-neutral-500" />
             <span className="text-xs font-semibold text-neutral-900">Agent &amp; Host CLIs</span>
           </div>
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.button-2 */
             type="button"
             disabled={refreshingTools}
             onClick={() => void handleRefreshTools()}
@@ -428,7 +429,7 @@ export function ServicesSection() {
                 </p>
               </div>
               {tool.canUpdate && (
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-11 */
                   size="xs"
                   disabled={toolBusyId !== null}
                   onClick={() => void handleUpdateTool(tool.id, tool.name)}
@@ -447,7 +448,7 @@ export function ServicesSection() {
       </section>
 
       {/* Output / Logs Modal */}
-      <Dialog open={Boolean(logModal)} onOpenChange={(o) => !o && setLogModal(null)}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.dialog */ open={Boolean(logModal)} onOpenChange={(o) => !o && setLogModal(null)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{logModal?.title}</DialogTitle>
@@ -461,16 +462,16 @@ export function ServicesSection() {
       </Dialog>
 
       {/* Add / Edit Custom Managed Service Modal */}
-      <Dialog open={editorOpen} onOpenChange={setEditorOpen}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.dialog-2 */ open={editorOpen} onOpenChange={setEditorOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>{draft.id ? 'Edit Managed Service' : 'Add Remote Service'}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={(e) => void handleSaveCustomService(e)} className="space-y-3 text-xs">
+          <form /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.form */ data-eval-moment="evm-04n7zrvq266" onSubmit={(e) => void handleSaveCustomService(e)} className="space-y-3 text-xs">
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Service name *</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label */ className="font-medium text-neutral-700">Service name *</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input */
                   value={draft.name}
                   onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                   placeholder="API Worker / Caddy / Ollama"
@@ -478,8 +479,8 @@ export function ServicesSection() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Working directory</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-2 */ className="font-medium text-neutral-700">Working directory</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-2 */
                   value={draft.workingDirectory}
                   onChange={(e) => setDraft({ ...draft, workingDirectory: e.target.value })}
                   placeholder="/home/user/my-service"
@@ -489,8 +490,8 @@ export function ServicesSection() {
             </div>
 
             <div className="space-y-1">
-              <label className="font-medium text-neutral-700">Update command (pull &amp; redeploy)</label>
-              <Input
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-3 */ className="font-medium text-neutral-700">Update command (pull &amp; redeploy)</label>
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-3 */
                 value={draft.updateCommand ?? ''}
                 onChange={(e) => setDraft({ ...draft, updateCommand: e.target.value })}
                 placeholder="git pull && docker compose pull && docker compose up -d"
@@ -500,8 +501,8 @@ export function ServicesSection() {
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Restart command</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-4 */ className="font-medium text-neutral-700">Restart command</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-4 */
                   value={draft.restartCommand ?? ''}
                   onChange={(e) => setDraft({ ...draft, restartCommand: e.target.value })}
                   placeholder="systemctl --user restart my-app"
@@ -509,8 +510,8 @@ export function ServicesSection() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Status check (exit 0 = running)</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-5 */ className="font-medium text-neutral-700">Status check (exit 0 = running)</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-5 */
                   value={draft.statusCommand ?? ''}
                   onChange={(e) => setDraft({ ...draft, statusCommand: e.target.value })}
                   placeholder="systemctl --user is-active my-app"
@@ -521,8 +522,8 @@ export function ServicesSection() {
 
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Start command</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-6 */ className="font-medium text-neutral-700">Start command</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-6 */
                   value={draft.startCommand ?? ''}
                   onChange={(e) => setDraft({ ...draft, startCommand: e.target.value })}
                   placeholder="systemctl --user start my-app"
@@ -530,8 +531,8 @@ export function ServicesSection() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="font-medium text-neutral-700">Stop command</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-7 */ className="font-medium text-neutral-700">Stop command</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-7 */
                   value={draft.stopCommand ?? ''}
                   onChange={(e) => setDraft({ ...draft, stopCommand: e.target.value })}
                   placeholder="systemctl --user stop my-app"
@@ -541,8 +542,8 @@ export function ServicesSection() {
             </div>
 
             <div className="space-y-1">
-              <label className="font-medium text-neutral-700">Logs command</label>
-              <Input
+              <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.label-8 */ className="font-medium text-neutral-700">Logs command</label>
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.input-8 */
                 value={draft.logsCommand ?? ''}
                 onChange={(e) => setDraft({ ...draft, logsCommand: e.target.value })}
                 placeholder="journalctl --user -u my-app -n 100 --no-pager"
@@ -551,7 +552,7 @@ export function ServicesSection() {
             </div>
 
             <DialogFooter>
-              <DepthOutlineButton type="button" size="sm" onClick={() => setEditorOpen(false)}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ServicesSection::ServicesSection.depthoutlinebutton-12 */ type="button" size="sm" onClick={() => setEditorOpen(false)}>
                 Cancel
               </DepthOutlineButton>
               <ThreeDButton type="submit" size="sm" disabled={savingService || !draft.name.trim()}>

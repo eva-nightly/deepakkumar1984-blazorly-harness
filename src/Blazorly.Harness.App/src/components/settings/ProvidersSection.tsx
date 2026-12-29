@@ -81,6 +81,7 @@ function formatCategoryLabel(cat: string): string {
   return cat.charAt(0).toUpperCase() + cat.slice(1).replace(/[-_]/g, ' ');
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection
 export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) {
   const queryClient = useQueryClient();
 
@@ -160,7 +161,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
 
       {/* Default route — Opensource UI SelectFieldInput */}
       <div className="grid gap-4 rounded-2xl border border-neutral-200 bg-white p-4 md:grid-cols-2">
-        <SelectFieldInput
+        <SelectFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.selectfieldinput */
           label="Default provider"
           placeholder="Select a configured provider"
           value={settings.activeProvider}
@@ -172,7 +173,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
           }))}
         />
 
-        <SelectFieldInput
+        <SelectFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.selectfieldinput-2 */
           label="Default model"
           placeholder="Discover or enter model IDs"
           value={settings.activeModel}
@@ -189,7 +190,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-sm font-semibold text-neutral-900">Configured providers</h3>
-          <ThreeDButton
+          <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.threedbutton */ data-eval-moment="evm-0hcq99mwk98"
             size="sm"
             onClick={() => {
               setEditingProvider(null);
@@ -255,7 +256,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
                     </td>
                     <td className="px-3.5 py-2.5 text-right">
                       <div className="inline-flex items-center gap-1">
-                        <Button
+                        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.button */
                           size="xs"
                           variant="outline"
                           disabled={disabled || discoveringId !== null}
@@ -263,7 +264,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
                         >
                           {discoveringId === row.id ? 'Loading…' : 'Discover'}
                         </Button>
-                        <Button
+                        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.button-2 */
                           size="xs"
                           variant="outline"
                           disabled={disabled}
@@ -274,7 +275,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
                         >
                           Edit
                         </Button>
-                        <Button
+                        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.button-3 */
                           size="icon-sm"
                           variant="ghost"
                           disabled={disabled}
@@ -294,7 +295,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
       </div>
 
       {/* Add / Edit Provider Dialog */}
-      <ProviderEditorDialog
+      <ProviderEditorDialog /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.providereditordialog */
         open={providerModalOpen}
         onOpenChange={setProviderModalOpen}
         editing={editingProvider}
@@ -304,7 +305,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
       />
 
       {/* Confirm remove provider */}
-      <AlertDialog open={Boolean(removeTarget)} onOpenChange={(o) => !o && setRemoveTarget(null)}>
+      <AlertDialog /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.alertdialog */ open={Boolean(removeTarget)} onOpenChange={(o) => !o && setRemoveTarget(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Remove “{removeTarget?.displayName}”?</AlertDialogTitle>
@@ -316,7 +317,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <HoldToDeleteButton
+            <HoldToDeleteButton /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProvidersSection.holdtodeletebutton */
               key={removeTarget?.id ?? 'none'}
               size="sm"
               holdMs={700}
@@ -331,6 +332,7 @@ export function ProvidersSection({ settings, disabled }: ProvidersSectionProps) 
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog
 function ProviderEditorDialog({
   open,
   onOpenChange,
@@ -641,8 +643,8 @@ function ProviderEditorDialog({
   ];
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.dialog */ open={open} onOpenChange={onOpenChange}>
+      <DialogContent /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.dialogcontent */
         className="flex max-h-[calc(100dvh-2rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0"
         onPointerDownOutside={(e) => e.preventDefault()}
       >
@@ -655,10 +657,10 @@ function ProviderEditorDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSave} className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <form /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.form */ data-eval-moment="evm-0ffzjszq4f8" onSubmit={handleSave} className="flex min-h-0 flex-1 flex-col overflow-hidden">
           <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-5 py-4">
           <div className="grid gap-3 md:grid-cols-2">
-            <SelectFieldInput
+            <SelectFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.selectfieldinput */
               label="Provider"
               placeholder="Select provider…"
               value={providerKey}
@@ -667,7 +669,7 @@ function ProviderEditorDialog({
               options={providerOptions}
             />
 
-            <SelectFieldInput
+            <SelectFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.selectfieldinput-2 */
               label="API protocol"
               value={apiType}
               onValueChange={setApiType}
@@ -676,14 +678,14 @@ function ProviderEditorDialog({
 
             {isCustom && (
               <>
-                <label className="flex flex-col gap-1.5">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label */ className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-foreground">Gateway name</span>
-                  <Input value={customName} onChange={(e) => setCustomName(e.target.value)} placeholder="my-gateway" />
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.input */ value={customName} onChange={(e) => setCustomName(e.target.value)} placeholder="my-gateway" />
                 </label>
 
-                <label className="flex flex-col gap-1.5">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label-2 */ className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-foreground">API key env var (optional)</span>
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.input-2 */
                     value={apiKeyEnv}
                     onChange={(e) => setApiKeyEnv(e.target.value)}
                     placeholder="MY_GATEWAY_API_KEY"
@@ -695,11 +697,11 @@ function ProviderEditorDialog({
 
             <div className="space-y-1.5 md:col-span-2">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="provider-base-url" className="text-xs font-medium text-foreground">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label-3 */ htmlFor="provider-base-url" className="text-xs font-medium text-foreground">
                   Base URL
                 </label>
                 {showResetUrl && defaultUrl && (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button */
                     type="button"
                     onClick={() => setBaseUrl(defaultUrl)}
                     className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-primary-text hover:underline cursor-pointer"
@@ -709,7 +711,7 @@ function ProviderEditorDialog({
                   </button>
                 )}
               </div>
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.input-3 */
                 id="provider-base-url"
                 value={baseUrl}
                 onChange={(e) => setBaseUrl(e.target.value)}
@@ -720,7 +722,7 @@ function ProviderEditorDialog({
 
             <div className="space-y-1.5 md:col-span-2">
               <div className="flex items-center justify-between gap-2">
-                <label htmlFor="provider-api-key" className="text-xs font-medium text-foreground">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label-4 */ htmlFor="provider-api-key" className="text-xs font-medium text-foreground">
                   API key{' '}
                   {catalogMatch && !catalogMatch.requiresApiKey
                     ? '(optional)'
@@ -729,8 +731,8 @@ function ProviderEditorDialog({
                       : ''}
                 </label>
                 {editing?.hasSavedKey && (
-                  <label className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground cursor-pointer">
-                    <Checkbox
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label-5 */ className="flex items-center gap-1.5 text-[0.6875rem] text-muted-foreground cursor-pointer">
+                    <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.checkbox */
                       checked={clearSavedKey}
                       onCheckedChange={(v) => {
                         setClearSavedKey(v === true);
@@ -741,7 +743,7 @@ function ProviderEditorDialog({
                   </label>
                 )}
               </div>
-              <PasswordFieldInput
+              <PasswordFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.passwordfieldinput */
                 id="provider-api-key"
                 value={apiKey}
                 disabled={clearSavedKey}
@@ -772,7 +774,7 @@ function ProviderEditorDialog({
               </span>
               <div className="flex items-center gap-1.5">
                 {listing && (
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button-2 */
                     size="xs"
                     variant="ghost"
                     type="button"
@@ -782,16 +784,16 @@ function ProviderEditorDialog({
                     Cancel
                   </Button>
                 )}
-                <Button size="xs" variant="outline" type="button" disabled={listing} onClick={() => void handleListModels()}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button-3 */ size="xs" variant="outline" type="button" disabled={listing} onClick={() => void handleListModels()}>
                   {listing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   {listing ? 'Fetching…' : 'List models from API'}
                 </Button>
                 {listedModels.length > 0 && (
                   <>
-                    <Button size="xs" variant="ghost" type="button" onClick={selectFiltered}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button-4 */ size="xs" variant="ghost" type="button" onClick={selectFiltered}>
                       {modelFilter.trim() ? 'Select filtered' : 'Select all'}
                     </Button>
-                    <Button
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button-5 */
                       size="xs"
                       variant="ghost"
                       type="button"
@@ -808,7 +810,7 @@ function ProviderEditorDialog({
             {listedModels.length > 0 && (
               <div className="space-y-1.5">
                 {listedModels.length > 6 && (
-                  <SearchInput
+                  <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.searchinput */
                     compact
                     value={modelFilter}
                     onChange={(val) => setModelFilter(val)}
@@ -845,8 +847,8 @@ function ProviderEditorDialog({
                             key={m.id}
                             className="grid grid-cols-[minmax(0,1fr)_5.25rem_5.25rem] items-center gap-2 rounded px-1 py-1 text-xs hover:bg-accent/40"
                           >
-                            <label className="flex min-w-0 cursor-pointer items-center gap-2">
-                              <Checkbox
+                            <label /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.label-6 */ className="flex min-w-0 cursor-pointer items-center gap-2">
+                              <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.checkbox-2 */
                                 checked={selectedIds.has(m.id)}
                                 onCheckedChange={(v) => {
                                   const next = new Set(selectedIds);
@@ -859,7 +861,7 @@ function ProviderEditorDialog({
                                 {m.id}
                               </span>
                             </label>
-                            <input
+                            <input /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.input-4 */
                               type="text"
                               inputMode="numeric"
                               spellCheck={false}
@@ -882,7 +884,7 @@ function ProviderEditorDialog({
                                     : 'border-border',
                               )}
                             />
-                            <input
+                            <input /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.input-5 */
                               type="text"
                               inputMode="numeric"
                               spellCheck={false}
@@ -917,7 +919,7 @@ function ProviderEditorDialog({
               </div>
             )}
 
-            <Textarea
+            <Textarea /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.textarea */
               rows={2}
               value={modelsText}
               onChange={(e) => setModelsText(e.target.value)}
@@ -928,14 +930,14 @@ function ProviderEditorDialog({
           </div>
 
           {error && (
-            <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
+            <div /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.div */ role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
               {error}
             </div>
           )}
           </div>
 
           <DialogFooter className="shrink-0 border-t border-border/70 px-5 py-3">
-            <Button variant="outline" type="button" onClick={() => onOpenChange(false)} disabled={saving}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/ProvidersSection::ProviderEditorDialog.button-6 */ variant="outline" type="button" onClick={() => onOpenChange(false)} disabled={saving}>
               Cancel
             </Button>
             <ThreeDButton type="submit" size="sm" disabled={saving || !providerKey}>

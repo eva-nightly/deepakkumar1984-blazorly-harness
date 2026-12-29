@@ -17,6 +17,7 @@ interface HeaderProps {
   compactingUi: boolean;
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Chrome::Header
 export const Header = memo(function Header({
   snapshot,
   workspaceRoot,
@@ -92,6 +93,7 @@ export const Header = memo(function Header({
   );
 });
 
+// @uxid src/Blazorly.Harness.App/tui/components/Chrome::Tab
 function Tab({label, active}: {label: string; active: boolean}) {
   return active ? (
     <Text bold inverse> {label} </Text>
@@ -112,6 +114,7 @@ interface FooterProps {
   detailSelected?: boolean;
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Chrome::Footer
 export function Footer({
   columns,
   screen,
@@ -162,6 +165,7 @@ export function Footer({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Chrome::BootScreen
 export function BootScreen({error, rows}: {error: string | null; rows: number}) {
   if (error) {
     return (

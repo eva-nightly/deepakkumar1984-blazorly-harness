@@ -3,8 +3,9 @@ import { cn } from '@/lib/utils';
 
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/textarea::Textarea
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(({ className, ...props }, ref) => (
-  <textarea
+  <textarea /* @uxid src/Blazorly.Harness.App/src/components/ui/textarea::Textarea.textarea */
     ref={ref}
     className={cn(
       'flex min-h-[76px] w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 font-sans text-sm text-neutral-900 ring-0 outline-none transition-[border-color,background-color] duration-200',

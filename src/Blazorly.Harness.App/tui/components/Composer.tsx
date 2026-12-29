@@ -22,6 +22,7 @@ interface ComposerProps {
   footerNote?: string | null;
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Composer::Composer
 export function Composer({
   input,
   cursor,
@@ -106,6 +107,7 @@ function menuWindow(suggestions: SlashCommand[], index: number, max: number): {r
   };
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Composer::InputWithCursor
 export function InputWithCursor({input, cursor}: {input: string; cursor: number}) {
   const safe = Math.max(0, Math.min(cursor, input.length));
   const before = input.slice(0, safe);

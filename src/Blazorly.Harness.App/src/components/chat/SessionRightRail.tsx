@@ -24,6 +24,7 @@ interface SessionRightRailProps {
   onMutated: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail
 export function SessionRightRail({ sessionId, todos, delegations, onMutated }: SessionRightRailProps) {
   const [now, setNow] = useState(() => Date.now());
   const [tasksCollapsed, setTasksCollapsed] = useState(false);
@@ -133,7 +134,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
           <div className="shrink-0">
             <div className="flex h-10 items-center justify-between gap-2 px-3">
               {hasBothSections ? (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button */
                   type="button"
                   aria-expanded={tasksOpen}
                   onClick={() => setTasksCollapsed((c) => !c)}
@@ -165,7 +166,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
               )}
 
               {completedTodos.length > 0 && (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-2 */
                   size="xs"
                   variant="ghost"
                   disabled={clearingTodos}
@@ -180,7 +181,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
             </div>
 
             {/* Hairline progress track doubling as header divider */}
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.div */
               role="progressbar"
               aria-label={`${completedTodos.length} of ${todos.length} tasks completed`}
               aria-valuemin={0}
@@ -241,7 +242,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
 
                 {completedTodos.length > 0 && hasOpenTodos && (
                   <div className={cn(pendingTodos.length > 0 && 'mt-2 border-t border-neutral-200/70 pt-2')}>
-                    <button
+                    <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-3 */
                       type="button"
                       aria-expanded={completedExpanded}
                       onClick={() => setCompletedExpanded((v) => !v)}
@@ -305,7 +306,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
             )}
           >
             {hasBothSections ? (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-4 */
                 type="button"
                 aria-expanded={agentsOpen}
                 onClick={() => setAgentsCollapsed((c) => !c)}
@@ -355,7 +356,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
 
             <div className="flex shrink-0 items-center gap-0.5">
               {settledDelegationsCount > 0 && (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-5 */
                   size="xs"
                   variant="ghost"
                   disabled={clearingAgentsMode !== null}
@@ -366,7 +367,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
                 </Button>
               )}
               {runningDelegationsCount > 0 && (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-6 */
                   size="xs"
                   variant="ghost"
                   disabled={clearingAgentsMode !== null}
@@ -409,13 +410,13 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
                           <Circle className="h-3.5 w-3.5 text-neutral-500" />
                         )}
                       </span>
-                      <Link
+                      <Link data-eval-moment="evm-13zpgreildz"
                         to={`/session/${d.childSessionId}`}
                         className="min-w-0 flex-1 break-words font-medium leading-snug text-neutral-900 hover:underline"
                       >
                         {d.description || d.childSessionId}
                       </Link>
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::SessionRightRail.button-7 */
                         type="button"
                         aria-label="Hide agent row"
                         onClick={() => void handleDismissDelegation(d.childSessionId)}
@@ -461,6 +462,7 @@ export function SessionRightRail({ sessionId, todos, delegations, onMutated }: S
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/SessionRightRail::CompletedTodoRow
 function CompletedTodoRow({ content }: { content: string }) {
   return (
     <li className="flex items-start gap-2 rounded-md px-2.5 py-1 text-xs">
