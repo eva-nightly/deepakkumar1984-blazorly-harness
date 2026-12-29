@@ -53,6 +53,7 @@ const TRACK_SIZE = {
 } as const;
 
 // Opensource UI — SegmentedToggleButton (iOS-style tactile sliding pill)
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/segmented-toggle-button::SegmentedToggleButton
 export const SegmentedToggleButton = forwardRef<
   HTMLDivElement,
   SegmentedToggleButtonProps
@@ -100,7 +101,7 @@ export const SegmentedToggleButton = forwardRef<
     const totalNonColumnRem = 0.5 + (count - 1) * 0.25;
 
     return (
-      <div
+      <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/segmented-toggle-button::SegmentedToggleButton.div */
         ref={ref}
         role="tablist"
         data-slot="segmented-toggle-button"
@@ -132,7 +133,7 @@ export const SegmentedToggleButton = forwardRef<
         />
 
         {normalized.map((option, index) => (
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/segmented-toggle-button::SegmentedToggleButton.button */
             key={option.value}
             type="button"
             role="tab"

@@ -42,6 +42,7 @@ const TONE_ICON = {
 } as const;
 
 // Opensource UI — SystemAlertBanner
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/system-alert-banner::SystemAlertBanner
 export const SystemAlertBanner = forwardRef<
   HTMLDivElement,
   SystemAlertBannerProps
@@ -63,7 +64,7 @@ export const SystemAlertBanner = forwardRef<
     const Icon = TONE_ICON[tone];
 
     return (
-      <div
+      <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/system-alert-banner::SystemAlertBanner.div */
         ref={ref}
         role={tone === 'danger' ? 'alert' : 'status'}
         data-slot="system-alert-banner"
@@ -76,7 +77,7 @@ export const SystemAlertBanner = forwardRef<
         {...props}
       >
         {onDismiss ? (
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/system-alert-banner::SystemAlertBanner.button */
             type="button"
             onClick={onDismiss}
             aria-label="Dismiss notification"

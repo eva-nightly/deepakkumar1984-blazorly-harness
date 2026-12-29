@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useWorkspaceStore } from '@/stores/workspace';
 
+// @uxid src/Blazorly.Harness.App/src/pages/InboxPage::InboxPage
 export function InboxPage() {
   const navigate = useNavigate();
   const setSessionView = useWorkspaceStore((s) => s.setSessionView);
@@ -72,11 +73,11 @@ export function InboxPage() {
                       <p className="mt-1 text-xs leading-relaxed text-neutral-600">{item.detail}</p>
                       {item.interaction && (
                         <div className="-mx-4 -mb-1 mt-1 max-w-none">
-                          <InteractionPanel interactions={[item.interaction]} onAnswered={() => void refetch()} />
+                          <InteractionPanel /* @uxid src/Blazorly.Harness.App/src/pages/InboxPage::InboxPage.interactionpanel */ interactions={[item.interaction]} onAnswered={() => void refetch()} />
                         </div>
                       )}
                     </div>
-                    <Button size="sm" variant="outline" onClick={() => open(item)}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/pages/InboxPage::InboxPage.button */ size="sm" variant="outline" onClick={() => open(item)}>
                       Open <ArrowRight className="h-3.5 w-3.5" />
                     </Button>
                   </div>

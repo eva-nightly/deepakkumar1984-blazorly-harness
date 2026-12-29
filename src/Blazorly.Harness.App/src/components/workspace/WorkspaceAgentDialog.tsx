@@ -22,6 +22,7 @@ interface WorkspaceAgentDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog
 export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgentDialogProps) {
   const queryClient = useQueryClient();
   const { data: toolsData } = useQuery({
@@ -65,8 +66,8 @@ export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgent
   };
 
   return (
-    <Dialog open={Boolean(workspace)} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl" onPointerDownOutside={(e) => e.preventDefault()}>
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.dialog */ open={Boolean(workspace)} onOpenChange={onOpenChange}>
+      <DialogContent /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.dialogcontent */ className="max-w-2xl" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Agent setup · {workspace.name}</DialogTitle>
           <DialogDescription>
@@ -88,7 +89,7 @@ export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgent
                 Leaving the default text unchanged keeps following future harness improvements automatically.
               </span>
               {toolsData && (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.button */
                   size="xs"
                   variant="ghost"
                   onClick={() => setPrompt(toolsData.defaultSystemInstructions)}
@@ -98,7 +99,7 @@ export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgent
                 </Button>
               )}
             </div>
-            <Textarea
+            <Textarea /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.textarea */
               rows={10}
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -107,7 +108,7 @@ export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgent
           </TabsContent>
 
           <TabsContent value="tools">
-            <ToolGroupPicker
+            <ToolGroupPicker /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.toolgrouppicker */
               groups={toolsData?.groups ?? []}
               allToolNames={allToolNames}
               selected={selectedTools}
@@ -118,16 +119,16 @@ export function WorkspaceAgentDialog({ workspace, onOpenChange }: WorkspaceAgent
         </Tabs>
 
         {error && (
-          <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
+          <div /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.div */ role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
             {error}
           </div>
         )}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.button-2 */ variant="outline" onClick={() => onOpenChange(false)} disabled={saving}>
             Cancel
           </Button>
-          <Button onClick={handleSave} disabled={saving}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/WorkspaceAgentDialog::WorkspaceAgentDialog.button-3 */ data-eval-moment="evm-21ep0zt69zq" onClick={handleSave} disabled={saving}>
             {saving ? 'Saving…' : 'Save setup'}
           </Button>
         </DialogFooter>

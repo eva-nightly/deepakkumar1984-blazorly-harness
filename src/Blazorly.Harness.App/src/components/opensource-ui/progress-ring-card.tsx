@@ -34,6 +34,7 @@ const RADIUS = 40;
 const STROKE_WIDTH = 6.5;
 
 // Opensource UI — ProgressRingCard
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/progress-ring-card::ProgressRingCard
 export const ProgressRingCard = forwardRef<HTMLDivElement, ProgressRingCardProps>(
   (
     {
@@ -135,7 +136,7 @@ export const ProgressRingCard = forwardRef<HTMLDivElement, ProgressRingCardProps
             compact ? 'mb-3 h-22 w-22' : 'mb-4 h-26 w-26',
           )}
         >
-          <svg
+          <svg /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/progress-ring-card::ProgressRingCard.svg */
             role="img"
             aria-label={`${displayProgress}% ${progressLabel}`}
             viewBox="0 0 100 100"
@@ -189,7 +190,7 @@ export const ProgressRingCard = forwardRef<HTMLDivElement, ProgressRingCardProps
         {normalizedStages.length > 0 ? (
           <div data-slot="progress-ring-card-breakdown" className="space-y-1.5">
             {normalizedStages.map((stage, index) => (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/progress-ring-card::ProgressRingCard.button */
                 key={stage.label}
                 type="button"
                 onClick={() => handleStageClick(stage, index)}

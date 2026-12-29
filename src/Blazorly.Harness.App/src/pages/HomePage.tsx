@@ -15,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { BrandMark } from '@/components/ui/brand-mark';
 
+// @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage
 export function HomePage() {
   const navigate = useNavigate();
   const { openAddWorkspace, createNewChat } = useOutletContext<AppShellContext>();
@@ -116,12 +117,12 @@ export function HomePage() {
                 </p>
               </div>
               {hasProviders ? (
-                <DepthOutlineButton size="sm" onClick={() => navigate('/settings')} className="shrink-0">
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.depthoutlinebutton */ size="sm" onClick={() => navigate('/settings')} className="shrink-0">
                   <Settings className="h-3.5 w-3.5" />
                   Manage
                 </DepthOutlineButton>
               ) : (
-                <ThreeDButton size="sm" onClick={() => navigate('/settings')} className="shrink-0">
+                <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.threedbutton */ size="sm" onClick={() => navigate('/settings')} className="shrink-0">
                   <Settings className="h-3.5 w-3.5" />
                   Configure
                 </ThreeDButton>
@@ -145,12 +146,12 @@ export function HomePage() {
                 </p>
               </div>
               {hasWorkspaces ? (
-                <DepthOutlineButton size="sm" onClick={openAddWorkspace} className="shrink-0">
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.depthoutlinebutton-2 */ size="sm" onClick={openAddWorkspace} className="shrink-0">
                   <FolderPlus className="h-3.5 w-3.5" />
                   Add workspace
                 </DepthOutlineButton>
               ) : (
-                <ThreeDButton size="sm" onClick={openAddWorkspace} className="shrink-0">
+                <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.threedbutton-2 */ size="sm" onClick={openAddWorkspace} className="shrink-0">
                   <FolderPlus className="h-3.5 w-3.5" />
                   Add workspace
                 </ThreeDButton>
@@ -170,7 +171,7 @@ export function HomePage() {
                   Run Blazorly always-on in the background, connect a custom HTTPS domain, and pair Mobile.
                 </p>
               </div>
-              <DepthOutlineButton
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.depthoutlinebutton-3 */
                 size="sm"
                 onClick={() => navigate('/settings?tab=remote')}
                 className="shrink-0"
@@ -192,7 +193,7 @@ export function HomePage() {
                     {preferredWorkspace.name} · {preferredWorkspace.root}
                   </p>
                 </div>
-                <ThreeDButton
+                <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/HomePage::HomePage.threedbutton-3 */ data-eval-moment="evm-1i76ad27b85"
                   size="sm"
                   onClick={() => void createNewChat(preferredWsId ?? undefined)}
                   className="shrink-0"

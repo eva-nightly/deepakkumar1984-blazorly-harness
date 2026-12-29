@@ -38,6 +38,7 @@ const VARIANT = {
 };
 
 // Opensource UI — ThreeDIconButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/three-d-icon-button::ThreeDIconButton
 export const ThreeDIconButton = forwardRef<
   HTMLButtonElement,
   ThreeDIconButtonProps
@@ -46,7 +47,7 @@ export const ThreeDIconButton = forwardRef<
     { className, children, label, variant = 'soft', type = 'button', ...props },
     ref,
   ) => (
-    <button
+    <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/three-d-icon-button::ThreeDIconButton.button */
       ref={ref}
       type={type}
       aria-label={label}

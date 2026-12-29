@@ -18,6 +18,7 @@ interface PriceDraft {
 
 type RoleDraft = { provider: string; model: string };
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection
 export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
   const queryClient = useQueryClient();
   const { data: portfolio, isLoading, refetch } = useQuery({
@@ -128,7 +129,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
     return (
       <div className="space-y-3 text-sm text-neutral-600">
         <p>Could not load the portfolio snapshot.</p>
-        <Button size="sm" variant="outline" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /> Retry</Button>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.button */ size="sm" variant="outline" onClick={() => void refetch()}><RefreshCw className="h-3.5 w-3.5" /> Retry</Button>
       </div>
     );
   }
@@ -176,8 +177,8 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
               </p>
             </div>
           </div>
-          <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700">
-            <input
+          <label /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.label */ className="flex cursor-pointer items-center gap-2 text-xs font-medium text-neutral-700">
+            <input /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.checkbox */
               type="checkbox"
               checked={enabled}
               onChange={(e) => { setEnabled(e.target.checked); setDirty(true); }}
@@ -198,18 +199,18 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
                   <p className="text-xs font-semibold text-neutral-800">{definition.label}</p>
                   <p className="mt-0.5 text-[0.6875rem] leading-relaxed text-neutral-500">{definition.description}</p>
                 </div>
-                <select
+                <select /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.select */
                   aria-label={`${definition.label} provider`}
                   value={role.provider}
                   disabled={!enabled}
                   onChange={(e) => updateRole(definition.id, { provider: e.target.value, model: '' })}
                   className="h-8 rounded-lg border border-neutral-300 bg-white px-2 text-xs text-neutral-800 outline-none focus:border-neutral-500"
                 >
-                  <option value="">Inherit chat model</option>
-                  {providerNames.map((provider) => <option key={provider} value={provider}>{provider}</option>)}
+                  <option /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.option */ value="">Inherit chat model</option>
+                  {providerNames.map((provider) => <option /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.option-2 */ key={provider} value={provider}>{provider}</option>)}
                 </select>
                 <div>
-                  <input
+                  <input /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.input */
                     aria-label={`${definition.label} model`}
                     list={listId}
                     value={role.model}
@@ -219,7 +220,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
                     className="h-8 w-full rounded-lg border border-neutral-300 bg-white px-2 text-xs text-neutral-800 outline-none focus:border-neutral-500"
                   />
                   <datalist id={listId}>
-                    {models.map((model) => <option key={model.id} value={model.id} />)}
+                    {models.map((model) => <option /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.option-3 */ key={model.id} value={model.id} />)}
                   </datalist>
                 </div>
               </div>
@@ -236,7 +237,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
               Enter what your provider charges. Cache prices default to the input price if left blank. These are local estimates, not a bill.
             </p>
           </div>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.button-2 */ data-eval-moment="evm-1x8n4taq2sf"
             size="sm"
             variant="outline"
             onClick={() => {
@@ -277,7 +278,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
                       ['cacheWrite', 'optional', 'number'],
                     ] as [keyof PriceDraft, string, string][]).map(([field, placeholder, type]) => (
                       <td key={field} className="py-1.5 pr-2">
-                        <input
+                        <input /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.input-2 */
                           aria-label={`Price ${field}`}
                           type={type}
                           min={type === 'number' ? 0 : undefined}
@@ -290,7 +291,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
                       </td>
                     ))}
                     <td className="py-1.5 text-right">
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.button-3 */
                         type="button"
                         aria-label="Remove model price"
                         onClick={() => { setDirty(true); setPrices((current) => current.filter((_, i) => i !== index)); }}
@@ -351,7 +352,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
         <p className="text-xs text-neutral-500">
           Cost per verified change = total estimated cost of sessions whose latest receipt is fully proven ÷ number of those sessions. Unpriced usage makes the number unavailable rather than understated.
         </p>
-        <Button disabled={saving || !dirty} onClick={() => void save()}>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::PortfolioSection.button-4 */ data-eval-moment="evm-1iy2b5tk0t1" disabled={saving || !dirty} onClick={() => void save()}>
           {saving ? 'Saving…' : 'Save portfolio & prices'}
         </Button>
       </div>
@@ -359,6 +360,7 @@ export function PortfolioSection({ settings }: { settings: SettingsSnapshot }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/PortfolioSection::SummaryCard
 function SummaryCard({ label, value, detail }: { label: string; value: string; detail: string }) {
   return (
     <div className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">

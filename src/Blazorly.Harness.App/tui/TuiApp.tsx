@@ -74,6 +74,7 @@ function nextRuneIndex(text: string, index: number): number {
 
 const PRINTABLE_CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
+// @uxid src/Blazorly.Harness.App/tui/TuiApp::TuiApp
 export function TuiApp({client, options, onSessionMeta}: TuiAppProps) {
   const {exit} = useApp();
   const {columns, rows} = useWindowSize();
@@ -1460,7 +1461,7 @@ export function TuiApp({client, options, onSessionMeta}: TuiAppProps) {
     <Box flexDirection="column" flexGrow={1} flexShrink={1} minHeight={0}>
       <Box flexDirection="row" flexGrow={1} flexShrink={1} minHeight={0}>
         <Box flexDirection="column" flexGrow={1} flexShrink={1} minWidth={0} minHeight={0}>
-          <Transcript
+          <Transcript /* @uxid src/Blazorly.Harness.App/tui/TuiApp::TuiApp.transcript */
             snapshot={snapshot}
             workspaceRoot={workspaceRoot}
             systemInfo={systemInfo}

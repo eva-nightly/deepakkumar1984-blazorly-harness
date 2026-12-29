@@ -19,6 +19,7 @@ function guessDeviceLabel(): { name: string; platform: string } {
   return { name: 'Linux Browser', platform: 'linux-web' };
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate
 export function UnlockGate({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
   const authRequired = useEnvironmentStore((s) => s.authRequired);
@@ -291,15 +292,15 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
 
         <div className="space-y-4 p-6">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-neutral-600">This device name</label>
-            <Input
+            <label /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.label */ className="mb-1.5 block text-xs font-medium text-neutral-600">This device name</label>
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.input */
               value={deviceName}
               onChange={(e) => setDeviceName(e.target.value)}
               placeholder="My Laptop / iPhone"
             />
           </div>
 
-          <SegmentedToggleButton
+          <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.segmentedtogglebutton */
             aria-label="Unlock method"
             size="xs"
             fullWidth
@@ -340,7 +341,7 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
                     </code>{' '}
                     on the remote machine.
                   </p>
-                  <ThreeDButton className="w-full" disabled={busy} onClick={() => void handleStartApproval()}>
+                  <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.threedbutton */ className="w-full" disabled={busy} onClick={() => void handleStartApproval()}>
                     {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Laptop className="h-3.5 w-3.5" />}
                     Request 6-digit approval code
                   </ThreeDButton>
@@ -348,13 +349,13 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
               )}
             </div>
           ) : (
-            <form onSubmit={(e) => void handleSubmitUnlock(e)} className="space-y-3 pt-1">
+            <form /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.form */ data-eval-moment="evm-1czsrh26tjz" onSubmit={(e) => void handleSubmitUnlock(e)} className="space-y-3 pt-1">
               {tab === 'code' ? (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-neutral-600">
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.label-2 */ className="block text-xs font-medium text-neutral-600">
                     6-digit code (run <code className="font-mono">blazorly pair</code> on the host)
                   </label>
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.input-2 */
                     value={pairingCode}
                     onChange={(e) => setPairingCode(e.target.value)}
                     placeholder="842-910"
@@ -364,8 +365,8 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
                 </div>
               ) : (
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-neutral-600">Host or device access token</label>
-                  <Input
+                  <label /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.label-3 */ className="block text-xs font-medium text-neutral-600">Host or device access token</label>
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.input-3 */
                     type="password"
                     value={accessToken}
                     onChange={(e) => setAccessToken(e.target.value)}
@@ -395,7 +396,7 @@ export function UnlockGate({ children }: { children: React.ReactNode }) {
 
           {target.isRemote && (
             <div className="border-t border-neutral-100 pt-3">
-              <DepthOutlineButton
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/remote/UnlockGate::UnlockGate.depthoutlinebutton */
                 size="sm"
                 className="w-full"
                 onClick={async () => {

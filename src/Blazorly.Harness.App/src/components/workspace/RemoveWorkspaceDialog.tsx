@@ -23,6 +23,7 @@ interface RemoveWorkspaceDialogProps {
   onRemoved?: (workspaceId: string, deletedFromDisk: boolean) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog
 export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: RemoveWorkspaceDialogProps) {
   const queryClient = useQueryClient();
   const [deleteFiles, setDeleteFiles] = useState(false);
@@ -72,8 +73,8 @@ export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: Re
   };
 
   return (
-    <Dialog open={Boolean(workspace)} onOpenChange={(next) => !busy && onOpenChange(next)}>
-      <DialogContent className="max-w-md" onPointerDownOutside={(e) => e.preventDefault()}>
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.dialog */ open={Boolean(workspace)} onOpenChange={(next) => !busy && onOpenChange(next)}>
+      <DialogContent /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.dialogcontent */ className="max-w-md" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Remove “{workspace.name}”?</DialogTitle>
           <DialogDescription>
@@ -86,8 +87,8 @@ export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: Re
             {workspace.root}
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-lg border border-border p-3 text-sm cursor-pointer select-none hover:bg-accent/50">
-            <Checkbox
+          <label /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.label */ className="flex items-start gap-2.5 rounded-lg border border-border p-3 text-sm cursor-pointer select-none hover:bg-accent/50">
+            <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.checkbox */
               className="mt-0.5"
               checked={deleteFiles}
               onCheckedChange={(v) => {
@@ -124,11 +125,11 @@ export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: Re
               </div>
 
               {preview && (
-                <label className="flex flex-col gap-1.5">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.label-2 */ className="flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-foreground">
                     Type <code className="rounded bg-card px-1.5 py-0.5">{workspace.name}</code> to confirm
                   </span>
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.input */
                     value={confirmName}
                     onChange={(e) => setConfirmName(e.target.value)}
                     placeholder={workspace.name}
@@ -140,18 +141,18 @@ export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: Re
           )}
 
           {error && (
-            <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
+            <div /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.div */ role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
               {error}
             </div>
           )}
         </div>
 
         <DialogFooter className="md:items-center">
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.button */ variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
             Cancel
           </Button>
           {deleteFiles ? (
-            <HoldToDeleteButton
+            <HoldToDeleteButton /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.holdtodeletebutton */
               key={workspace.id}
               size="sm"
               holdMs={900}
@@ -161,7 +162,7 @@ export function RemoveWorkspaceDialog({ workspace, onOpenChange, onRemoved }: Re
               onHoldComplete={() => void handleConfirm()}
             />
           ) : (
-            <ThreeDButton size="sm" disabled={!canSubmit} onClick={handleConfirm}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/workspace/RemoveWorkspaceDialog::RemoveWorkspaceDialog.threedbutton */ data-eval-moment="evm-0d3vmsol46d" size="sm" disabled={!canSubmit} onClick={handleConfirm}>
               {busy ? 'Working…' : 'Remove from Blazorly'}
             </ThreeDButton>
           )}

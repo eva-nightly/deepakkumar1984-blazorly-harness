@@ -22,6 +22,7 @@ interface AddWorkspaceDialogProps {
   onAdded?: (workspace: { id: string; name: string; root: string }, startChat: boolean) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog
 export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspaceDialogProps) {
   const queryClient = useQueryClient();
   const { data: sysInfo } = useQuery({
@@ -91,8 +92,8 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl" onPointerDownOutside={(e) => e.preventDefault()}>
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.dialog */ open={open} onOpenChange={onOpenChange}>
+      <DialogContent /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.dialogcontent */ className="max-w-xl" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Add workspace</DialogTitle>
           <DialogDescription>
@@ -100,13 +101,13 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.form */ data-eval-moment="evm-261u1od48xi" onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-medium text-muted-foreground">Browse folders</span>
               <div className="flex items-center gap-1">
                 {sysInfo?.homeDirectory && (
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.button */
                     size="xs"
                     variant="ghost"
                     onClick={() => setBrowsePath(sysInfo.homeDirectory)}
@@ -116,7 +117,7 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
                     Home
                   </Button>
                 )}
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.button-2 */
                   size="xs"
                   variant="ghost"
                   disabled={!listing?.parent}
@@ -125,7 +126,7 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
                   <ArrowUp className="h-3.5 w-3.5" />
                   Up
                 </Button>
-                <Button size="xs" variant="outline" onClick={handleUseCurrentFolder} disabled={!listing?.path}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.button-3 */ size="xs" variant="outline" onClick={handleUseCurrentFolder} disabled={!listing?.path}>
                   Use this folder
                 </Button>
               </div>
@@ -149,7 +150,7 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
                   <div className="px-3 py-4 text-xs text-muted-foreground">No subfolders inside this directory.</div>
                 )}
                 {folders.map((entry) => (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.button-4 */
                     key={entry.fullPath}
                     type="button"
                     onClick={() => handleSelectFolder(entry.fullPath)}
@@ -164,18 +165,18 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.label */ className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-foreground">Folder path</span>
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.input */
                 value={rootInput}
                 onChange={(e) => setRootInput(e.target.value)}
                 placeholder={listing?.path || '/path/to/project'}
                 className="font-mono text-xs"
               />
             </label>
-            <label className="flex flex-col gap-1.5">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.label-2 */ className="flex flex-col gap-1.5">
               <span className="text-xs font-medium text-foreground">Display name (optional)</span>
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.input-2 */
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 placeholder="Defaults to folder name"
@@ -183,19 +184,19 @@ export function AddWorkspaceDialog({ open, onOpenChange, onAdded }: AddWorkspace
             </label>
           </div>
 
-          <label className="flex items-center gap-2.5 text-sm text-foreground cursor-pointer select-none">
-            <Checkbox checked={startChat} onCheckedChange={(v) => setStartChat(v === true)} />
+          <label /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.label-3 */ className="flex items-center gap-2.5 text-sm text-foreground cursor-pointer select-none">
+            <Checkbox /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.checkbox */ checked={startChat} onCheckedChange={(v) => setStartChat(v === true)} />
             <span>Start a new chat in this workspace right away</span>
           </label>
 
           {error && (
-            <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
+            <div /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.div */ role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive-text">
               {error}
             </div>
           )}
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/workspace/AddWorkspaceDialog::AddWorkspaceDialog.button-5 */ variant="outline" onClick={() => onOpenChange(false)} disabled={submitting}>
               Cancel
             </Button>
             <ThreeDButton type="submit" size="sm" disabled={submitting}>

@@ -37,6 +37,7 @@ const SIZE_CLASSES = {
 } as const;
 
 // Opensource UI — CopyButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/copy-button::CopyButton
 export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
   (
     {
@@ -79,7 +80,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(
     const checkPx = size === 'xs' ? 12 : size === 'sm' ? 13 : 14;
 
     return (
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/copy-button::CopyButton.button */
         ref={ref}
         type="button"
         data-slot="copy-button"

@@ -17,6 +17,7 @@ interface Props {
   onDoubleClick: (id: string) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/graph/Graph3DCanvas::Graph3DCanvas
 export function Graph3DCanvas({ nodes, edges, selectedId, dark, autoRotate, isolate, reducedMotion, engineRef, onSelect, onDoubleClick }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const labelLayerRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +70,7 @@ export function Graph3DCanvas({ nodes, edges, selectedId, dark, autoRotate, isol
   const hoveredNode = hover ? nodesById.get(hover.id) : null;
 
   return (
-    <div
+    <div /* @uxid src/Blazorly.Harness.App/src/components/graph/Graph3DCanvas::Graph3DCanvas.div */
       className="relative h-full w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       style={{ background: dark ? '#070b14' : '#eaf0f6' }}
       tabIndex={0}

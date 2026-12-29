@@ -30,6 +30,7 @@ interface ComposerProps {
 
 const EMPTY_ATTACHMENTS: { id: string; fileName: string; kind: string }[] = [];
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer
 export function Composer({ sessionId, running, compacting, hasModelRoute, onSent, onStop }: ComposerProps) {
   const draftText = useWorkspaceStore((s) => s.drafts[sessionId]?.text ?? '');
   const attachments = useWorkspaceStore((s) => s.drafts[sessionId]?.attachments ?? EMPTY_ATTACHMENTS);
@@ -277,7 +278,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
         : 'Describe a task… paste or drop files, @mention paths, or type / for commands';
 
   return (
-    <div
+    <div /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.div */
       className="mx-auto w-full max-w-[76ch] shrink-0 px-4 pb-4 pt-1"
       onDragOver={(e) => {
         if (e.dataTransfer.types.includes('Files')) {
@@ -297,13 +298,13 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
       <div className="relative">
         {/* Slash command autocomplete popup */}
         {showSlash && (
-          <div
+          <div /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.div-2 */
             role="listbox"
             aria-label="Slash commands"
             className="absolute bottom-full left-0 right-0 z-30 mb-2 max-h-72 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--shadow-lg)]"
           >
             {slashMatches.map((cmd, idx) => (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.button */
                 key={cmd.name}
                 type="button"
                 role="option"
@@ -327,13 +328,13 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
 
         {/* @-file mention autocomplete popup */}
         {showMention && (
-          <div
+          <div /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.div-3 */
             role="listbox"
             aria-label="Workspace files"
             className="absolute bottom-full left-0 right-0 z-30 mb-2 max-h-60 overflow-y-auto rounded-xl border border-border bg-popover p-1 shadow-[var(--shadow-lg)]"
           >
             {mentionFiles.map((file, idx) => (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.button-2 */
                 key={file.path}
                 type="button"
                 role="option"
@@ -383,7 +384,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
                     <FileText className="h-3.5 w-3.5 text-neutral-400" />
                   )}
                   <span className="max-w-[180px] truncate">{att.fileName}</span>
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.button-3 */
                     type="button"
                     aria-label={`Remove ${att.fileName}`}
                     onClick={() => removeDraftAttachment(sessionId, att.id)}
@@ -396,7 +397,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
             </div>
           )}
 
-          <textarea
+          <textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.textarea */
             ref={textareaRef}
             rows={1}
             value={draftText}
@@ -410,7 +411,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
 
           <div className="flex items-center justify-between gap-2 px-3 pb-2.5">
             <div className="flex items-center gap-1.5">
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.file */
                 ref={fileInputRef}
                 type="file"
                 multiple
@@ -420,7 +421,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
                   e.target.value = '';
                 }}
               />
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.button-4 */
                 size="icon-sm"
                 variant="ghost"
                 disabled={uploading}
@@ -442,7 +443,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
             <div className="flex items-center gap-1.5">
               {running && (
                 <>
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.depthoutlinebutton */ data-eval-moment="evm-2fwkd486csw"
                     size="xs"
                     disabled={!canSend || isCommand}
                     onClick={() => void sendMessage('steer')}
@@ -451,7 +452,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
                     <CornerDownRight className="h-3.5 w-3.5" />
                     Steer
                   </DepthOutlineButton>
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.button-5 */
                     size="xs"
                     variant="secondary"
                     onClick={onStop}
@@ -464,7 +465,7 @@ export function Composer({ sessionId, running, compacting, hasModelRoute, onSent
                 </>
               )}
 
-              <ThreeDButton
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/chat/Composer::Composer.threedbutton */ data-eval-moment="evm-2fwkd486csw"
                 size="sm"
                 variant="solid"
                 disabled={!canSend}

@@ -41,6 +41,7 @@ type ConnectionPath = 'wifi' | 'domain' | 'sync';
 type DomainOwnership = 'free' | 'own';
 type OwnDomainMethod = 'cloudflare' | 'tailscale' | 'vps';
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection
 export function RemoteSection() {
   const queryClient = useQueryClient();
 
@@ -484,14 +485,14 @@ export function RemoteSection() {
                 </Badge>
               </div>
               <div className="flex items-center gap-2">
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton */
                   size="xs"
                   onClick={() => void api.denyPendingDevice(req.userCode).then(() => refetch())}
                 >
                   <X className="h-3 w-3" />
                   Decline
                 </DepthOutlineButton>
-                <ThreeDButton
+                <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton */
                   size="xs"
                   onClick={() =>
                     void api.approvePendingDevice(req.userCode).then(() => {
@@ -544,7 +545,7 @@ export function RemoteSection() {
 
           <div className="flex flex-wrap items-center gap-2">
             {!daemon?.installed ? (
-              <ThreeDButton
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-2 */
                 size="sm"
                 disabled={daemonBusy !== null || !daemon?.supported}
                 onClick={() => void handleDaemonAction('install')}
@@ -559,7 +560,7 @@ export function RemoteSection() {
             ) : (
               <>
                 {!daemon.running ? (
-                  <ThreeDButton
+                  <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-3 */
                     size="xs"
                     disabled={daemonBusy !== null}
                     onClick={() => void handleDaemonAction('start')}
@@ -568,7 +569,7 @@ export function RemoteSection() {
                     Start
                   </ThreeDButton>
                 ) : (
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-2 */
                     size="xs"
                     disabled={daemonBusy !== null}
                     onClick={() => void handleDaemonAction('stop')}
@@ -577,7 +578,7 @@ export function RemoteSection() {
                     Pause
                   </DepthOutlineButton>
                 )}
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-3 */
                   size="xs"
                   disabled={daemonBusy !== null}
                   onClick={() => void handleDaemonAction('restart')}
@@ -585,7 +586,7 @@ export function RemoteSection() {
                   <RotateCw className={cn('h-3 w-3', daemonBusy === 'restart' && 'animate-spin')} />
                   Restart
                 </DepthOutlineButton>
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-4 */
                   size="xs"
                   disabled={daemonBusy !== null}
                   onClick={() => void handleDaemonAction('uninstall')}
@@ -643,7 +644,7 @@ export function RemoteSection() {
             const Icon = card.icon;
             const selected = path === card.id;
             return (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button */
                 key={card.id}
                 type="button"
                 onClick={() => setPath(card.id)}
@@ -686,7 +687,7 @@ export function RemoteSection() {
          * =================================================================== */}
         <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white p-5">
           {inviteError && (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.div */
               role="alert"
               className="mb-4 flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-xs text-red-800"
             >
@@ -721,7 +722,7 @@ export function RemoteSection() {
                     )}
                   </div>
                   {desktopCanManageRemote && !daemon?.running ? (
-                    <ThreeDButton
+                    <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-4 */
                       size="xs"
                       disabled={remoteEnabling}
                       onClick={() => void handleRemoteAccessToggle(true)}
@@ -734,7 +735,7 @@ export function RemoteSection() {
                       {remoteEnabling ? 'Enabling Wi-Fi access…' : 'Enable Wi-Fi access'}
                     </ThreeDButton>
                   ) : !daemon?.running ? (
-                    <ThreeDButton
+                    <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-5 */
                       size="xs"
                       disabled={daemonBusy !== null}
                       onClick={() => void handleDaemonAction('install')}
@@ -751,7 +752,7 @@ export function RemoteSection() {
                     <strong className="text-neutral-900">Wi-Fi access is on.</strong> This app is reachable from your
                     phone on the same network. Access still requires your pairing code or token.
                   </div>
-                  <DepthOutlineButton
+                  <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-5 */
                     size="xs"
                     disabled={remoteEnabling}
                     onClick={() => void handleRemoteAccessToggle(false)}
@@ -774,7 +775,7 @@ export function RemoteSection() {
                       <QrCode className="h-10 w-10 text-neutral-300" />
                     )}
                   </div>
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-2 */
                     type="button"
                     disabled={loadingInvite || wifiNeedsRemoteEnable || remoteEnabling}
                     onClick={() => void generateQrFor(qrTargetUrl)}
@@ -826,7 +827,7 @@ export function RemoteSection() {
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
                       <span className="text-[0.6875rem] text-neutral-400">Wi-Fi address:</span>
                       {wifiEndpoints.map((ep) => (
-                        <button
+                        <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-3 */
                           key={ep.url}
                           type="button"
                           onClick={() => setSelectedWifiUrl(ep.url)}
@@ -865,7 +866,7 @@ export function RemoteSection() {
 
                     <div className="flex flex-wrap items-center gap-1.5">
                       <CopyButton value={domain.publicUrl} label="Copy URL" copiedLabel="Copied" size="xs" />
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-6 */
                         size="xs"
                         disabled={domainBusyLabel !== null}
                         onClick={() => void handleVerifyDomain()}
@@ -873,10 +874,10 @@ export function RemoteSection() {
                         <ShieldCheck className="h-3 w-3" />
                         Test
                       </DepthOutlineButton>
-                      <DepthOutlineButton size="xs" onClick={() => setEditingDomain(true)}>
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-7 */ size="xs" onClick={() => setEditingDomain(true)}>
                         Change
                       </DepthOutlineButton>
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-8 */
                         size="xs"
                         disabled={domainBusyLabel !== null}
                         onClick={() => void handleDisconnectDomain()}
@@ -899,7 +900,7 @@ export function RemoteSection() {
                           <QrCode className="h-8 w-8 text-neutral-300" />
                         )}
                       </div>
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-4 */
                         type="button"
                         onClick={() => void generateQrFor(domain.publicUrl)}
                         className="cursor-pointer text-[0.6875rem] font-medium text-neutral-500 hover:text-neutral-900"
@@ -935,7 +936,7 @@ export function RemoteSection() {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h4 className="text-sm font-semibold text-neutral-900">Do you have your own domain name?</h4>
                     {domain?.publicUrl && (
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-5 */
                         type="button"
                         onClick={() => setEditingDomain(false)}
                         className="cursor-pointer text-xs font-medium text-neutral-500 hover:text-neutral-900"
@@ -945,7 +946,7 @@ export function RemoteSection() {
                     )}
                   </div>
 
-                  <SegmentedToggleButton
+                  <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.segmentedtogglebutton */
                     aria-label="Domain choice"
                     size="sm"
                     fullWidth
@@ -967,7 +968,7 @@ export function RemoteSection() {
                           gives you a QR code for your phone.
                         </p>
                       </div>
-                      <ThreeDButton
+                      <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-6 */
                         size="sm"
                         disabled={domainBusyLabel !== null}
                         onClick={() => void handleOneClickFreeLink()}
@@ -988,8 +989,8 @@ export function RemoteSection() {
                   ) : (
                     <div className="space-y-3.5">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-medium text-neutral-600">Where is this computer running?</label>
-                        <SegmentedToggleButton
+                        <label /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.label */ className="text-xs font-medium text-neutral-600">Where is this computer running?</label>
+                        <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.segmentedtogglebutton-2 */
                           aria-label="Where is your server running"
                           size="xs"
                           fullWidth
@@ -1004,7 +1005,7 @@ export function RemoteSection() {
                       </div>
 
                       {ownDomainMethod === 'cloudflare' && (
-                        <form
+                        <form /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.form */ data-eval-moment="evm-1yvaz8u6y1m"
                           onSubmit={(e) => void handleConnectCloudflareDomain(e)}
                           className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-xs"
                         >
@@ -1023,13 +1024,13 @@ export function RemoteSection() {
                             </li>
                           </ol>
                           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                            <Input
+                            <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input */
                               value={domainInput}
                               onChange={(e) => setDomainInput(e.target.value)}
                               placeholder="https://code.yourdomain.com"
                               required
                             />
-                            <Input
+                            <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-2 */
                               type="password"
                               value={cfTokenInput}
                               onChange={(e) => setCfTokenInput(e.target.value)}
@@ -1073,14 +1074,14 @@ export function RemoteSection() {
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <ThreeDButton
+                            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-7 */
                               size="xs"
                               disabled={domainBusyLabel !== null || !domain?.tailscaleInstalled}
                               onClick={() => void handleTailscale(false)}
                             >
                               Enable Private HTTPS
                             </ThreeDButton>
-                            <DepthOutlineButton
+                            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-9 */
                               size="xs"
                               disabled={domainBusyLabel !== null || !domain?.tailscaleInstalled}
                               onClick={() => void handleTailscale(true)}
@@ -1098,12 +1099,12 @@ export function RemoteSection() {
                             IP, then enter your domain below:
                           </p>
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            <Input
+                            <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-3 */
                               value={domainInput}
                               onChange={(e) => setDomainInput(e.target.value)}
                               placeholder="code.yourdomain.com"
                             />
-                            <Input
+                            <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-4 */
                               type="email"
                               value={caddyEmail}
                               onChange={(e) => setCaddyEmail(e.target.value)}
@@ -1111,7 +1112,7 @@ export function RemoteSection() {
                             />
                           </div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <button
+                            <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-6 */
                               type="button"
                               onClick={() => setShowVpsConfigs((v) => !v)}
                               className="inline-flex cursor-pointer items-center gap-1 text-[0.6875rem] font-medium text-neutral-500 hover:text-neutral-900"
@@ -1120,14 +1121,14 @@ export function RemoteSection() {
                               Show Caddyfile / Nginx config
                             </button>
                             <div className="flex items-center gap-2">
-                              <DepthOutlineButton
+                              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-10 */ data-eval-moment="evm-1ukq69zbmza"
                                 size="xs"
                                 disabled={domainBusyLabel !== null || !domainInput.trim()}
                                 onClick={() => void handleVpsDomain(false)}
                               >
                                 Save Proxy URL
                               </DepthOutlineButton>
-                              <ThreeDButton
+                              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-8 */
                                 size="xs"
                                 disabled={domainBusyLabel !== null || !domainInput.trim()}
                                 onClick={() => void handleVpsDomain(true)}
@@ -1177,7 +1178,7 @@ export function RemoteSection() {
                     automatically on Desktop and Mobile.
                   </p>
                 </div>
-                <SegmentedToggleButton
+                <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.segmentedtogglebutton-3 */
                   aria-label="Relay mode"
                   size="xs"
                   value={relayRole}
@@ -1202,7 +1203,7 @@ export function RemoteSection() {
                       <p className="font-mono text-[0.6875rem] text-neutral-500">{status.relay.relayUrl}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-11 */
                         size="xs"
                         disabled={relayBusy}
                         onClick={() =>
@@ -1211,7 +1212,7 @@ export function RemoteSection() {
                       >
                         {status.relay.enabled ? 'Pause' : 'Resume'}
                       </DepthOutlineButton>
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-12 */
                         size="xs"
                         disabled={relayBusy}
                         onClick={() => void api.configureHostRelay({ disconnect: true }).then(() => refetch())}
@@ -1221,10 +1222,10 @@ export function RemoteSection() {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={(e) => void handleLinkRelay(e)} className="space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+                  <form /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.form-2 */ data-eval-moment="evm-17q7odxdm74" onSubmit={(e) => void handleLinkRelay(e)} className="space-y-2.5 rounded-xl border border-neutral-200 bg-neutral-50 p-4">
                     <div className="flex items-center justify-between">
                       <span className="font-medium text-neutral-700">Your Blazorly Connect server</span>
-                      <SegmentedToggleButton
+                      <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.segmentedtogglebutton-4 */
                         aria-label="Auth mode"
                         size="xs"
                         value={relayAuthMode}
@@ -1235,21 +1236,21 @@ export function RemoteSection() {
                         ]}
                       />
                     </div>
-                    <Input
+                    <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-5 */
                       value={relayUrl}
                       onChange={(e) => setRelayUrl(e.target.value)}
                       placeholder="https://connect.yourdomain.com (or http://your-vps:5090)"
                       required
                     />
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <Input
+                      <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-6 */
                         type="email"
                         value={relayEmail}
                         onChange={(e) => setRelayEmail(e.target.value)}
                         placeholder="you@example.com"
                         required
                       />
-                      <Input
+                      <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-7 */
                         type="password"
                         value={relayPassword}
                         onChange={(e) => setRelayPassword(e.target.value)}
@@ -1280,19 +1281,19 @@ export function RemoteSection() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Input
+                    <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-8 */
                       value={relayPortInput}
                       onChange={(e) => setRelayPortInput(e.target.value)}
                       className="h-8 w-20 font-mono text-xs"
                       aria-label="Relay port"
                     />
                     {!domain?.relayDaemonRunning ? (
-                      <ThreeDButton size="xs" disabled={relayBusy} onClick={() => void handleControlRelayDaemon('install')}>
+                      <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.threedbutton-9 */ size="xs" disabled={relayBusy} onClick={() => void handleControlRelayDaemon('install')}>
                         <Download className="h-3 w-3" />
                         Install &amp; Start Relay
                       </ThreeDButton>
                     ) : (
-                      <DepthOutlineButton
+                      <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-13 */
                         size="xs"
                         disabled={relayBusy}
                         onClick={() => void handleControlRelayDaemon('uninstall')}
@@ -1338,7 +1339,7 @@ export function RemoteSection() {
                   </div>
                   <p className="text-[0.6875rem] text-neutral-400">Last active {formatRelativeTime(dev.lastSeenAtMs)}</p>
                 </div>
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-14 */
                   size="xs"
                   onClick={() =>
                     void api.revokePairedDevice(dev.id).then(() => {
@@ -1360,7 +1361,7 @@ export function RemoteSection() {
        * 4. ADVANCED SETTINGS (Collapsed by default so first-timers stay calm!)
        * ===================================================================== */}
       <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.button-7 */
           type="button"
           onClick={() => setAdvancedOpen((v) => !v)}
           className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left text-xs font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
@@ -1379,14 +1380,14 @@ export function RemoteSection() {
             {/* Computer name */}
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-[200px] flex-1 space-y-1">
-                <label className="font-medium text-neutral-700">Computer display name</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.label-2 */ className="font-medium text-neutral-700">Computer display name</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-9 */
                   value={machineNameDraft}
                   onChange={(e) => setMachineNameDraft(e.target.value)}
                   placeholder="my-dev-box"
                 />
               </div>
-              <DepthOutlineButton
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-15 */ data-eval-moment="evm-1trljmmjtp7"
                 size="sm"
                 disabled={savingName || !machineNameDraft.trim() || machineNameDraft.trim() === status?.machineName}
                 onClick={() => void handleSaveName()}
@@ -1399,8 +1400,8 @@ export function RemoteSection() {
             {/* Bind Address & Port */}
             <div className="flex flex-wrap items-end gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3">
               <div className="min-w-[220px] flex-1 space-y-1">
-                <label className="text-[0.6875rem] font-medium text-neutral-600">Background service network bind</label>
-                <SegmentedToggleButton
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.label-3 */ className="text-[0.6875rem] font-medium text-neutral-600">Background service network bind</label>
+                <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.segmentedtogglebutton-5 */
                   aria-label="Network bind mode"
                   size="xs"
                   fullWidth
@@ -1413,14 +1414,14 @@ export function RemoteSection() {
                 />
               </div>
               <div className="w-24 space-y-1">
-                <label className="text-[0.6875rem] font-medium text-neutral-600">Port</label>
-                <Input
+                <label /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.label-4 */ className="text-[0.6875rem] font-medium text-neutral-600">Port</label>
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.input-10 */
                   value={daemonPort}
                   onChange={(e) => setDaemonPort(e.target.value)}
                   className="h-8 font-mono text-xs"
                 />
               </div>
-              <DepthOutlineButton
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-16 */
                 size="xs"
                 disabled={daemonBusy !== null}
                 onClick={() => void handleDaemonAction('install')}
@@ -1443,7 +1444,7 @@ export function RemoteSection() {
               </div>
               <div className="flex items-center gap-1.5">
                 {revealedToken && <CopyButton value={revealedToken} label="Copy" copiedLabel="Copied" size="xs" />}
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-17 */
                   size="xs"
                   onClick={async () => {
                     if (revealedToken) return setRevealedToken(null);
@@ -1454,7 +1455,7 @@ export function RemoteSection() {
                   <Eye className="h-3 w-3" />
                   {revealedToken ? 'Hide' : 'Show'}
                 </DepthOutlineButton>
-                <DepthOutlineButton
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-18 */
                   size="xs"
                   disabled={rotatingToken}
                   onClick={async () => {
@@ -1477,11 +1478,11 @@ export function RemoteSection() {
 
             {/* Diagnostic Logs */}
             <div className="flex flex-wrap items-center gap-2">
-              <DepthOutlineButton size="xs" onClick={() => void handleDaemonAction('logs')}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-19 */ size="xs" onClick={() => void handleDaemonAction('logs')}>
                 <FileText className="h-3 w-3" />
                 Background Service Logs
               </DepthOutlineButton>
-              <DepthOutlineButton
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.depthoutlinebutton-20 */
                 size="xs"
                 onClick={async () => {
                   const res = await api.getDomainTunnelLogs();
@@ -1497,7 +1498,7 @@ export function RemoteSection() {
       </section>
 
       {/* Log Viewer Modal */}
-      <Dialog open={Boolean(logViewer)} onOpenChange={(o) => !o && setLogViewer(null)}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/settings/RemoteSection::RemoteSection.dialog */ open={Boolean(logViewer)} onOpenChange={(o) => !o && setLogViewer(null)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>{logViewer?.title}</DialogTitle>

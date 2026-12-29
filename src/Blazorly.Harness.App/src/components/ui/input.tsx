@@ -3,8 +3,9 @@ import { cn } from '@/lib/utils';
 
 export type InputProps = React.InputHTMLAttributes<HTMLInputElement>;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/input::Input
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, type, ...props }, ref) => (
-  <input
+  <input /* @uxid src/Blazorly.Harness.App/src/components/ui/input::Input.input */
     ref={ref}
     type={type}
     className={cn(

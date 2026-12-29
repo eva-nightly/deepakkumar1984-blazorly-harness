@@ -14,6 +14,7 @@ import { mobileApi, parseScannedQrPayload } from '../api/client';
 import { QrScannerModal } from '../components/QrScannerModal';
 import { useMobileStore } from '../store/useMobileStore';
 
+// @uxid mobile/src/screens/MachinesScreen::MachinesScreen
 export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
   const {
     palette,
@@ -262,7 +263,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
           </Text>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {relayAccount && (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity */
                 onPress={() => void handleSyncRelay()}
                 style={[styles.smallBtn, { borderColor: palette.border }]}
               >
@@ -271,7 +272,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
                 </Text>
               </TouchableOpacity>
             )}
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-2 */
               onPress={toggleTheme}
               style={[styles.smallBtn, { borderColor: palette.border }]}
             >
@@ -291,7 +292,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
             const isSelected = activeEnv?.id === env.id;
             const online = env.via === 'direct' ? true : Boolean(env.online);
             return (
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-3 */
                 key={env.id}
                 onPress={() => {
                   selectEnvironment(env.id);
@@ -326,7 +327,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
                 </View>
 
                 {env.via === 'direct' && (
-                  <TouchableOpacity onPress={() => removeEnvironment(env.id)} style={{ padding: 6 }}>
+                  <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-4 */ onPress={() => removeEnvironment(env.id)} style={{ padding: 6 }}>
                     <Text style={{ color: palette.danger, fontSize: 12, fontWeight: '600' }}>Remove</Text>
                   </TouchableOpacity>
                 )}
@@ -335,7 +336,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
           })
         )}
 
-        <TouchableOpacity
+        <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-5 */
           onPress={() => setScannerOpen(true)}
           style={[styles.primaryBtn, { backgroundColor: palette.primary, marginTop: 4 }]}
         >
@@ -350,11 +351,11 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
         <View style={styles.rowBetween}>
           <Text style={[styles.cardTitle, { color: palette.text }]}>Blazorly Connect (Sync)</Text>
           {relayAccount ? (
-            <TouchableOpacity onPress={() => setRelayAccount(null)}>
+            <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-6 */ onPress={() => setRelayAccount(null)}>
               <Text style={{ color: palette.danger, fontSize: 12, fontWeight: '600' }}>Sign out</Text>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity onPress={() => setRelayMode((m) => (m === 'login' ? 'register' : 'login'))}>
+            <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-7 */ onPress={() => setRelayMode((m) => (m === 'login' ? 'register' : 'login'))}>
               <Text style={{ color: palette.accent, fontSize: 12, fontWeight: '600' }}>
                 {relayMode === 'login' ? 'Create account' : 'Have an account?'}
               </Text>
@@ -368,7 +369,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
           </Text>
         ) : (
           <>
-            <TextInput
+            <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput */
               value={relayUrl}
               onChangeText={setRelayUrl}
               placeholder="Relay URL (https://connect.yourdomain.com)"
@@ -376,7 +377,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
               autoCapitalize="none"
               style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surface }]}
             />
-            <TextInput
+            <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput-2 */
               value={email}
               onChangeText={setEmail}
               placeholder="Email"
@@ -385,7 +386,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
               keyboardType="email-address"
               style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surface }]}
             />
-            <TextInput
+            <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput-3 */
               value={password}
               onChangeText={setPassword}
               placeholder="Password"
@@ -393,7 +394,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
               secureTextEntry
               style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surface }]}
             />
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-8 */
               disabled={relayBusy}
               onPress={() => void handleRelayLogin()}
               style={[styles.primaryBtn, { backgroundColor: palette.accent }]}
@@ -413,14 +414,14 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
       {/* Direct Tailscale / LAN Connect */}
       <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.border }]}>
         <Text style={[styles.cardTitle, { color: palette.text }]}>Direct / Tailscale Pairing</Text>
-        <TextInput
+        <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput-4 */
           value={deviceName}
           onChangeText={setDeviceName}
           placeholder="This phone's name"
           placeholderTextColor={palette.textMuted}
           style={[styles.input, { color: palette.text, borderColor: palette.border, backgroundColor: palette.surface }]}
         />
-        <TextInput
+        <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput-5 */
           value={hostUrl}
           onChangeText={setHostUrl}
           placeholder="Host URL or pairing link (http://100.x.y.z:5080)"
@@ -431,7 +432,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
 
         <View style={{ flexDirection: 'row', gap: 6 }}>
           {(['code', 'approve', 'token'] as const).map((m) => (
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-9 */
               key={m}
               onPress={() => setDirectMethod(m)}
               style={[
@@ -450,7 +451,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
         </View>
 
         {directMethod !== 'approve' && (
-          <TextInput
+          <TextInput /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.textinput-6 */
             value={secretInput}
             onChangeText={setSecretInput}
             placeholder={directMethod === 'code' ? '842-910' : 'Access token'}
@@ -471,7 +472,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
             </Text>
           </View>
         ) : (
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.touchableopacity-10 */
             disabled={directBusy}
             onPress={() => void handleDirectConnect()}
             style={[styles.primaryBtn, { backgroundColor: palette.primary }]}
@@ -487,7 +488,7 @@ export function MachinesScreen({ onConnected }: { onConnected?: () => void }) {
         )}
       </View>
 
-      <QrScannerModal
+      <QrScannerModal /* @uxid mobile/src/screens/MachinesScreen::MachinesScreen.qrscannermodal */
         visible={scannerOpen}
         palette={palette}
         onClose={() => setScannerOpen(false)}

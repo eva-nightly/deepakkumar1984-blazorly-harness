@@ -63,6 +63,7 @@ const SANDBOX_MODES = [
   { id: 'read-only', label: 'Read only', desc: 'Denies all file writes and mutating shell commands.' },
 ];
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader
 export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -285,14 +286,14 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
       {/* Left: inline editable session title + view switcher */}
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {editingTitle ? (
-          <form
+          <form /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.form */ data-eval-moment="evm-0ft6n4fm9uo"
             onSubmit={(e) => {
               e.preventDefault();
               void handleSaveTitle();
             }}
             className="flex min-w-0 max-w-[224px] items-center gap-1"
           >
-            <Input
+            <Input /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.input */
               value={titleDraft}
               onChange={(e) => setTitleDraft(e.target.value)}
               onBlur={() => void handleSaveTitle()}
@@ -303,7 +304,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
           </form>
         ) : (
           <h1 className="min-w-0 max-w-[260px] truncate text-sm font-semibold tracking-tight text-neutral-900">
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button */
               type="button"
               onClick={() => {
                 setTitleDraft(snapshot.title);
@@ -318,7 +319,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
         )}
 
         <div className="hidden shrink-0 lg:block">
-          <SegmentedToggleButton
+          <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.segmentedtogglebutton */
             aria-label="Session view"
             className="[&_button_span]:hidden xl:[&_button_span]:inline"
             size="xs"
@@ -346,7 +347,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
       {/* Right: compound Model·effort, Permission, Run, Terminal, Rail toggle, More */}
       <div className="flex shrink-0 items-center gap-1.5">
         {/* Compound Model · effort popover */}
-        <Popover open={modelOpen} onOpenChange={setModelOpen}>
+        <Popover /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.popover */ open={modelOpen} onOpenChange={setModelOpen}>
           <PopoverTrigger asChild>
             <Button
               size="xs"
@@ -366,7 +367,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
           </PopoverTrigger>
           <PopoverContent align="end" className="w-80 p-2.5">
             <div className="space-y-2.5">
-              <SearchInput
+              <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.searchinput */
                 compact
                 value={modelSearch}
                 onChange={(val) => setModelSearch(val)}
@@ -390,7 +391,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
                           ? !snapshot.route.reasoningEffort
                           : snapshot.route.reasoningEffort === eff;
                       return (
-                        <button
+                        <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-2 */
                           key={eff}
                           type="button"
                           onClick={() => void handleSelectEffort(eff)}
@@ -413,7 +414,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
                 {filteredProviders.length === 0 ? (
                   <div className="px-2 py-4 text-center text-xs text-neutral-400">
                     <p>No configured models match.</p>
-                    <Button size="xs" variant="link" onClick={() => navigate('/settings')}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-3 */ size="xs" variant="link" onClick={() => navigate('/settings')}>
                       Configure providers in Settings
                     </Button>
                   </div>
@@ -426,7 +427,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
                       {prov.models.map((m) => {
                         const isSelected = prov.id === snapshot.route.provider && m.id === snapshot.route.model;
                         return (
-                          <button
+                          <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-4 */
                             key={`${prov.id}/${m.id}`}
                             type="button"
                             onClick={() => void handleSelectModel(prov.id, m.id)}
@@ -458,7 +459,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
         </Popover>
 
         {/* Permission popover */}
-        <Popover open={permOpen} onOpenChange={setPermOpen}>
+        <Popover /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.popover-2 */ open={permOpen} onOpenChange={setPermOpen}>
           <PopoverTrigger asChild>
             <Button
               size="xs"
@@ -478,7 +479,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
             {SANDBOX_MODES.map((m) => {
               const active = snapshot.effectiveSandboxMode === m.id;
               return (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-5 */
                   key={m.id}
                   type="button"
                   onClick={() => void handleSelectSandbox(m.id)}
@@ -507,7 +508,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
 
         {/* Run project command popover */}
         {hasWorkspace && (
-          <Popover open={runOpen} onOpenChange={setRunOpen}>
+          <Popover /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.popover-3 */ open={runOpen} onOpenChange={setRunOpen}>
             <PopoverTrigger asChild>
               <Button
                 size="xs"
@@ -528,7 +529,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
             <PopoverContent align="end" className="w-80 p-2">
               <div className="mb-1.5 flex items-center justify-between px-1.5">
                 <span className="text-xs font-semibold text-foreground">Run project command</span>
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-6 */
                   size="icon-sm"
                   variant="ghost"
                   aria-label="Refresh commands"
@@ -547,7 +548,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
                     <div key={group} className="space-y-0.5">
                       <div className="px-2 py-0.5 text-[0.6875rem] font-medium text-muted-foreground">{group}</div>
                       {cmds.map((cmd) => (
-                        <button
+                        <button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-7 */
                           key={cmd.id}
                           type="button"
                           disabled={startingCmdId === cmd.id}
@@ -568,7 +569,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
                 </div>
               )}
               <div className="mt-2 border-t border-border pt-1.5">
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-8 */
                   size="xs"
                   variant="ghost"
                   className="w-full justify-start text-muted-foreground"
@@ -585,7 +586,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
         )}
 
         {/* Terminal dock toggle */}
-        <Button
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-9 */
           size="xs"
           variant={dockOpen && dockTab === 'terminal' ? 'secondary' : 'outline'}
           onClick={handleToggleTerminal}
@@ -599,7 +600,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
 
         {/* Right rail toggle (Tasks & Agents) */}
         {railBadgeCount > 0 && (
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-10 */
             size="xs"
             variant={rightRailOpen ? 'secondary' : 'ghost'}
             onClick={() => setRightRailOpen(!rightRailOpen)}
@@ -619,34 +620,34 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={handleToggleTerminal}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem */ onSelect={handleToggleTerminal}>
               <TerminalIcon className="h-4 w-4 text-muted-foreground" />
               <span>{dockOpen && dockTab === 'terminal' ? 'Hide terminal' : 'Open terminal'}</span>
             </DropdownMenuItem>
             {hasWorkspace && (
-              <DropdownMenuItem onSelect={() => openDockTab('run')}>
+              <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-2 */ onSelect={() => openDockTab('run')}>
                 <Play className="h-4 w-4 text-muted-foreground" />
                 <span>Open Run panel</span>
               </DropdownMenuItem>
             )}
-            <DropdownMenuItem onSelect={() => setSessionView('receipt')}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-3 */ onSelect={() => setSessionView('receipt')}>
               <FileCheck2 className="h-4 w-4 text-muted-foreground" />
               <span>Proof &amp; receipt</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem disabled={!snapshot.canFork} onSelect={() => void handleFork()}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-4 */ disabled={!snapshot.canFork} onSelect={() => void handleFork()}>
               <GitFork className="h-4 w-4 text-muted-foreground" />
               <span>Fork from last turn</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setDocsOpen(true)} disabled={!snapshot.cwd}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-5 */ onSelect={() => setDocsOpen(true)} disabled={!snapshot.cwd}>
               <FileText className="h-4 w-4 text-muted-foreground" />
               <span>Workspace docs (AGENTS.md)</span>
             </DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => setStatsOpen(true)}>
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-6 */ onSelect={() => setStatsOpen(true)}>
               <BarChart3 className="h-4 w-4 text-muted-foreground" />
               <span>Session stats</span>
             </DropdownMenuItem>
-            <DropdownMenuItem
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-7 */
               onSelect={() => {
                 window.location.href = `/api/session.export?id=${encodeURIComponent(snapshot.id)}`;
               }}
@@ -655,7 +656,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
               <span>Export session ZIP</span>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
+            <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-8 */
               onSelect={() => {
                 void navigator.clipboard.writeText(snapshot.id);
                 toast.success('Copied session ID');
@@ -665,7 +666,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
               <span>Copy session ID</span>
             </DropdownMenuItem>
             {railBadgeCount > 0 && (
-              <DropdownMenuItem onSelect={() => setRightRailOpen(!rightRailOpen)}>
+              <DropdownMenuItem /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dropdownmenuitem-9 */ onSelect={() => setRightRailOpen(!rightRailOpen)}>
                 <PanelRight className="h-4 w-4 text-muted-foreground" />
                 <span>{rightRailOpen ? 'Hide' : 'Show'} tasks & agents</span>
               </DropdownMenuItem>
@@ -675,7 +676,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
       </div>
 
       {/* Session Stats Dialog */}
-      <Dialog open={statsOpen} onOpenChange={setStatsOpen}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dialog */ open={statsOpen} onOpenChange={setStatsOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
             <DialogTitle>Session stats</DialogTitle>
@@ -719,7 +720,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setStatsOpen(false)}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-11 */ variant="outline" onClick={() => setStatsOpen(false)}>
               Close
             </Button>
           </DialogFooter>
@@ -727,7 +728,7 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
       </Dialog>
 
       {/* Workspace Docs Dialog */}
-      <Dialog open={docsOpen} onOpenChange={setDocsOpen}>
+      <Dialog /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.dialog-2 */ open={docsOpen} onOpenChange={setDocsOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
             <DialogTitle>Workspace docs</DialogTitle>
@@ -754,10 +755,10 @@ export function SessionHeader({ snapshot, onRefresh }: SessionHeaderProps) {
             )}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDocsOpen(false)}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-12 */ variant="outline" onClick={() => setDocsOpen(false)}>
               Close
             </Button>
-            <Button disabled={docsGenerating || !snapshot.route.hasModelRoute} onClick={() => void handleGenerateDocs()}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/SessionHeader::SessionHeader.button-13 */ disabled={docsGenerating || !snapshot.route.hasModelRoute} onClick={() => void handleGenerateDocs()}>
               {docsGenerating ? 'Drafting…' : 'Generate with AI'}
             </Button>
           </DialogFooter>

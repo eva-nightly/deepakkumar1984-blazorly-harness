@@ -68,6 +68,7 @@ function findNextEnabledIndex(
 }
 
 // Opensource UI — SelectFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput
 export const SelectFieldInput = forwardRef<
   HTMLButtonElement,
   SelectFieldInputProps
@@ -246,7 +247,7 @@ export const SelectFieldInput = forwardRef<
       className={cn('relative w-full font-sans', containerClassName)}
     >
       {name || required ? (
-        <select
+        <select /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.select */
           name={name}
           value={current}
           required={required}
@@ -260,9 +261,9 @@ export const SelectFieldInput = forwardRef<
           }}
           className="sr-only"
         >
-          <option value="" />
+          <option /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.option */ value="" />
           {options.map((option) => (
-            <option
+            <option /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.option-2 */
               key={option.value}
               value={option.value}
               disabled={option.disabled}
@@ -274,7 +275,7 @@ export const SelectFieldInput = forwardRef<
       ) : null}
 
       {label ? (
-        <label
+        <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.label */
           htmlFor={fieldId}
           className="mb-1.5 block text-xs font-medium text-neutral-900"
         >
@@ -287,7 +288,7 @@ export const SelectFieldInput = forwardRef<
         </label>
       ) : null}
 
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.button */
         ref={mergeRefs(ref, triggerRef)}
         id={fieldId}
         type="button"
@@ -340,7 +341,7 @@ export const SelectFieldInput = forwardRef<
       </button>
 
       {open ? (
-        <ul
+        <ul /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.ul */
           id={listboxId}
           role="listbox"
           aria-label={label ?? placeholder}
@@ -356,13 +357,13 @@ export const SelectFieldInput = forwardRef<
               const showGroupHeader = Boolean(option.group && option.group !== prevGroup);
 
               return (
-                <li key={`${option.group ?? ''}-${option.value}`} role="presentation">
+                <li /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.li */ key={`${option.group ?? ''}-${option.value}`} role="presentation">
                   {showGroupHeader && (
                     <div className="mt-1 px-3 py-1 font-mono text-[0.625rem] tracking-wider text-neutral-400 uppercase first:mt-0">
                       {option.group}
                     </div>
                   )}
-                  <div
+                  <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.div */
                     id={`${listboxId}-option-${index}`}
                     role="option"
                     aria-selected={isSelected}
@@ -401,7 +402,7 @@ export const SelectFieldInput = forwardRef<
       ) : null}
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+        <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/select-field-input::SelectFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
           {errorMessage}
         </p>
       ) : hint ? (

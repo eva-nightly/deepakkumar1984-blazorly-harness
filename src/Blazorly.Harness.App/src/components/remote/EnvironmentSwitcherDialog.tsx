@@ -28,6 +28,7 @@ interface EnvironmentSwitcherDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog
 export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwitcherDialogProps) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -191,13 +192,13 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.dialog */ open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center justify-between gap-2 pr-6">
             <span>Connected Machines</span>
             {relayAccount && (
-              <DepthOutlineButton size="xs" disabled={syncing} onClick={() => void syncRelay()}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.depthoutlinebutton */ size="xs" disabled={syncing} onClick={() => void syncRelay()}>
                 <RefreshCw className={cn('h-3 w-3', syncing && 'animate-spin')} />
                 Sync
               </DepthOutlineButton>
@@ -209,7 +210,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
           {/* Active & saved machines list */}
           <div className="max-h-64 space-y-1.5 overflow-y-auto pr-0.5">
             {/* Local / Current host */}
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.button */
               type="button"
               onClick={() => void handleSelectEnvironment('local')}
               className={cn(
@@ -247,7 +248,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                       : 'border-neutral-200 bg-white hover:bg-neutral-50',
                   )}
                 >
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.button-2 */
                     type="button"
                     onClick={() => void handleSelectEnvironment(env.id)}
                     className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-left"
@@ -280,7 +281,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                   <div className="flex shrink-0 items-center gap-1">
                     {isSelected && <Check className="h-4 w-4 text-primary-text" />}
                     {env.via === 'direct' && (
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.button-3 */
                         type="button"
                         onClick={() => removeEnvironment(env.id)}
                         title="Remove saved host"
@@ -302,7 +303,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                 <span className="font-medium text-neutral-900">{relayAccount.email}</span>
                 <span className="ml-2 font-mono text-[0.6875rem] text-neutral-500">{relayAccount.relayUrl}</span>
               </div>
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.button-4 */
                 type="button"
                 onClick={() => {
                   setRelayAccount(null);
@@ -319,11 +320,11 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
           {/* Action buttons / inline forms */}
           {addMode === 'none' ? (
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <DepthOutlineButton size="sm" onClick={() => setAddMode('relay')}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.depthoutlinebutton-2 */ size="sm" onClick={() => setAddMode('relay')}>
                 <Cloud className="h-3.5 w-3.5" />
                 {relayAccount ? 'Switch Relay Account' : 'Sign in with Relay'}
               </DepthOutlineButton>
-              <ThreeDButton
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.threedbutton */
                 size="sm"
                 onClick={() => {
                   setDirectError(null);
@@ -335,10 +336,10 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
               </ThreeDButton>
             </div>
           ) : addMode === 'relay' ? (
-            <form onSubmit={(e) => void handleRelaySubmit(e)} className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5">
+            <form /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.form */ data-eval-moment="evm-18wkz4vzkxs" onSubmit={(e) => void handleRelaySubmit(e)} className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-neutral-900">Blazorly Connect Relay</span>
-                <SegmentedToggleButton
+                <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.segmentedtogglebutton */
                   aria-label="Relay auth mode"
                   size="xs"
                   value={relayAuthMode}
@@ -350,28 +351,28 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                 />
               </div>
 
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input */
                 value={relayUrl}
                 onChange={(e) => setRelayUrl(e.target.value)}
                 placeholder="https://connect.yourdomain.com (or http://host:5090)"
                 required
               />
               {relayAuthMode === 'register' && (
-                <Input
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input-2 */
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Display name"
                 />
               )}
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <Input
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input-3 */
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
                 />
-                <Input
+                <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input-4 */
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -381,7 +382,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
               </div>
 
               <div className="flex justify-end gap-2">
-                <DepthOutlineButton size="xs" type="button" onClick={() => setAddMode('none')}>
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.depthoutlinebutton-3 */ size="xs" type="button" onClick={() => setAddMode('none')}>
                   Cancel
                 </DepthOutlineButton>
                 <ThreeDButton size="xs" type="submit" disabled={relayBusy}>
@@ -391,10 +392,10 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
               </div>
             </form>
           ) : (
-            <form onSubmit={(e) => void handleDirectSubmit(e)} className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5">
+            <form /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.form-2 */ data-eval-moment="evm-04a98b9d6xk" onSubmit={(e) => void handleDirectSubmit(e)} className="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-neutral-900">Direct / Tailscale Host</span>
-                <SegmentedToggleButton
+                <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.segmentedtogglebutton-2 */
                   aria-label="Direct credential type"
                   size="xs"
                   value={directAuthKind}
@@ -409,7 +410,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                 />
               </div>
 
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input-5 */
                 value={directUrl}
                 onChange={(e) => {
                   setDirectUrl(e.target.value);
@@ -418,7 +419,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                 placeholder="http://100.x.y.z:5080 or paste a pairing link"
                 required
               />
-              <Input
+              <Input /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.input-6 */
                 type={directAuthKind === 'token' ? 'password' : 'text'}
                 value={directSecret}
                 onChange={(e) => {
@@ -432,7 +433,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
                 A pairing code is single-use. You can leave the code empty after pasting a complete pairing link.
               </p>
               {directError && (
-                <div
+                <div /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.div */
                   role="alert"
                   className="rounded-lg border border-[var(--danger-border)] bg-[var(--danger-soft)] px-2.5 py-2 text-xs text-[var(--danger-text)]"
                 >
@@ -441,7 +442,7 @@ export function EnvironmentSwitcherDialog({ open, onOpenChange }: EnvironmentSwi
               )}
 
               <div className="flex justify-end gap-2">
-                <DepthOutlineButton size="xs" type="button" onClick={() => setAddMode('none')}>
+                <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/remote/EnvironmentSwitcherDialog::EnvironmentSwitcherDialog.depthoutlinebutton-4 */ size="xs" type="button" onClick={() => setAddMode('none')}>
                   Cancel
                 </DepthOutlineButton>
                 <ThreeDButton size="xs" type="submit" disabled={directBusy}>

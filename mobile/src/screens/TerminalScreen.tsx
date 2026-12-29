@@ -14,6 +14,7 @@ import { mobileApi } from '../api/client';
 import type { ProjectCommand, RunSnapshot } from '../api/types';
 import { useMobileStore } from '../store/useMobileStore';
 
+// @uxid mobile/src/screens/TerminalScreen::TerminalScreen
 export function TerminalScreen() {
   const { palette, activeEnv, activeWorkspaceId, activeSessionId, setActiveSession } = useMobileStore();
 
@@ -108,7 +109,7 @@ export function TerminalScreen() {
     >
       <View style={[styles.modeBar, { backgroundColor: palette.surface, borderBottomColor: palette.border }]}>
         {(['pty', 'runs'] as const).map((m) => (
-          <TouchableOpacity
+          <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity */
             key={m}
             onPress={() => setMode(m)}
             style={[
@@ -137,22 +138,22 @@ export function TerminalScreen() {
 
           {/* Touch-friendly Mobile Quick-Key Bar */}
           <View style={[styles.quickKeys, { backgroundColor: '#141418', borderTopColor: '#272732' }]}>
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-2 */
               onPress={() => activeSessionId && void mobileApi.signalTerminal(activeEnv, activeSessionId, 'SIGINT', terminalId)}
               style={styles.keyChip}
             >
               <Text style={styles.keyText}>Ctrl+C</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => setCmdInput((c) => c + '\t')} style={styles.keyChip}>
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-3 */ onPress={() => setCmdInput((c) => c + '\t')} style={styles.keyChip}>
               <Text style={styles.keyText}>Tab</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => void handleSendCommand('\u001b')} style={styles.keyChip}>
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-4 */ onPress={() => void handleSendCommand('\u001b')} style={styles.keyChip}>
               <Text style={styles.keyText}>Esc</Text>
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => void handleSendCommand('\u0004')} style={styles.keyChip}>
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-5 */ onPress={() => void handleSendCommand('\u0004')} style={styles.keyChip}>
               <Text style={styles.keyText}>Ctrl+D</Text>
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-6 */
               onPress={() => {
                 if (!activeSessionId) return;
                 void mobileApi.clearTerminal(activeEnv, activeSessionId, terminalId);
@@ -166,7 +167,7 @@ export function TerminalScreen() {
 
           <View style={[styles.inputRow, { backgroundColor: '#0d0d10', borderTopColor: '#272732' }]}>
             <Text style={{ color: '#10b981', fontFamily: 'monospace', fontWeight: '700' }}>$</Text>
-            <TextInput
+            <TextInput /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.textinput */
               value={cmdInput}
               onChangeText={setCmdInput}
               onSubmitEditing={() => void handleSendCommand()}
@@ -176,7 +177,7 @@ export function TerminalScreen() {
               autoCorrect={false}
               style={styles.termInput}
             />
-            <TouchableOpacity onPress={() => void handleSendCommand()} style={styles.enterBtn}>
+            <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-7 */ onPress={() => void handleSendCommand()} style={styles.enterBtn}>
               <Text style={{ color: '#fff', fontWeight: '700', fontSize: 12 }}>Run</Text>
             </TouchableOpacity>
           </View>
@@ -195,7 +196,7 @@ export function TerminalScreen() {
                   {c.commandLine}
                 </Text>
               </View>
-              <TouchableOpacity
+              <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-8 */
                 onPress={() => activeWorkspaceId && void mobileApi.startRun(activeEnv, activeWorkspaceId, c.id).then(loadRuns)}
                 style={[styles.smallAction, { backgroundColor: palette.primary }]}
               >
@@ -219,7 +220,7 @@ export function TerminalScreen() {
                       {r.label} ({r.running ? 'running' : `exit ${r.exitCode ?? 0}`})
                     </Text>
                     {r.running && (
-                      <TouchableOpacity
+                      <TouchableOpacity /* @uxid mobile/src/screens/TerminalScreen::TerminalScreen.touchableopacity-9 */
                         onPress={() => void mobileApi.stopRun(activeEnv, r.id).then(loadRuns)}
                         style={[styles.smallAction, { backgroundColor: palette.danger }]}
                       >

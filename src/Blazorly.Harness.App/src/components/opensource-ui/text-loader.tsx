@@ -45,6 +45,7 @@ const colorSchemes = {
   },
 } as const;
 
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-loader::TextLoaderOrb
 function TextLoaderOrb({
   scheme,
 }: Readonly<{
@@ -107,6 +108,7 @@ function TextLoaderOrb({
 }
 
 // Opensource UI — TextLoader
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-loader::TextLoader
 export function TextLoader({
   text = 'Thinking',
   variant = 'ocean',
@@ -117,7 +119,7 @@ export function TextLoader({
   const scheme = colorSchemes[variant];
 
   return (
-    <div
+    <div /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/text-loader::TextLoader.div */
       data-slot="text-loader"
       data-variant={variant}
       className={cn(

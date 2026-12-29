@@ -39,6 +39,7 @@ const VARIANT: Record<SoftPillButtonVariant, string> = {
 };
 
 // Opensource UI — SoftPillButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/soft-pill-button::SoftPillButton
 export const SoftPillButton = forwardRef<HTMLButtonElement, SoftPillButtonProps>(
   (
     {
@@ -53,7 +54,7 @@ export const SoftPillButton = forwardRef<HTMLButtonElement, SoftPillButtonProps>
     ref,
   ) => {
     return (
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/soft-pill-button::SoftPillButton.button */
         ref={ref}
         type={type}
         disabled={disabled}

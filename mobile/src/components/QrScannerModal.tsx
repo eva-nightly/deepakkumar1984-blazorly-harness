@@ -10,6 +10,7 @@ interface QrScannerModalProps {
   onScanned: (data: string) => void;
 }
 
+// @uxid mobile/src/components/QrScannerModal::QrScannerModal
 export function QrScannerModal({ visible, palette, onClose, onScanned }: QrScannerModalProps) {
   const [permission, requestPermission] = useCameraPermissions();
   const lockedRef = useRef(false);
@@ -20,11 +21,11 @@ export function QrScannerModal({ visible, palette, onClose, onScanned }: QrScann
   }
 
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
+    <Modal /* @uxid mobile/src/components/QrScannerModal::QrScannerModal.modal */ visible={visible} animationType="slide" onRequestClose={onClose}>
       <View style={[styles.container, { backgroundColor: palette.bg }]}>
         <View style={[styles.header, { borderBottomColor: palette.border }]}>
           <Text style={[styles.title, { color: palette.text }]}>Scan Blazorly QR Code</Text>
-          <TouchableOpacity onPress={onClose} style={[styles.closeBtn, { borderColor: palette.border }]}>
+          <TouchableOpacity /* @uxid mobile/src/components/QrScannerModal::QrScannerModal.touchableopacity */ onPress={onClose} style={[styles.closeBtn, { borderColor: palette.border }]}>
             <Text style={{ color: palette.text, fontWeight: '600', fontSize: 13 }}>Close</Text>
           </TouchableOpacity>
         </View>
@@ -34,7 +35,7 @@ export function QrScannerModal({ visible, palette, onClose, onScanned }: QrScann
             <Text style={[styles.permissionText, { color: palette.textMuted }]}>
               Camera access is required to scan the QR code from `blazorly pair` or Desktop Settings.
             </Text>
-            <TouchableOpacity
+            <TouchableOpacity /* @uxid mobile/src/components/QrScannerModal::QrScannerModal.touchableopacity-2 */
               onPress={() => void requestPermission()}
               style={[styles.primaryBtn, { backgroundColor: palette.primary }]}
             >
@@ -43,7 +44,7 @@ export function QrScannerModal({ visible, palette, onClose, onScanned }: QrScann
           </View>
         ) : (
           <View style={styles.cameraWrap}>
-            <CameraView
+            <CameraView /* @uxid mobile/src/components/QrScannerModal::QrScannerModal.cameraview */
               style={StyleSheet.absoluteFillObject}
               barcodeScannerSettings={{ barcodeTypes: ['qr'] }}
               onBarcodeScanned={(res) => {

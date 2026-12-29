@@ -34,6 +34,7 @@ interface Props {
 
 const TYPE_KINDS = new Set(['class', 'record', 'interface', 'struct', 'trait', 'enum', 'component']);
 
+// @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector
 export function NodeInspector({
   workspaceId,
   selectedSymbolId,
@@ -74,7 +75,7 @@ export function NodeInspector({
             </div>
             <h3 className="mt-1 break-words text-sm font-semibold leading-snug">{selectedArchNode.label}</h3>
           </div>
-          <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close inspector">
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button */ size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close inspector">
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -103,19 +104,19 @@ export function NodeInspector({
 
           <div className="space-y-1.5">
             {selectedArchNode.kind === 'module' && (
-              <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => onOpenArchModuleTypes(selectedArchNode.id)}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-2 */ variant="outline" size="sm" className="w-full justify-start" onClick={() => onOpenArchModuleTypes(selectedArchNode.id)}>
                 <Layers className="h-3.5 w-3.5" />
                 Open symbol graph for this module
               </Button>
             )}
             {selectedArchNode.file && (
-              <Button variant="outline" size="sm" className="w-full justify-start" onClick={() => onOpenInEditor(selectedArchNode.file!)}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-3 */ variant="outline" size="sm" className="w-full justify-start" onClick={() => onOpenInEditor(selectedArchNode.file!)}>
                 <FileCode2 className="h-3.5 w-3.5" />
                 Open {selectedArchNode.file.split('/').pop()}
               </Button>
             )}
             {archLevel === 'types' && (
-              <Button variant="default" size="sm" className="w-full justify-start" onClick={() => onOpenTypeInExplorer(selectedArchNode.id)}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-4 */ variant="default" size="sm" className="w-full justify-start" onClick={() => onOpenTypeInExplorer(selectedArchNode.id)}>
                 <Crosshair className="h-3.5 w-3.5" />
                 Open type in Explorer
               </Button>
@@ -152,7 +153,7 @@ export function NodeInspector({
             <div className="h-8 w-40 animate-pulse rounded bg-muted" />
           )}
         </div>
-        <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close inspector">
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-5 */ size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close inspector">
           <X className="h-4 w-4" />
         </Button>
       </div>
@@ -163,15 +164,15 @@ export function NodeInspector({
             {s.signature || s.fqn}
           </div>
           <div className="grid grid-cols-3 gap-1.5">
-            <Button variant="outline" size="sm" className="h-7 px-1.5 text-[11px]" onClick={() => onCenterSymbol(s.id)} title="Focus Explorer around this symbol">
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-6 */ variant="outline" size="sm" className="h-7 px-1.5 text-[11px]" onClick={() => onCenterSymbol(s.id)} title="Focus Explorer around this symbol">
               <Crosshair className="h-3 w-3" />
               Center
             </Button>
-            <Button variant="outline" size="sm" className="h-7 px-1.5 text-[11px]" onClick={() => onExpandSymbol(s.id, 'both')} title="Merge one hop of callers and callees onto canvas">
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-7 */ variant="outline" size="sm" className="h-7 px-1.5 text-[11px]" onClick={() => onExpandSymbol(s.id, 'both')} title="Merge one hop of callers and callees onto canvas">
               <Maximize2 className="h-3 w-3" />
               Expand
             </Button>
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-8 */
               variant="outline"
               size="sm"
               className="h-7 px-1.5 text-[11px]"
@@ -183,7 +184,7 @@ export function NodeInspector({
             </Button>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-[10.5px] tabular-nums">
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-9 */
               type="button"
               onClick={() => onExpandSymbol(s.id, 'callers')}
               className="inline-flex items-center gap-1 rounded bg-secondary px-2 py-1 font-medium text-foreground hover:bg-accent"
@@ -192,7 +193,7 @@ export function NodeInspector({
               <ArrowDownLeft className="h-3 w-3" />
               {s.inCalls} callers
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-10 */
               type="button"
               onClick={() => onExpandSymbol(s.id, 'callees')}
               className="inline-flex items-center gap-1 rounded bg-secondary px-2 py-1 font-medium text-foreground hover:bg-accent"
@@ -208,14 +209,14 @@ export function NodeInspector({
 
       <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-1.5">
         <div className="flex gap-1">
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-11 */
             type="button"
             onClick={() => setTab('source')}
             className={cn('rounded px-2 py-1 text-[11px] font-medium', tab === 'source' ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
           >
             Source
           </button>
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-12 */
             type="button"
             onClick={() => setTab('neighbors')}
             className={cn('rounded px-2 py-1 text-[11px] font-medium', tab === 'neighbors' ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
@@ -224,7 +225,7 @@ export function NodeInspector({
           </button>
         </div>
         {s && s.file && (
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.button-13 */
             type="button"
             onClick={() => onOpenInEditor(s.file)}
             className="inline-flex items-center gap-1 text-[10.5px] text-primary-text hover:underline"
@@ -279,8 +280,8 @@ export function NodeInspector({
                 </div>
               </div>
             )}
-            <NeighborList title="Top callers" items={detail.callers} onInspect={onInspectSymbolId} onExpand={(id) => onExpandSymbol(id, 'both')} />
-            <NeighborList title="Top callees" items={detail.callees} onInspect={onInspectSymbolId} onExpand={(id) => onExpandSymbol(id, 'both')} />
+            <NeighborList /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.neighborlist */ title="Top callers" items={detail.callers} onInspect={onInspectSymbolId} onExpand={(id) => onExpandSymbol(id, 'both')} />
+            <NeighborList /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NodeInspector.neighborlist-2 */ title="Top callees" items={detail.callees} onInspect={onInspectSymbolId} onExpand={(id) => onExpandSymbol(id, 'both')} />
           </div>
         ) : null}
       </div>
@@ -288,6 +289,7 @@ export function NodeInspector({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NeighborList
 function NeighborList({
   title,
   items,
@@ -307,7 +309,7 @@ function NeighborList({
         {items.map((it) => (
           <div key={it.id} className="group flex items-center gap-1.5 rounded px-1.5 py-1 hover:bg-secondary/70">
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: kindStyle(it.kind).hex }} />
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NeighborList.button */
               type="button"
               onClick={() => onInspect(it.id)}
               className="min-w-0 flex-1 truncate text-left font-mono text-[11px] text-foreground hover:underline"
@@ -315,7 +317,7 @@ function NeighborList({
             >
               {it.name}
             </button>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/graph/NodeInspector::NeighborList.button-2 */ data-eval-moment="evm-0o2jlzqnyjr"
               type="button"
               onClick={() => onExpand(it.id)}
               className="rounded px-1 text-[10px] text-muted-foreground hover:bg-accent hover:text-foreground"

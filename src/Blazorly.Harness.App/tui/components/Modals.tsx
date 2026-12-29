@@ -50,6 +50,7 @@ function modalTitle(modal: ModalState): string {
   return TITLES[modal.type];
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::ModalFrame
 function ModalFrame({
   width,
   height,
@@ -84,6 +85,7 @@ function ModalFrame({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::ModalView
 export function ModalView({modal, snapshot, workspaceRoot, settings, commands, columns, rows}: ModalViewProps) {
   return (
     <ModalFrame width={columns} height={rows} title={modalTitle(modal)}>
@@ -100,6 +102,7 @@ export function ModalView({modal, snapshot, workspaceRoot, settings, commands, c
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::ModalBody
 function ModalBody({
   modal,
   snapshot,
@@ -140,6 +143,7 @@ function ModalBody({
   }
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::HelpBody
 function HelpBody({commands}: {commands: SlashCommand[]}) {
   const keys: Array<[string, string]> = [
     ['Enter', 'send the message; accept the highlighted item; expand or collapse the selected thought/tool card'],
@@ -206,6 +210,7 @@ function HelpBody({commands}: {commands: SlashCommand[]}) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::KeyValue
 function KeyValue({label, value, tone}: {label: string; value: string; tone?: string}) {
   return (
     <Box>
@@ -219,6 +224,7 @@ function KeyValue({label, value, tone}: {label: string; value: string; tone?: st
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::StatusBody
 function StatusBody({snapshot, workspaceRoot}: {snapshot: SessionSnapshot | null; workspaceRoot: string}) {
   if (!snapshot) return <Text dimColor>No session loaded.</Text>;
   const context = snapshot.context;
@@ -313,6 +319,7 @@ function StatusBody({snapshot, workspaceRoot}: {snapshot: SessionSnapshot | null
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::FilterLine
 function FilterLine({filter, placeholder}: {filter: string; placeholder: string}) {
   return (
     <Text>
@@ -324,6 +331,7 @@ function FilterLine({filter, placeholder}: {filter: string; placeholder: string}
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::ModelPicker
 function ModelPicker({
   modal,
   snapshot,
@@ -383,6 +391,7 @@ function ModelPicker({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::SessionPicker
 function SessionPicker({
   modal,
   snapshot,
@@ -434,6 +443,7 @@ function SessionPicker({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::PermissionPicker
 function PermissionPicker({
   modal,
   snapshot,
@@ -470,6 +480,7 @@ function PermissionPicker({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::EffortPicker
 function EffortPicker({
   modal,
   snapshot,
@@ -505,6 +516,7 @@ function EffortPicker({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::InteractionBody
 function InteractionBody({
   modal,
   rows,
@@ -557,6 +569,7 @@ function InteractionBody({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::ApprovalBody
 function ApprovalBody({modal}: {modal: Extract<ModalState, {type: 'interaction'}>}) {
   const actions = [
     ['Allow once', 'approve this call; ask again next time'],
@@ -586,6 +599,7 @@ function ApprovalBody({modal}: {modal: Extract<ModalState, {type: 'interaction'}
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Modals::QuestionOptions
 function QuestionOptions({
   modal,
   questionIndex,

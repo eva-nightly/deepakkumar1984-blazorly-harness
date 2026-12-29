@@ -21,6 +21,7 @@ import { DepthOutlineButton, SpinLoader, ThreeDButton } from '@/components/opens
 import { Skeleton } from '@/components/ui/skeleton';
 import { useWorkspaceStore } from '@/stores/workspace';
 
+// @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage
 export function SessionPage() {
   const { sessionId = '' } = useParams<{ sessionId: string }>();
   const navigate = useNavigate();
@@ -147,12 +148,12 @@ export function SessionPage() {
           </div>
           <div className="flex items-center justify-center gap-2">
             {!isNotFound && (
-              <DepthOutlineButton size="sm" onClick={() => void refetch()}>
+              <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.depthoutlinebutton */ size="sm" onClick={() => void refetch()}>
                 <RefreshCw className="h-3.5 w-3.5" />
                 Retry
               </DepthOutlineButton>
             )}
-            <ThreeDButton size="sm" onClick={() => void createNewChat()}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.threedbutton */ data-eval-moment="evm-1aag3ej2eo6" size="sm" onClick={() => void createNewChat()}>
               <MessageSquarePlus className="h-3.5 w-3.5" />
               New chat
             </ThreeDButton>
@@ -164,13 +165,13 @@ export function SessionPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-      <SessionHeader snapshot={snapshot} onRefresh={refresh} />
+      <SessionHeader /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.sessionheader */ snapshot={snapshot} onRefresh={refresh} />
 
       {sessionView === 'chat' ? (
         <div className="flex min-h-0 flex-1 overflow-hidden">
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
             <MarkdownWorkspaceScope sessionId={snapshot.id} workspaceId={snapshot.workspaceId}>
-              <MessageList
+              <MessageList /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.messagelist */
                 key={snapshot.id}
                 nodes={snapshot.nodes}
                 hiddenCount={snapshot.hiddenCount}
@@ -179,19 +180,19 @@ export function SessionPage() {
                 onLoadEarlier={() => setTake((t) => t + 150)}
                 onForkAt={snapshot.running ? undefined : (seq) => void handleForkAt(seq)}
               />
-              <ChatStatusBar snapshot={snapshot} onRefresh={refresh} />
+              <ChatStatusBar /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.chatstatusbar */ snapshot={snapshot} onRefresh={refresh} />
 
-              <InteractionPanel interactions={snapshot.pendingInteractions} onAnswered={refresh} />
+              <InteractionPanel /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.interactionpanel */ interactions={snapshot.pendingInteractions} onAnswered={refresh} />
             </MarkdownWorkspaceScope>
 
-            <QueueBar
+            <QueueBar /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.queuebar */
               sessionId={snapshot.id}
               nextTurn={snapshot.queue.nextTurn}
               nextStep={snapshot.queue.nextStep}
               onMutated={refresh}
             />
 
-            <Composer
+            <Composer /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.composer */
               sessionId={snapshot.id}
               running={snapshot.running}
               compacting={snapshot.compacting}
@@ -202,7 +203,7 @@ export function SessionPage() {
           </div>
 
           {rightRailOpen && (
-            <SessionRightRail
+            <SessionRightRail /* @uxid src/Blazorly.Harness.App/src/pages/SessionPage::SessionPage.sessionrightrail */
               sessionId={snapshot.id}
               todos={snapshot.todos}
               delegations={snapshot.delegations}

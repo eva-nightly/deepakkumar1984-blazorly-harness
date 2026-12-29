@@ -22,6 +22,7 @@ export type TextareaFieldInputProps = Readonly<
 };
 
 // Opensource UI — TextareaFieldInput
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/textarea-field-input::TextareaFieldInput
 export const TextareaFieldInput = forwardRef<
   HTMLTextAreaElement,
   TextareaFieldInputProps
@@ -82,7 +83,7 @@ export const TextareaFieldInput = forwardRef<
       {label || showCount ? (
         <div className="mb-1.5 flex items-baseline justify-between gap-2">
           {label ? (
-            <label
+            <label /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/textarea-field-input::TextareaFieldInput.label */
               htmlFor={inputId}
               className="block text-xs font-medium text-neutral-900"
             >
@@ -111,7 +112,7 @@ export const TextareaFieldInput = forwardRef<
         </div>
       ) : null}
 
-      <textarea
+      <textarea /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/textarea-field-input::TextareaFieldInput.textarea */
         ref={ref}
         id={inputId}
         rows={rows}
@@ -134,7 +135,7 @@ export const TextareaFieldInput = forwardRef<
       />
 
       {error ? (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
+        <p /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/textarea-field-input::TextareaFieldInput.p */ id={errorId} role="alert" className="mt-1.5 text-xs text-[var(--danger-text)]">
           {errorMessage}
         </p>
       ) : hint ? (

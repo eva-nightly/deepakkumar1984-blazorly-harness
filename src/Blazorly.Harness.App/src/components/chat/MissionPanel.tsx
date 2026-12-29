@@ -6,6 +6,7 @@ import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel
 export function MissionPanel({ sessionId }: { sessionId: string }) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -102,7 +103,7 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
           </p>
         </div>
         {!editing && (
-          <Button size="xs" variant="outline" onClick={() => setEditing(true)}>
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.button */ size="xs" variant="outline" onClick={() => setEditing(true)}>
             {mission ? <><Pencil className="h-3 w-3" /> Adjust budget</> : <><Flag className="h-3 w-3" /> Set mission</>}
           </Button>
         )}
@@ -136,18 +137,18 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
 
       {editing && (
         <div className="mt-4 space-y-3">
-          <label className="block text-xs font-medium text-neutral-700">
+          <label /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.label */ className="block text-xs font-medium text-neutral-700">
             Title
-            <input
+            <input /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.input */
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Workspace mission"
               className="mt-1.5 h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-sm font-normal text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
             />
           </label>
-          <label className="block text-xs font-medium text-neutral-700">
+          <label /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.label-2 */ className="block text-xs font-medium text-neutral-700">
             Objective
-            <textarea
+            <textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.textarea */
               value={objective}
               onChange={(e) => setObjective(e.target.value)}
               rows={3}
@@ -156,9 +157,9 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
             />
           </label>
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="block text-xs font-medium text-neutral-700">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.label-3 */ className="block text-xs font-medium text-neutral-700">
               Token budget — optional
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.number */
                 type="number"
                 min={1}
                 value={maxTokens}
@@ -167,9 +168,9 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
                 className="mt-1.5 h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-sm font-normal text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
               />
             </label>
-            <label className="block text-xs font-medium text-neutral-700">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.label-4 */ className="block text-xs font-medium text-neutral-700">
               Time budget (minutes) — optional
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.number-2 */
                 type="number"
                 min={1}
                 value={maxMinutes}
@@ -178,9 +179,9 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
                 className="mt-1.5 h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-sm font-normal text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
               />
             </label>
-            <label className="block text-xs font-medium text-neutral-700">
+            <label /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.label-5 */ className="block text-xs font-medium text-neutral-700">
               Cost budget (USD) — optional
-              <input
+              <input /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.number-3 */
                 type="number"
                 min={0}
                 step="0.01"
@@ -195,10 +196,10 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
             Saving always starts a fresh budget window. Used tokens come from settled assistant responses in this chat. A cost budget is enforced only once every model used by the chat has a price in Settings → Portfolio &amp; cost.
           </p>
           <div className="flex gap-2">
-            <Button size="sm" disabled={saving} onClick={() => void save()}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.button-2 */ data-eval-moment="evm-0e76zjszoot" size="sm" disabled={saving} onClick={() => void save()}>
               {saving ? 'Saving…' : mission ? 'Save and restart budget' : 'Start mission'}
             </Button>
-            <Button size="sm" variant="ghost" disabled={saving} onClick={() => setEditing(false)}>Cancel</Button>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::MissionPanel.button-3 */ size="sm" variant="ghost" disabled={saving} onClick={() => setEditing(false)}>Cancel</Button>
           </div>
         </div>
       )}
@@ -206,6 +207,7 @@ export function MissionPanel({ sessionId }: { sessionId: string }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MissionPanel::BudgetBar
 function BudgetBar({
   label,
   used,

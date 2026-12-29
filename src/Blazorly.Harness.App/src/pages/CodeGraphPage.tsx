@@ -66,6 +66,7 @@ function edgeKey(e: GraphEdge): string {
 
 const EXPLORER_KIND_CHIPS = ['Call', 'Instantiate', 'Implement', 'Inherit', 'References', 'Imports'];
 
+// @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage
 export function CodeGraphPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -706,28 +707,28 @@ export function CodeGraphPage() {
           <h1 className="text-sm font-semibold tracking-tight">Code graph</h1>
         </div>
 
-        <select
+        <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select */
           value={wsId}
           onChange={(e) => handleWorkspaceChange(e.target.value)}
           className="h-8 max-w-[220px] rounded-md border border-input bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Workspace"
         >
           {workspaces.map((w) => (
-            <option key={w.id} value={w.id}>
+            <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option */ key={w.id} value={w.id}>
               {w.name}
             </option>
           ))}
         </select>
 
         <div className="flex items-center rounded-md bg-secondary p-0.5">
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button */
             type="button"
             onClick={() => void loadArchitecture('project', null, true)}
             className={cn('rounded px-2.5 py-1 text-xs font-medium transition-colors', viewMode === 'architecture' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
           >
             Architecture
           </button>
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-2 */
             type="button"
             onClick={() => {
               setViewMode('explorer');
@@ -744,7 +745,7 @@ export function CodeGraphPage() {
         </div>
 
         <div className="flex items-center rounded-md bg-secondary p-0.5" aria-label="Graph rendering mode">
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-3 */
             type="button"
             onClick={() => setRenderMode('3d')}
             className={cn('flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium transition-colors', renderMode === '3d' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
@@ -753,7 +754,7 @@ export function CodeGraphPage() {
             <Box className="h-3.5 w-3.5" />
             3D
           </button>
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-4 */
             type="button"
             onClick={() => setRenderMode('2d')}
             className={cn('flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium transition-colors', renderMode === '2d' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground')}
@@ -767,7 +768,7 @@ export function CodeGraphPage() {
         {viewMode === 'architecture' && (
           <div className="flex items-center rounded-md border border-border p-0.5 text-xs">
             {(['project', 'module'] as ArchLevel[]).map((lv) => (
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-5 */
                 key={lv}
                 type="button"
                 onClick={() => void loadArchitecture(lv, null, true)}
@@ -789,7 +790,7 @@ export function CodeGraphPage() {
             </span>
           )}
 
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-6 */
             type="button"
             onClick={() => setDrawerOpen((v) => !v)}
             className={cn('inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[11px] font-medium transition-colors', statusBadge.cls)}
@@ -803,13 +804,13 @@ export function CodeGraphPage() {
           </button>
 
           {status?.running ? (
-            <Button size="sm" variant="outline" className="h-8 gap-1 text-xs" onClick={() => void cancelIndex()}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-7 */ size="sm" variant="outline" className="h-8 gap-1 text-xs" onClick={() => void cancelIndex()}>
               <Square className="h-3 w-3" />
               Stop
             </Button>
           ) : (
             <>
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-8 */
                 size="sm"
                 variant="default"
                 className="h-8 gap-1.5 text-xs"
@@ -821,7 +822,7 @@ export function CodeGraphPage() {
                 {hasIndex ? 'Update index' : 'Build index'}
               </Button>
               {hasIndex && (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-9 */
                   size="sm"
                   variant="outline"
                   className="h-8 px-2 text-xs"
@@ -839,7 +840,7 @@ export function CodeGraphPage() {
 
       {/* Context strip */}
       <div className="flex min-h-9 flex-wrap items-center gap-2 border-b border-border bg-secondary/30 px-3 py-1 text-[11px]">
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-10 */
           type="button"
           onClick={goBack}
           disabled={trailIndex <= 0}
@@ -867,31 +868,31 @@ export function CodeGraphPage() {
 
         {viewMode === 'explorer' && (
           <div className="ml-auto flex flex-wrap items-center gap-1.5">
-            <select
+            <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select-2 */
               value={direction}
               onChange={(e) => setDirection(e.target.value as 'both' | 'callers' | 'callees')}
               className="h-6 rounded border border-input bg-background px-1.5 text-[11px]"
               title="Direction for new searches and expansions"
             >
-              <option value="both">Callers &amp; callees</option>
-              <option value="callers">Callers</option>
-              <option value="callees">Callees</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-2 */ value="both">Callers &amp; callees</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-3 */ value="callers">Callers</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-4 */ value="callees">Callees</option>
             </select>
-            <select
+            <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select-3 */
               value={depth}
               onChange={(e) => setDepth(Number(e.target.value))}
               className="h-6 rounded border border-input bg-background px-1.5 text-[11px] tabular-nums"
               title="Depth for fresh searches"
             >
-              <option value={1}>Depth 1</option>
-              <option value={2}>Depth 2</option>
-              <option value={3}>Depth 3</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-5 */ value={1}>Depth 1</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-6 */ value={2}>Depth 2</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-7 */ value={3}>Depth 3</option>
             </select>
             {EXPLORER_KIND_CHIPS.map((k) => {
               const es = EDGE_KINDS[k];
               const on = edgeKindsOn.has(k);
               return (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-11 */
                   key={k}
                   type="button"
                   onClick={() => toggleEdgeKind(k)}
@@ -906,33 +907,33 @@ export function CodeGraphPage() {
                 </button>
               );
             })}
-            <select
+            <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select-4 */
               value={maxNodes}
               onChange={(e) => setMaxNodes(Number(e.target.value))}
               className="h-6 rounded border border-input bg-background px-1 text-[11px] tabular-nums"
               title="Maximum new nodes per query"
             >
-              <option value={200}>≤200 nodes</option>
-              <option value={300}>≤300 nodes</option>
-              <option value={600}>≤600 nodes</option>
-              <option value={1000}>≤1000 nodes</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-8 */ value={200}>≤200 nodes</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-9 */ value={300}>≤300 nodes</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-10 */ value={600}>≤600 nodes</option>
+              <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-11 */ value={1000}>≤1000 nodes</option>
             </select>
           </div>
         )}
 
         {viewMode === 'architecture' && (
           <div className="ml-auto flex items-center gap-2 text-[11px] text-muted-foreground">
-            <label className="flex items-center gap-1.5">
+            <label /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.label */ className="flex items-center gap-1.5">
               Min edge weight
-              <select
+              <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select-5 */
                 value={minEdgeWeight}
                 onChange={(e) => setMinEdgeWeight(Number(e.target.value))}
                 className="h-6 rounded border border-input bg-background px-1.5 text-[11px] tabular-nums text-foreground"
               >
-                <option value={1}>1+</option>
-                <option value={3}>3+</option>
-                <option value={10}>10+</option>
-                <option value={25}>25+</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-12 */ value={1}>1+</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-13 */ value={3}>3+</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-14 */ value={10}>10+</option>
+                <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-15 */ value={25}>25+</option>
               </select>
             </label>
           </div>
@@ -946,14 +947,14 @@ export function CodeGraphPage() {
           <aside className="hidden w-[276px] shrink-0 flex-col border-r border-border bg-surface-sidebar md:flex">
             <div className="flex items-center justify-between border-b border-border px-2 py-1.5">
               <div className="flex gap-1">
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-12 */
                   type="button"
                   onClick={() => setLeftTab('symbols')}
                   className={cn('rounded px-2 py-1 text-[11px] font-medium', leftTab === 'symbols' ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
                 >
                   Symbols
                 </button>
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-13 */
                   type="button"
                   onClick={() => setLeftTab('routes')}
                   className={cn('rounded px-2 py-1 text-[11px] font-medium', leftTab === 'routes' ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:text-foreground')}
@@ -961,7 +962,7 @@ export function CodeGraphPage() {
                   Routes {hasIndex ? <span className="tabular-nums text-muted-foreground">({status?.counts.routes ?? 0})</span> : null}
                 </button>
               </div>
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-14 */
                 type="button"
                 onClick={() => setLeftOpen(false)}
                 className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -977,7 +978,7 @@ export function CodeGraphPage() {
                 <div className="space-y-1.5 border-b border-border p-2.5">
                   <div className="relative">
                     <Search className="pointer-events-none absolute left-2 top-2 h-3.5 w-3.5 text-muted-foreground" />
-                    <Input
+                    <Input /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.input */
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search functions, classes…"
@@ -985,20 +986,20 @@ export function CodeGraphPage() {
                       disabled={!hasIndex}
                     />
                   </div>
-                  <select
+                  <select /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.select-6 */
                     value={kindFilter}
                     onChange={(e) => setKindFilter(e.target.value)}
                     className="h-7 w-full rounded-md border border-input bg-background px-2 text-[11px] text-foreground"
                     disabled={!hasIndex}
                   >
-                    <option value="">All kinds</option>
-                    <option value="function,method">Functions &amp; methods</option>
-                    <option value="class,struct,trait,enum,type_alias">Types</option>
-                    <option value="class">Classes</option>
-                    <option value="interface">Interfaces</option>
-                    <option value="component">Components</option>
-                    <option value="property,field">Properties &amp; fields</option>
-                    <option value="route">Routes</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-16 */ value="">All kinds</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-17 */ value="function,method">Functions &amp; methods</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-18 */ value="class,struct,trait,enum,type_alias">Types</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-19 */ value="class">Classes</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-20 */ value="interface">Interfaces</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-21 */ value="component">Components</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-22 */ value="property,field">Properties &amp; fields</option>
+                    <option /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.option-23 */ value="route">Routes</option>
                   </select>
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
@@ -1023,7 +1024,7 @@ export function CodeGraphPage() {
                             selectedSymbolId === item.id && 'bg-accent',
                           )}
                         >
-                          <button
+                          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-15 */
                             type="button"
                             onClick={() => void openExplorerSeed(item.id, { label: item.name })}
                             className="min-w-0 flex-1 text-left"
@@ -1043,7 +1044,7 @@ export function CodeGraphPage() {
                               <span>{item.outCalls} callees</span>
                             </span>
                           </button>
-                          <button
+                          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-16 */
                             type="button"
                             onClick={() => {
                               if (viewMode !== 'explorer' || graphRef.current.nodes.size === 0) {
@@ -1070,7 +1071,7 @@ export function CodeGraphPage() {
             ) : (
               <>
                 <div className="border-b border-border p-2.5">
-                  <Input
+                  <Input /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.input-2 */
                     value={routeFilter}
                     onChange={(e) => setRouteFilter(e.target.value)}
                     placeholder="Filter route or handler…"
@@ -1083,7 +1084,7 @@ export function CodeGraphPage() {
                 </div>
                 <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
                   {(routesQuery.data?.items ?? []).map((r) => (
-                    <button
+                    <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-17 */
                       key={`${r.method}:${r.pattern}:${r.line}`}
                       type="button"
                       onClick={() =>
@@ -1122,7 +1123,7 @@ export function CodeGraphPage() {
             )}
           </aside>
         ) : (
-          <button
+          <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-18 */
             type="button"
             onClick={() => setLeftOpen(true)}
             className="hidden w-8 shrink-0 flex-col items-center gap-2 border-r border-border bg-surface-sidebar py-2 text-muted-foreground hover:bg-accent hover:text-foreground md:flex"
@@ -1136,7 +1137,7 @@ export function CodeGraphPage() {
         {/* Canvas */}
         <div className="relative min-h-0 min-w-0 flex-1">
           {renderMode === '3d' ? (
-            <Graph3DCanvas
+            <Graph3DCanvas /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.graph3dcanvas */
               nodes={nodeList}
               edges={edgeList}
               selectedId={activeSelectedId}
@@ -1149,7 +1150,7 @@ export function CodeGraphPage() {
               onDoubleClick={handleDoubleClick}
             />
           ) : (
-            <WebGLGraphCanvas
+            <WebGLGraphCanvas /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.webglgraphcanvas */
               nodes={nodeList}
               edges={edgeList}
               selectedId={activeSelectedId}
@@ -1161,7 +1162,7 @@ export function CodeGraphPage() {
             />
           )}
 
-          <GraphCommandSearch
+          <GraphCommandSearch /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.graphcommandsearch */
             workspaceId={wsId}
             hasIndex={hasIndex}
             onOpen={(item) => void openExplorerSeed(item.id, { label: item.name })}
@@ -1193,7 +1194,7 @@ export function CodeGraphPage() {
             >
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="font-semibold text-foreground">Legend</span>
-                <button type="button" onClick={() => setLegendOpen(false)} className="rounded p-0.5 text-muted-foreground hover:text-foreground" aria-label="Hide legend">
+                <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-19 */ type="button" onClick={() => setLegendOpen(false)} className="rounded p-0.5 text-muted-foreground hover:text-foreground" aria-label="Hide legend">
                   <X className="h-3 w-3" />
                 </button>
               </div>
@@ -1219,7 +1220,7 @@ export function CodeGraphPage() {
               </p>
             </div>
           ) : (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-20 */
               type="button"
               onClick={() => setLegendOpen(true)}
               className="absolute bottom-[128px] right-3 z-10 rounded-md border px-2 py-1 text-[10.5px] shadow-sm"
@@ -1234,17 +1235,17 @@ export function CodeGraphPage() {
             className="absolute right-3 top-3 z-10 flex flex-col items-center gap-0.5 rounded-lg border p-1 shadow-sm"
             style={{ background: 'var(--card)', borderColor: 'var(--border)' }}
           >
-            <Button size="icon-sm" variant="ghost" title="Fit graph to view (F)" onClick={() => engineRef.current?.fitToNodes()} aria-label="Fit to view">
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-21 */ size="icon-sm" variant="ghost" title="Fit graph to view (F)" onClick={() => engineRef.current?.fitToNodes()} aria-label="Fit to view">
               <Maximize2 className="h-3.5 w-3.5" />
             </Button>
-            <Button size="icon-sm" variant="ghost" title="Zoom in" onClick={() => engineRef.current?.zoomBy(1.25)} aria-label="Zoom in">
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-22 */ size="icon-sm" variant="ghost" title="Zoom in" onClick={() => engineRef.current?.zoomBy(1.25)} aria-label="Zoom in">
               <Plus className="h-3.5 w-3.5" />
             </Button>
-            <Button size="icon-sm" variant="ghost" title="Zoom out" onClick={() => engineRef.current?.zoomBy(1 / 1.25)} aria-label="Zoom out">
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-23 */ size="icon-sm" variant="ghost" title="Zoom out" onClick={() => engineRef.current?.zoomBy(1 / 1.25)} aria-label="Zoom out">
               <Minus className="h-3.5 w-3.5" />
             </Button>
             {renderMode === '3d' && (
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-24 */
                 size="icon-sm"
                 variant="ghost"
                 title={reducedMotion ? 'Auto-rotation is disabled by your reduced motion preference' : autoRotate ? 'Stop auto-rotation' : 'Auto-rotate the 3D graph'}
@@ -1258,7 +1259,7 @@ export function CodeGraphPage() {
               </Button>
             )}
             {activeSelectedId && (
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-25 */
                 size="icon-sm"
                 variant="ghost"
                 title="Frame selected node and its direct connections"
@@ -1268,7 +1269,7 @@ export function CodeGraphPage() {
                 <Focus className="h-3.5 w-3.5" />
               </Button>
             )}
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-26 */
               size="icon-sm"
               variant="ghost"
               title={renderMode === '3d' ? 'Reset camera' : 'Reset layout positions'}
@@ -1278,7 +1279,7 @@ export function CodeGraphPage() {
               <RotateCw className="h-3.5 w-3.5" />
             </Button>
             {graph.nodes.size > 0 && (
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-27 */
                 size="sm"
                 variant="ghost"
                 className="h-7 px-2 text-[11px]"
@@ -1304,7 +1305,7 @@ export function CodeGraphPage() {
               <span className="hidden whitespace-nowrap text-[10px] tabular-nums text-muted-foreground sm:inline">
                 {selectedConnectionCounts.incoming} in · {selectedConnectionCounts.outgoing} out
               </span>
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-28 */
                 type="button"
                 onClick={() => engineRef.current?.focusNode?.(activeSelectedId)}
                 className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
@@ -1313,7 +1314,7 @@ export function CodeGraphPage() {
               >
                 <Focus className="h-3.5 w-3.5" />
               </button>
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-29 */
                 type="button"
                 onClick={() => setIsolateConnections((value) => !value)}
                 className={cn('whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-medium transition-colors', isolateConnections ? 'bg-primary text-primary-foreground' : 'bg-secondary text-foreground hover:bg-accent')}
@@ -1408,11 +1409,11 @@ export function CodeGraphPage() {
                 )}
 
                 <div className="mt-4 flex items-center justify-between gap-3">
-                  <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                    <input type="checkbox" checked={autoIndexOnOpen} onChange={(e) => setAutoIndexOnOpen(e.target.checked)} />
+                  <label /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.label-2 */ className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                    <input /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.checkbox */ type="checkbox" checked={autoIndexOnOpen} onChange={(e) => setAutoIndexOnOpen(e.target.checked)} />
                     Auto-build on open
                   </label>
-                  <Button
+                  <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-30 */
                     variant="default"
                     size="sm"
                     className="gap-1.5"
@@ -1429,7 +1430,7 @@ export function CodeGraphPage() {
 
           {/* Partial project completeness warning */}
           {hasIndex && (status?.partialProjects.length ?? 0) > 0 && !status?.running && (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-31 */
               type="button"
               onClick={() => setDrawerOpen(true)}
               className="absolute left-1/2 top-[72px] z-10 flex w-fit max-w-[70%] -translate-x-1/2 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] shadow-sm"
@@ -1444,7 +1445,7 @@ export function CodeGraphPage() {
         {/* Inspector (rendered only when a node is selected) */}
         {(selectedSymbolId || selectedArchNode) && (
           <div className="fixed inset-x-0 bottom-0 z-50 h-[62vh] border-t border-border bg-background shadow-2xl md:static md:z-auto md:block md:h-full md:border-t-0 md:shadow-none">
-            <NodeInspector
+            <NodeInspector /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.nodeinspector */
             workspaceId={wsId}
             selectedSymbolId={viewMode === 'explorer' ? selectedSymbolId : null}
             selectedArchNode={viewMode === 'architecture' ? selectedArchNode : null}
@@ -1504,7 +1505,7 @@ export function CodeGraphPage() {
                 <span className="font-mono text-[11px] text-muted-foreground">commit {status.commitSha.slice(0, 8)} · {status.branch}</span>
               )}
             </div>
-            <Button size="icon-sm" variant="ghost" onClick={() => setDrawerOpen(false)} aria-label="Close drawer">
+            <Button /* @uxid src/Blazorly.Harness.App/src/pages/CodeGraphPage::CodeGraphPage.button-32 */ size="icon-sm" variant="ghost" onClick={() => setDrawerOpen(false)} aria-label="Close drawer">
               <X className="h-4 w-4" />
             </Button>
           </div>

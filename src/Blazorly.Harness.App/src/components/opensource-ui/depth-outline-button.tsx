@@ -28,6 +28,7 @@ const HOVER = 'hover:bg-neutral-50 hover:text-neutral-950 hover:shadow-[var(--de
 const PRESSED = 'active:bg-neutral-100 active:shadow-[var(--depth-btn-pressed)]';
 
 // Opensource UI — DepthOutlineButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/depth-outline-button::DepthOutlineButton
 export const DepthOutlineButton = forwardRef<
   HTMLButtonElement,
   DepthOutlineButtonProps
@@ -37,7 +38,7 @@ export const DepthOutlineButton = forwardRef<
     ref,
   ) => {
     return (
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/depth-outline-button::DepthOutlineButton.button */
         ref={ref}
         type={type}
         disabled={disabled}

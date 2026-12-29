@@ -18,6 +18,7 @@ interface ChatStatusBarProps {
  * Slim transcript footer for live session vitals. Token speed and context occupancy used to live
  * in the session header, where they crowded the title, view switcher, model, and workspace controls.
  */
+// @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar
 export function ChatStatusBar({ snapshot, onRefresh }: ChatStatusBarProps) {
   const navigate = useNavigate();
   const [ctxOpen, setCtxOpen] = useState(false);
@@ -70,9 +71,9 @@ export function ChatStatusBar({ snapshot, onRefresh }: ChatStatusBarProps) {
   return (
     <div className="mx-auto flex w-full max-w-[76ch] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-4 pb-1 pt-0.5">
       {/* Token speed popover (current live/latest speed + session average) */}
-      <Popover open={speedOpen} onOpenChange={setSpeedOpen}>
+      <Popover /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.popover */ open={speedOpen} onOpenChange={setSpeedOpen}>
         <PopoverTrigger asChild>
-          <button type="button" className={triggerClass} title={speedTitle} aria-label={speedTitle}>
+          <button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.button */ type="button" className={triggerClass} title={speedTitle} aria-label={speedTitle}>
             <Zap
               className={cn(
                 'h-3 w-3 shrink-0',
@@ -168,9 +169,9 @@ export function ChatStatusBar({ snapshot, onRefresh }: ChatStatusBarProps) {
 
       {/* Context meter popover with Opensource UI ProgressRingCard */}
       {ctx && (
-        <Popover open={ctxOpen} onOpenChange={setCtxOpen}>
+        <Popover /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.popover-2 */ open={ctxOpen} onOpenChange={setCtxOpen}>
           <PopoverTrigger asChild>
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.button-2 */
               type="button"
               className={triggerClass}
               title={`Context ${ctxPercent}% of ${formatTokens(ctxWindow)} used`}
@@ -232,7 +233,7 @@ export function ChatStatusBar({ snapshot, onRefresh }: ChatStatusBarProps) {
                     Model limit <strong className="font-mono">{formatTokens(modelCtxWindow)}</strong> (setting{' '}
                     <span className="font-mono">{formatTokens(configuredCtxWindow)}</span>)
                   </span>
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.button-3 */
                     type="button"
                     onClick={() => {
                       setCtxOpen(false);
@@ -256,7 +257,7 @@ export function ChatStatusBar({ snapshot, onRefresh }: ChatStatusBarProps) {
                 </div>
               )}
 
-            <DepthOutlineButton
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/chat/ChatStatusBar::ChatStatusBar.depthoutlinebutton */
               size="xs"
               className="w-full"
               disabled={snapshot.running || isCompacting}

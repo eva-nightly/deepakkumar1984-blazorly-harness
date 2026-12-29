@@ -35,6 +35,7 @@ function nearestHoldStep(holdMs: number) {
 }
 
 // Opensource UI — HoldToDeleteButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/hold-to-delete-button::HoldToDeleteButton
 export const HoldToDeleteButton = forwardRef<
   HTMLButtonElement,
   HoldToDeleteButtonProps
@@ -105,7 +106,7 @@ export const HoldToDeleteButton = forwardRef<
     const isDisabled = disabled || done;
 
     return (
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/hold-to-delete-button::HoldToDeleteButton.button */
         ref={ref}
         type="button"
         data-slot="hold-to-delete-button"

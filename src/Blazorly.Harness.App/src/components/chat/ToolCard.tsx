@@ -28,6 +28,7 @@ const FORMAT_OPTIONS = [
   { value: 'raw', label: 'Raw' },
 ] as const;
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/ToolCard::ToolCard
 export function ToolCard({ node }: ToolCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [rawArgs, setRawArgs] = useState(false);
@@ -85,7 +86,7 @@ export function ToolCard({ node }: ToolCardProps) {
             : 'border-neutral-200 bg-white',
       )}
     >
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/chat/ToolCard::ToolCard.button */
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
@@ -156,7 +157,7 @@ export function ToolCard({ node }: ToolCardProps) {
                 <div className="flex items-center gap-1.5">
                   <CopyButton value={prettyArgs} label="Copy" copiedLabel="Copied" size="xs" />
                   {parsedArgs !== null && (
-                    <SegmentedToggleButton
+                    <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/chat/ToolCard::ToolCard.segmentedtogglebutton */
                       size="xs"
                       options={FORMAT_OPTIONS}
                       value={rawArgs ? 'raw' : 'tree'}
@@ -186,7 +187,7 @@ export function ToolCard({ node }: ToolCardProps) {
                 <div className="flex items-center gap-1.5">
                   <CopyButton value={node.resultText} label="Copy" copiedLabel="Copied" size="xs" />
                   {parsedResult !== null && (
-                    <SegmentedToggleButton
+                    <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/chat/ToolCard::ToolCard.segmentedtogglebutton-2 */
                       size="xs"
                       options={FORMAT_OPTIONS}
                       value={rawResult ? 'raw' : 'tree'}

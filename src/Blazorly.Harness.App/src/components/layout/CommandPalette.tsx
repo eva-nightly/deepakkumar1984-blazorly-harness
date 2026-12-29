@@ -37,6 +37,7 @@ interface CommandPaletteProps {
   onOpenEnvironments?: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette
 export function CommandPalette({
   open,
   onOpenChange,
@@ -86,39 +87,39 @@ export function CommandPalette({
     .slice(0, 12);
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
+    <CommandDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanddialog */ open={open} onOpenChange={onOpenChange}>
       <CommandInput placeholder="Search chats, workspaces, or actions…" />
       <CommandList>
         <CommandEmpty>No matching chats or commands.</CommandEmpty>
 
         <CommandGroup heading="Actions">
-          <CommandItem onSelect={() => run(onNewChat)}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem */ onSelect={() => run(onNewChat)}>
             <Plus className="h-4 w-4 text-neutral-400" />
             <span>New chat</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(onAddWorkspace)}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-2 */ onSelect={() => run(onAddWorkspace)}>
             <FolderPlus className="h-4 w-4 text-neutral-400" />
             <span>Add workspace…</span>
           </CommandItem>
           {onOpenEnvironments && (
-            <CommandItem onSelect={() => run(onOpenEnvironments)}>
+            <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-3 */ onSelect={() => run(onOpenEnvironments)}>
               <Globe className="h-4 w-4 text-neutral-400" />
               <span>Switch or connect remote machine…</span>
             </CommandItem>
           )}
-          <CommandItem onSelect={() => run(() => navigate('/settings?tab=remote'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-4 */ onSelect={() => run(() => navigate('/settings?tab=remote'))}>
             <Globe className="h-4 w-4 text-neutral-400" />
             <span>Server, background service &amp; domain setup…</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(() => navigate('/settings?tab=services'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-5 */ onSelect={() => run(() => navigate('/settings?tab=services'))}>
             <Server className="h-4 w-4 text-neutral-400" />
             <span>Manage &amp; update remote services…</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(() => navigate('/settings'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-6 */ onSelect={() => run(() => navigate('/settings'))}>
             <Settings className="h-4 w-4 text-neutral-400" />
             <span>Open settings</span>
           </CommandItem>
-          <CommandItem
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-7 */
             onSelect={() =>
               run(() => {
                 setSidebarOpen(true);
@@ -129,7 +130,7 @@ export function CommandPalette({
             <FolderCode className="h-4 w-4 text-neutral-400" />
             <span>Browse workspace files</span>
           </CommandItem>
-          <CommandItem
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-8 */
             onSelect={() =>
               run(() => {
                 setSidebarOpen(true);
@@ -140,15 +141,15 @@ export function CommandPalette({
             <GitBranch className="h-4 w-4 text-neutral-400" />
             <span>Open source control</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(() => openDockTab('terminal'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-9 */ onSelect={() => run(() => openDockTab('terminal'))}>
             <Terminal className="h-4 w-4 text-neutral-400" />
             <span>Open interactive terminal</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(() => openDockTab('run'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-10 */ onSelect={() => run(() => openDockTab('run'))}>
             <Play className="h-4 w-4 text-neutral-400" />
             <span>Open project Run panel</span>
           </CommandItem>
-          <CommandItem onSelect={() => run(() => navigate('/settings?tab=appearance'))}>
+          <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-11 */ onSelect={() => run(() => navigate('/settings?tab=appearance'))}>
             <Palette className="h-4 w-4 text-neutral-400" />
             <span>Customize theme &amp; accent colors…</span>
           </CommandItem>
@@ -158,7 +159,7 @@ export function CommandPalette({
           {SURFACE_THEMES.map((theme) => {
             const active = theme.id === activeSurface;
             return (
-              <CommandItem
+              <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-12 */
                 key={theme.id}
                 value={`theme appearance color ${theme.label} ${theme.mode} ${theme.description}`}
                 onSelect={() => run(() => setSurface(theme.id))}
@@ -184,7 +185,7 @@ export function CommandPalette({
         {liveSessions.length > 0 && (
           <CommandGroup heading="Recent chats">
             {liveSessions.map((s) => (
-              <CommandItem
+              <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-13 */
                 key={s.id}
                 value={`${s.title} ${s.workspaceName ?? ''} ${s.id}`}
                 onSelect={() => run(() => navigate(`/session/${s.id}`))}
@@ -200,7 +201,7 @@ export function CommandPalette({
         {(wsData?.workspaces.length ?? 0) > 0 && (
           <CommandGroup heading="Workspaces">
             {wsData!.workspaces.map((ws) => (
-              <CommandItem
+              <CommandItem /* @uxid src/Blazorly.Harness.App/src/components/layout/CommandPalette::CommandPalette.commanditem-14 */
                 key={ws.id}
                 value={`workspace ${ws.name} ${ws.root}`}
                 onSelect={() => run(() => onSwitchWorkspace(ws.id))}

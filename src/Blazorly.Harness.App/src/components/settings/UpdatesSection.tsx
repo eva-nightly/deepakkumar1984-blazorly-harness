@@ -10,6 +10,7 @@ import { getDesktopBridge } from '@/lib/desktop';
 import { cn } from '@/lib/utils';
 import { getActiveEnvironmentTarget, useEnvironmentStore } from '@/stores/environments';
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection
 export function UpdatesSection() {
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -170,7 +171,7 @@ export function UpdatesSection() {
               {isReadyToRestart && <Badge variant="success">Ready to restart</Badge>}
             </div>
 
-            <p role="status" className="text-xs text-neutral-500">
+            <p /* @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection.p */ role="status" className="text-xs text-neutral-500">
               {updateStatus?.message ??
                 'Not checked this session. Checks the latest GitHub tag without downloading.'}
             </p>
@@ -178,13 +179,13 @@ export function UpdatesSection() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            <DepthOutlineButton size="sm" disabled={isBusy} onClick={() => void handleCheck()}>
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection.depthoutlinebutton */ size="sm" disabled={isBusy} onClick={() => void handleCheck()}>
               <RefreshCw className={cn('h-3.5 w-3.5', (checking || state === 'checking') && 'animate-spin')} />
               {checking || state === 'checking' ? 'Checking…' : 'Check for updates'}
             </DepthOutlineButton>
 
             {(isAvailable || state === 'updating') && !updateStatus?.updateBlockedReason && (
-              <ThreeDButton size="sm" disabled={isBusy} onClick={() => void handleInstall()}>
+              <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection.threedbutton */ size="sm" disabled={isBusy} onClick={() => void handleInstall()}>
                 {installing || state === 'updating' ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : (
@@ -218,7 +219,7 @@ export function UpdatesSection() {
             </p>
           </div>
           {isReadyToRestart ? (
-            <ThreeDButton
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection.threedbutton-2 */
               size="sm"
               disabled={restarting || Boolean(updateStatus?.restartBlockedReason && !getDesktopBridge())}
               onClick={() => void handleRestart()}
@@ -227,7 +228,7 @@ export function UpdatesSection() {
               {restarting ? 'Restarting…' : 'Restart now'}
             </ThreeDButton>
           ) : (
-            <DepthOutlineButton
+            <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/settings/UpdatesSection::UpdatesSection.depthoutlinebutton-2 */
               size="sm"
               disabled={restarting || Boolean(updateStatus?.restartBlockedReason && !getDesktopBridge())}
               onClick={() => void handleRestart()}

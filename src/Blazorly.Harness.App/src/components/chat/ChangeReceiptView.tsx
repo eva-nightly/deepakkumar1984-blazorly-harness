@@ -38,6 +38,7 @@ function linesOf(values: string[]) {
   return values.map((v) => v.trim()).filter(Boolean);
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView
 export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps) {
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
@@ -149,7 +150,7 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
       <div className="mx-auto max-w-xl p-6 text-sm text-neutral-600">
         <p className="font-medium text-neutral-900">Could not load the change receipt.</p>
         <p className="mt-1">{error instanceof Error ? error.message : 'Unknown error'}</p>
-        <Button className="mt-4" size="sm" variant="outline" onClick={() => void refetch()}>
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button */ className="mt-4" size="sm" variant="outline" onClick={() => void refetch()}>
           <RotateCcw className="h-3.5 w-3.5" /> Retry
         </Button>
       </div>
@@ -182,10 +183,10 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <Button size="sm" variant="outline" disabled={copying} onClick={() => void handleCopy()}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button-2 */ size="sm" variant="outline" disabled={copying} onClick={() => void handleCopy()}>
                 <ClipboardCopy className="h-3.5 w-3.5" /> {copying ? 'Copying…' : 'Copy PR comment'}
               </Button>
-              <Button size="sm" variant="outline" disabled={verifying || running} onClick={() => void handleVerify()}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button-3 */ size="sm" variant="outline" disabled={verifying || running} onClick={() => void handleVerify()}>
                 <FlaskConical className={cn('h-3.5 w-3.5', verifying && 'animate-pulse')} />
                 {verifying ? 'Verifying in clean worktree…' : 'Verify clean'}
               </Button>
@@ -204,7 +205,7 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
               </p>
             </div>
             {!editing && (
-              <Button size="xs" variant="ghost" onClick={startEditing}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button-4 */ size="xs" variant="ghost" onClick={startEditing}>
                 <Pencil className="h-3.5 w-3.5" /> Edit criteria
               </Button>
             )}
@@ -212,9 +213,9 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
 
           {editing ? (
             <div className="mt-4 space-y-3">
-              <label className="block text-xs font-medium text-neutral-700">
+              <label /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.label */ className="block text-xs font-medium text-neutral-700">
                 Criteria — one per line
-                <textarea
+                <textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.textarea */
                   value={criteriaText}
                   onChange={(e) => setCriteriaText(e.target.value)}
                   rows={Math.min(10, Math.max(3, criteriaText.split('\n').length))}
@@ -222,18 +223,18 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
                 />
               </label>
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block text-xs font-medium text-neutral-700">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.label-2 */ className="block text-xs font-medium text-neutral-700">
                   Assumptions — optional, one per line
-                  <textarea
+                  <textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.textarea-2 */
                     value={assumptionsText}
                     onChange={(e) => setAssumptionsText(e.target.value)}
                     rows={2}
                     className="mt-1.5 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm font-normal text-neutral-900 outline-none focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
                   />
                 </label>
-                <label className="block text-xs font-medium text-neutral-700">
+                <label /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.label-3 */ className="block text-xs font-medium text-neutral-700">
                   Non-goals — optional, one per line
-                  <textarea
+                  <textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.textarea-3 */
                     value={nonGoalsText}
                     onChange={(e) => setNonGoalsText(e.target.value)}
                     rows={2}
@@ -242,10 +243,10 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
                 </label>
               </div>
               <div className="flex gap-2">
-                <Button size="sm" disabled={saving} onClick={() => void handleSaveContract()}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button-5 */ data-eval-moment="evm-1wz8eviso37" size="sm" disabled={saving} onClick={() => void handleSaveContract()}>
                   {saving ? 'Saving…' : 'Save contract'}
                 </Button>
-                <Button size="sm" variant="ghost" onClick={() => setEditing(false)}>
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.button-6 */ size="sm" variant="ghost" onClick={() => setEditing(false)}>
                   Cancel
                 </Button>
               </div>
@@ -322,8 +323,8 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
             {clean.error && <p className="mt-2 text-xs text-rose-700">{clean.error}</p>}
             <div className="mt-3 space-y-2">
               {clean.results.map((result, index) => (
-                <details key={`${result.command}-${index}`} className="rounded-lg border border-neutral-200 bg-white p-2.5" open={!result.passed}>
-                  <summary className="flex cursor-pointer items-center gap-2 text-xs">
+                <details /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.details */ key={`${result.command}-${index}`} className="rounded-lg border border-neutral-200 bg-white p-2.5" open={!result.passed}>
+                  <summary /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::ChangeReceiptView.summary */ className="flex cursor-pointer items-center gap-2 text-xs">
                     {result.passed ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> : <XCircle className="h-3.5 w-3.5 text-rose-600" />}
                     <code className="min-w-0 truncate font-mono text-[0.6875rem] text-neutral-800">{result.command}</code>
                     <span className="ml-auto shrink-0 text-neutral-500">exit {result.exitCode ?? '—'}</span>
@@ -364,6 +365,7 @@ export function ChangeReceiptView({ sessionId, running }: ChangeReceiptViewProps
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::EvidenceGroup
 function EvidenceGroup({
   title,
   items,
@@ -377,16 +379,16 @@ function EvidenceGroup({
 }) {
   if (items.length === 0 && !empty) return null;
   return (
-    <details open={defaultOpen} className="group">
-      <summary className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-neutral-700">
+    <details /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::EvidenceGroup.details */ open={defaultOpen} className="group">
+      <summary /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::EvidenceGroup.summary */ className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-neutral-700">
         <span>{title}</span>
         <span className="rounded-full bg-neutral-100 px-1.5 py-0.5 font-mono text-[0.625rem] font-normal text-neutral-500">{items.length}</span>
       </summary>
       <div className="mt-2 space-y-2">
         {items.length === 0 && <p className="text-xs text-neutral-500">{empty}</p>}
         {items.map((evidence) => (
-          <details key={evidence.seq} className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-3">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1">
+          <details /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::EvidenceGroup.details-2 */ key={evidence.seq} className="rounded-xl border border-neutral-200 bg-neutral-50/50 p-3">
+            <summary /* @uxid src/Blazorly.Harness.App/src/components/chat/ChangeReceiptView::EvidenceGroup.summary-2 */ className="flex cursor-pointer list-none flex-wrap items-center gap-x-2 gap-y-1">
               <span className="font-mono text-[0.6875rem] text-neutral-500">#{evidence.seq}</span>
               {evidence.passed
                 ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />

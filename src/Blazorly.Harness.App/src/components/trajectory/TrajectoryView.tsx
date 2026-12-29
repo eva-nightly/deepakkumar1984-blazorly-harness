@@ -31,6 +31,7 @@ interface TrajectoryViewProps {
   running: boolean;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView
 export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
   const [mode, setMode] = useState<'structured' | 'raw'>('structured');
   const [page, setPage] = useState(0);
@@ -101,7 +102,7 @@ export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 bg-neutral-50 px-4 py-2">
         <div className="flex items-center gap-2.5">
-          <SegmentedToggleButton
+          <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView.segmentedtogglebutton */
             aria-label="Trajectory mode"
             size="xs"
             options={[
@@ -118,7 +119,7 @@ export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
         </div>
 
         <div className="flex items-center gap-2">
-          <SearchInput
+          <SearchInput /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView.searchinput */
             compact
             containerClassName="w-52"
             value={filter}
@@ -127,7 +128,7 @@ export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
             placeholder="Filter events…"
             label="Filter trajectory events"
           />
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView.button */
             size="icon-sm"
             variant="ghost"
             aria-label="Refresh trajectory"
@@ -208,11 +209,11 @@ export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
                     Page {raw.page + 1} of {raw.totalPages}
                   </span>
                   <div className="flex items-center gap-1">
-                    <Button size="xs" variant="outline" disabled={page <= 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView.button-2 */ size="xs" variant="outline" disabled={page <= 0} onClick={() => setPage((p) => Math.max(0, p - 1))}>
                       <ChevronLeft className="h-3.5 w-3.5" />
                       Prev
                     </Button>
-                    <Button
+                    <Button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TrajectoryView.button-3 */
                       size="xs"
                       variant="outline"
                       disabled={page + 1 >= raw.totalPages}
@@ -232,6 +233,7 @@ export function TrajectoryView({ sessionId, running }: TrajectoryViewProps) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TurnBlock
 function TurnBlock({ turn }: { turn: TrajectoryTurnRow }) {
   const [open, setOpen] = useState(true);
   const isError = turn.status === 'error';
@@ -239,7 +241,7 @@ function TurnBlock({ turn }: { turn: TrajectoryTurnRow }) {
 
   return (
     <section className="overflow-hidden rounded-xl border border-border bg-card">
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::TurnBlock.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -285,6 +287,7 @@ function TurnBlock({ turn }: { turn: TrajectoryTurnRow }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::StructuredRowView
 function StructuredRowView({ row }: { row: TrajectoryRow }) {
   const [expanded, setExpanded] = useState(false);
   const hasInspectable = Boolean(row.argsJson || row.resultText);
@@ -302,7 +305,7 @@ function StructuredRowView({ row }: { row: TrajectoryRow }) {
 
   return (
     <div>
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::StructuredRowView.button */
         type="button"
         disabled={!hasInspectable}
         onClick={() => hasInspectable && setExpanded((v) => !v)}
@@ -372,6 +375,7 @@ function StructuredRowView({ row }: { row: TrajectoryRow }) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::RawRowItem
 function RawRowItem({ row }: { row: RawTrajectoryRow }) {
   const [expanded, setExpanded] = useState(false);
 
@@ -386,7 +390,7 @@ function RawRowItem({ row }: { row: RawTrajectoryRow }) {
         </Badge>
       </td>
       <td className="px-3 py-2">
-        <button
+        <button /* @uxid src/Blazorly.Harness.App/src/components/trajectory/TrajectoryView::RawRowItem.button */
           type="button"
           onClick={() => setExpanded((v) => !v)}
           className="block w-full text-left font-mono text-[0.6875rem] text-foreground cursor-pointer"

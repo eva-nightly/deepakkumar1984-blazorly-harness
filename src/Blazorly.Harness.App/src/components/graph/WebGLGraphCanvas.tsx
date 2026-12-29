@@ -15,6 +15,7 @@ interface Props {
   onNodeMove: (id: string, x: number, y: number) => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/graph/WebGLGraphCanvas::WebGLGraphCanvas
 export function WebGLGraphCanvas({
   nodes,
   edges,
@@ -84,7 +85,7 @@ export function WebGLGraphCanvas({
   const hoveredNode = hover ? nodesById.get(hover.id) : null;
 
   return (
-    <div
+    <div /* @uxid src/Blazorly.Harness.App/src/components/graph/WebGLGraphCanvas::WebGLGraphCanvas.div */
       className="relative h-full w-full overflow-hidden"
       style={{
         backgroundColor: 'var(--code-bg)',

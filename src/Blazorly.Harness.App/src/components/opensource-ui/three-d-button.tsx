@@ -59,6 +59,7 @@ const VARIANT: Record<ThreeDButtonVariant, string> = {
 };
 
 // Opensource UI — ThreeDButton
+// @uxid src/Blazorly.Harness.App/src/components/opensource-ui/three-d-button::ThreeDButton
 export const ThreeDButton = forwardRef<HTMLButtonElement, ThreeDButtonProps>(
   (
     {
@@ -73,7 +74,7 @@ export const ThreeDButton = forwardRef<HTMLButtonElement, ThreeDButtonProps>(
     ref,
   ) => {
     return (
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/opensource-ui/three-d-button::ThreeDButton.button */
         ref={ref}
         type={type}
         disabled={disabled}

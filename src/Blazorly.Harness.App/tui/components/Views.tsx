@@ -5,6 +5,7 @@ import {formatTimeOfDay, shortId} from '../lib/format';
 import {ProgressBar} from './RightRail';
 import {ScrollView} from './ScrollView';
 
+// @uxid src/Blazorly.Harness.App/tui/components/Views::TasksView
 export function TasksView({snapshot, isActive}: {snapshot: SessionSnapshot; isActive: boolean}) {
   const todos = snapshot.todos;
   const completed = todos.filter(todo => todo.status === 'completed').length;
@@ -35,6 +36,7 @@ export function TasksView({snapshot, isActive}: {snapshot: SessionSnapshot; isAc
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Views::TaskSection
 function TaskSection({title, items}: {title: string; items: TodoItem[]}) {
   if (items.length === 0) return null;
   return (
@@ -53,6 +55,7 @@ function TaskSection({title, items}: {title: string; items: TodoItem[]}) {
   );
 }
 
+// @uxid src/Blazorly.Harness.App/tui/components/Views::AgentsView
 export function AgentsView({
   snapshot,
   selectedIndex,

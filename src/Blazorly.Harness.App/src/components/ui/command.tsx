@@ -4,6 +4,7 @@ import { Command as CommandIcon, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from './dialog';
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::Command
 export const Command = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive>
@@ -19,6 +20,7 @@ export const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandDialog
 export function CommandDialog({
   open,
   onOpenChange,
@@ -29,7 +31,7 @@ export function CommandDialog({
   children: React.ReactNode;
 }) {
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog /* @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandDialog.dialog */ open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="max-w-xl overflow-hidden rounded-2xl border-neutral-200 bg-popover/95 p-0 shadow-xl shadow-black/20 backdrop-blur-md"
         hideClose
@@ -44,6 +46,7 @@ export function CommandDialog({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandInput
 export const CommandInput = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Input>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
@@ -65,6 +68,7 @@ export const CommandInput = React.forwardRef<
 ));
 CommandInput.displayName = CommandPrimitive.Input.displayName;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandList
 export const CommandList = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.List>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
@@ -77,6 +81,7 @@ export const CommandList = React.forwardRef<
 ));
 CommandList.displayName = CommandPrimitive.List.displayName;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandEmpty
 export const CommandEmpty = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Empty>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
@@ -85,6 +90,7 @@ export const CommandEmpty = React.forwardRef<
 ));
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandGroup
 export const CommandGroup = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Group>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
@@ -93,6 +99,7 @@ export const CommandGroup = React.forwardRef<
 ));
 CommandGroup.displayName = CommandPrimitive.Group.displayName;
 
+// @uxid src/Blazorly.Harness.App/src/components/ui/command::CommandItem
 export const CommandItem = React.forwardRef<
   React.ComponentRef<typeof CommandPrimitive.Item>,
   React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>

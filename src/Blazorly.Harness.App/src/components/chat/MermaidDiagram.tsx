@@ -40,6 +40,7 @@ function cleanupMermaidTempNodes(renderId: string) {
   document.getElementById(`d${renderId}`)?.remove();
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/MermaidDiagram::MermaidDiagram
 export function MermaidDiagram({ code, settled = true }: MermaidDiagramProps) {
   const safeId = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const surface = useAppearanceStore((s) => s.surface);
@@ -139,7 +140,7 @@ export function MermaidDiagram({ code, settled = true }: MermaidDiagramProps) {
         <div className="flex shrink-0 items-center gap-1.5">
           <CopyButton value={code} label="Copy" copiedLabel="Copied" size="xs" />
           {canToggleDiagram && (
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/chat/MermaidDiagram::MermaidDiagram.button */
               type="button"
               onClick={() => setShowSource((v) => !v)}
               className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-neutral-200 bg-white px-2 py-0.5 text-[0.6875rem] font-medium text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-900"

@@ -27,6 +27,7 @@ interface InteractionPanelProps {
   onAnswered: () => void;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::InteractionPanel
 export function InteractionPanel({ interactions, onAnswered }: InteractionPanelProps) {
   if (interactions.length === 0) return null;
 
@@ -34,15 +35,16 @@ export function InteractionPanel({ interactions, onAnswered }: InteractionPanelP
     <div className="mx-auto mb-3 w-full max-w-[76ch] shrink-0 space-y-2.5 px-4">
       {interactions.map((interaction) =>
         interaction.kind === 'approval' ? (
-          <ApprovalCard key={interaction.id} interaction={interaction} onAnswered={onAnswered} />
+          <ApprovalCard /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::InteractionPanel.approvalcard */ key={interaction.id} interaction={interaction} onAnswered={onAnswered} />
         ) : (
-          <QuestionCard key={interaction.id} interaction={interaction} onAnswered={onAnswered} />
+          <QuestionCard /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::InteractionPanel.questioncard */ key={interaction.id} interaction={interaction} onAnswered={onAnswered} />
         ),
       )}
     </div>
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::ApprovalCard
 function ApprovalCard({ interaction, onAnswered }: { interaction: PendingInteraction; onAnswered: () => void }) {
   const [busy, setBusy] = useState(false);
 
@@ -70,13 +72,13 @@ function ApprovalCard({ interaction, onAnswered }: { interaction: PendingInterac
         <div className="space-y-2.5">
           {interaction.reason && <p className="text-sm text-neutral-600">{interaction.reason}</p>}
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <ThreeDButton size="xs" variant="solid" disabled={busy} onClick={() => void respond('allowed')}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::ApprovalCard.threedbutton */ size="xs" variant="solid" disabled={busy} onClick={() => void respond('allowed')}>
               Allow once
             </ThreeDButton>
-            <ThreeDButton size="xs" variant="danger" disabled={busy} onClick={() => void respond('rejected')}>
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::ApprovalCard.threedbutton-2 */ size="xs" variant="danger" disabled={busy} onClick={() => void respond('rejected')}>
               Reject
             </ThreeDButton>
-            <Button size="xs" variant="ghost" disabled={busy} onClick={() => void respond('cancelled')}>
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::ApprovalCard.button */ size="xs" variant="ghost" disabled={busy} onClick={() => void respond('cancelled')}>
               Cancel
             </Button>
           </div>
@@ -86,6 +88,7 @@ function ApprovalCard({ interaction, onAnswered }: { interaction: PendingInterac
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard
 function QuestionCard({ interaction, onAnswered }: { interaction: PendingInteraction; onAnswered: () => void }) {
   const questions = interaction.questions ?? [];
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
@@ -242,7 +245,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
       </div>
 
       {isMultiQuestion && (
-        <div
+        <div /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.div */
           role="progressbar"
           aria-label="Question progress"
           aria-valuemin={1}
@@ -260,7 +263,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
       {interaction.document && (
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200/70 bg-neutral-50/60 px-4 py-2">
           <p className="min-w-0 flex-1 truncate text-xs text-neutral-600">{interaction.document.preview}</p>
-          <DepthOutlineButton size="xs" onClick={() => setPlanOpen(true)}>
+          <DepthOutlineButton /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.depthoutlinebutton */ size="xs" onClick={() => setPlanOpen(true)}>
             <BookOpen className="h-3.5 w-3.5" />
             Read document
           </DepthOutlineButton>
@@ -285,7 +288,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
           </div>
 
           {current.options && current.options.length > 0 ? (
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.div-2 */
               role="group"
               aria-labelledby={questionLabelId}
               className="space-y-1"
@@ -293,7 +296,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
               {current.options.map((opt) => {
                 const selected = currentPicked.includes(opt.label);
                 return (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button */
                     key={opt.label}
                     type="button"
                     aria-pressed={selected}
@@ -327,7 +330,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
                   </button>
                 );
               })}
-              <button
+              <button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-2 */
                 type="button"
                 aria-pressed={currentOtherPicked}
                 onClick={() => toggleOther(current)}
@@ -357,7 +360,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
                 </span>
               </button>
               {currentOtherPicked && (
-                <Textarea
+                <Textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.textarea */
                   ref={ownAnswerRef}
                   autoFocus
                   rows={2}
@@ -370,7 +373,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
               )}
             </div>
           ) : (
-            <Textarea
+            <Textarea /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.textarea-2 */
               rows={2}
               value={currentPicked[0] ?? ''}
               onChange={(e) => setFreeText(current.id, e.target.value)}
@@ -388,7 +391,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
 
       {/* Footer stays fixed while the body scrolls; wizard navigation knows the last step. */}
       <div className="flex shrink-0 items-center justify-between gap-2 border-t border-neutral-200/70 bg-neutral-50/50 px-4 py-2.5">
-        <Button
+        <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-3 */
           size="sm"
           variant="ghost"
           disabled={busy}
@@ -399,7 +402,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
         </Button>
         <div className="flex items-center gap-1.5">
           {isMultiQuestion && safeStep > 0 && (
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-4 */
               size="sm"
               variant="ghost"
               disabled={busy}
@@ -411,7 +414,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
             </Button>
           )}
           {isMultiQuestion && !isLastStep ? (
-            <ThreeDButton
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.threedbutton */
               size="sm"
               disabled={busy}
               onClick={() => setStep((s) => Math.min(questions.length - 1, Math.max(s, safeStep) + 1))}
@@ -420,7 +423,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
               <ArrowRight className="h-3.5 w-3.5" />
             </ThreeDButton>
           ) : (
-            <ThreeDButton
+            <ThreeDButton /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.threedbutton-2 */ data-eval-moment="evm-0zcvgqxu1cv"
               size="sm"
               disabled={busy || answeredCount === 0}
               onClick={() => void submitPayload()}
@@ -432,7 +435,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
       </div>
 
       {interaction.document && (
-        <Dialog open={planOpen} onOpenChange={setPlanOpen}>
+        <Dialog /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.dialog */ open={planOpen} onOpenChange={setPlanOpen}>
           <DialogContent className="flex h-[84vh] max-w-4xl flex-col gap-0 overflow-hidden p-0">
             <DialogHeader className="border-b border-border px-5 py-4">
               <DialogTitle>{interaction.document.title}</DialogTitle>
@@ -448,7 +451,7 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
                   <p className="mb-2 px-2 text-xs font-medium text-muted-foreground">Outline</p>
                   <div className="space-y-0.5">
                     {interaction.document.outline.map((item, idx) => (
-                      <button
+                      <button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-5 */
                         key={`${item.text}-${idx}`}
                         type="button"
                         onClick={() => scrollToHeading(item.text)}
@@ -468,11 +471,11 @@ function QuestionCard({ interaction, onAnswered }: { interaction: PendingInterac
             </div>
 
             <DialogFooter className="border-t border-border bg-sidebar/40 px-5 py-3">
-              <Button variant="outline" onClick={() => setPlanOpen(false)}>
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-6 */ variant="outline" onClick={() => setPlanOpen(false)}>
                 Close
               </Button>
               {singleDocQuestion?.options?.map((opt, idx) => (
-                <Button
+                <Button /* @uxid src/Blazorly.Harness.App/src/components/chat/InteractionPanel::QuestionCard.button-7 */ data-eval-moment="evm-0zcvgqxu1cv"
                   key={opt.label}
                   variant={idx === 0 ? 'default' : 'secondary'}
                   disabled={busy}

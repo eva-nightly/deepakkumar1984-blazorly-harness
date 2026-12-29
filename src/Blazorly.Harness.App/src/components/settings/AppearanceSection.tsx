@@ -27,6 +27,7 @@ import {
 const LIGHT_SURFACES = SURFACE_THEMES.filter((t) => t.mode === 'light');
 const DARK_SURFACES = SURFACE_THEMES.filter((t) => t.mode === 'dark');
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::SurfaceThemeCard
 function SurfaceThemeCard({
   preset,
   active,
@@ -43,7 +44,7 @@ function SurfaceThemeCard({
   const { canvas, sidebar, card, border, ink } = preset.preview;
 
   return (
-    <button
+    <button /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::SurfaceThemeCard.button */
       type="button"
       role="radio"
       aria-checked={active}
@@ -127,6 +128,7 @@ function SurfaceThemeCard({
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection
 export function AppearanceSection() {
   const surface = useAppearanceStore((s) => s.surface);
   const accent = useAppearanceStore((s) => s.accent);
@@ -169,7 +171,7 @@ export function AppearanceSection() {
             />
             {activeSurface.label} · {activeAccent.label}
           </Badge>
-          <Button
+          <Button /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.button */
             size="xs"
             variant="ghost"
             onClick={() => {
@@ -209,13 +211,13 @@ export function AppearanceSection() {
                   <Sun className="h-3 w-3" />
                   <span>Light</span>
                 </div>
-                <div
+                <div /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.div */
                   role="radiogroup"
                   aria-label="Light surface themes"
                   className="grid grid-cols-2 gap-2 md:grid-cols-4"
                 >
                   {LIGHT_SURFACES.map((preset) => (
-                    <SurfaceThemeCard
+                    <SurfaceThemeCard /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.surfacethemecard */
                       key={preset.id}
                       preset={preset}
                       active={surface === preset.id}
@@ -231,13 +233,13 @@ export function AppearanceSection() {
                   <Moon className="h-3 w-3" />
                   <span>Dark</span>
                 </div>
-                <div
+                <div /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.div-2 */
                   role="radiogroup"
                   aria-label="Dark surface themes"
                   className="grid grid-cols-2 gap-2 md:grid-cols-4"
                 >
                   {DARK_SURFACES.map((preset) => (
-                    <SurfaceThemeCard
+                    <SurfaceThemeCard /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.surfacethemecard-2 */
                       key={preset.id}
                       preset={preset}
                       active={surface === preset.id}
@@ -264,7 +266,7 @@ export function AppearanceSection() {
               </Badge>
             </div>
 
-            <div
+            <div /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.div-3 */
               role="radiogroup"
               aria-label="Accent color"
               className="grid grid-cols-2 gap-2 sm:grid-cols-5"
@@ -273,7 +275,7 @@ export function AppearanceSection() {
                 const selected = accent === preset.id;
                 const swatch = dark ? preset.swatchDark : preset.swatchLight;
                 return (
-                  <button
+                  <button /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.button-2 */
                     key={preset.id}
                     type="button"
                     role="radio"
@@ -317,7 +319,7 @@ export function AppearanceSection() {
                   Scales root typography across chat, editor, and settings.
                 </p>
               </div>
-              <SegmentedToggleButton
+              <SegmentedToggleButton /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.segmentedtogglebutton */
                 aria-label="Text scale"
                 size="sm"
                 fullWidth
@@ -332,7 +334,7 @@ export function AppearanceSection() {
             </section>
 
             <section className="flex items-center rounded-2xl border border-neutral-200 bg-white p-4">
-              <SwitchFieldInput
+              <SwitchFieldInput /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.switchfieldinput */
                 label="Reduce motion"
                 hint="Disable animations, transitions, and smooth scroll."
                 checked={reducedMotion}
@@ -375,7 +377,7 @@ export function AppearanceSection() {
                   <Sparkles className="h-3 w-3 text-primary-text" />
                   Auto-verify diffs
                 </span>
-                <Switch
+                <Switch /* @uxid src/Blazorly.Harness.App/src/components/settings/AppearanceSection::AppearanceSection.switch */
                   aria-label="Preview toggle"
                   checked={previewSwitchOn}
                   onCheckedChange={setPreviewSwitchOn}

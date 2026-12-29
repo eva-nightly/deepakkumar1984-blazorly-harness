@@ -8,6 +8,7 @@ interface JsonTreeProps {
   autoExpandDepth?: number;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/JsonTree::JsonTree
 export function JsonTree({ value, name, depth = 0, autoExpandDepth = 2 }: JsonTreeProps) {
   const isObject = value !== null && typeof value === 'object';
   const isArray = Array.isArray(value);
@@ -30,7 +31,7 @@ export function JsonTree({ value, name, depth = 0, autoExpandDepth = 2 }: JsonTr
 
   return (
     <div>
-      <button
+      <button /* @uxid src/Blazorly.Harness.App/src/components/chat/JsonTree::JsonTree.button */
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -63,6 +64,7 @@ export function JsonTree({ value, name, depth = 0, autoExpandDepth = 2 }: JsonTr
   );
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/chat/JsonTree::PrimitiveValue
 function PrimitiveValue({ value }: { value: unknown }) {
   if (value === null) return <span className="text-muted-foreground">null</span>;
   if (typeof value === 'boolean') return <span className="text-[var(--hl-keyword)]">{String(value)}</span>;

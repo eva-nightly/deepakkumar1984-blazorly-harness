@@ -21,6 +21,7 @@ export interface AppShellContext {
   createNewChat: (workspaceId?: string) => Promise<void>;
 }
 
+// @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell
 export function AppShell() {
   const { sessionId } = useParams<{ sessionId?: string }>();
   const navigate = useNavigate();
@@ -124,7 +125,7 @@ export function AppShell() {
       {/* Desktop sidebar */}
       {sidebarOpen && (
         <div className="hidden h-full w-[17rem] shrink-0 md:block">
-          <Sidebar
+          <Sidebar /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.sidebar */
             activeSessionId={sessionId}
             connectionState={connectionState}
             onNewChat={() => void createNewChat()}
@@ -140,12 +141,12 @@ export function AppShell() {
       {/* Mobile slide-over drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 flex md:hidden">
-          <div
+          <div /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.div */
             className="fixed inset-0 bg-black/35 backdrop-blur-[2px] dark:bg-black/60"
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="relative z-10 h-full w-[18rem] max-w-[85vw] shadow-[var(--shadow-lg)]">
-            <Sidebar
+            <Sidebar /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.sidebar-2 */
               activeSessionId={sessionId}
               connectionState={connectionState}
               onNewChat={() => void createNewChat()}
@@ -165,7 +166,7 @@ export function AppShell() {
               onCollapse={() => setMobileMenuOpen(false)}
               onNavigateMobile={() => setMobileMenuOpen(false)}
             />
-            <button
+            <button /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.button */
               type="button"
               aria-label="Close navigation menu"
               onClick={() => setMobileMenuOpen(false)}
@@ -182,7 +183,7 @@ export function AppShell() {
         <div className="flex items-center">
           {!sidebarOpen && (
             <div className="hidden h-9 items-center gap-1 border-b border-r border-neutral-200 bg-neutral-50 px-1.5 md:flex">
-              <Button
+              <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.button-2 */
                 size="icon-sm"
                 variant="ghost"
                 onClick={() => setSidebarOpen(true)}
@@ -192,7 +193,7 @@ export function AppShell() {
                 <PanelLeftOpen className="h-4 w-4 text-neutral-500" />
               </Button>
               {(hasUpdate || isUpdating) && (
-                <button
+                <button /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.button-3 */
                   type="button"
                   onClick={() => navigate('/settings?tab=updates')}
                   title={
@@ -230,7 +231,7 @@ export function AppShell() {
             </div>
           )}
           <div className="flex h-9 items-center border-b border-r border-neutral-200 bg-neutral-50 px-1.5 md:hidden">
-            <Button
+            <Button /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.button-4 */
               size="icon-sm"
               variant="ghost"
               onClick={() => setMobileMenuOpen(true)}
@@ -249,7 +250,7 @@ export function AppShell() {
             </Button>
           </div>
           <div className="min-w-0 flex-1">
-            <WorkspaceTabs onNewChat={() => void createNewChat()} />
+            <WorkspaceTabs /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.workspacetabs */ onNewChat={() => void createNewChat()} />
           </div>
         </div>
 
@@ -265,13 +266,13 @@ export function AppShell() {
         </main>
       </div>
 
-      <AddWorkspaceDialog
+      <AddWorkspaceDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.addworkspacedialog */
         open={addWorkspaceOpen}
         onOpenChange={setAddWorkspaceOpen}
         onAdded={(ws, startChat) => void handleWorkspaceAdded(ws, startChat)}
       />
 
-      <CommandPalette
+      <CommandPalette /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.commandpalette */
         open={paletteOpen}
         onOpenChange={setPaletteOpen}
         onNewChat={() => void createNewChat()}
@@ -280,7 +281,7 @@ export function AppShell() {
         onOpenEnvironments={() => setEnvDialogOpen(true)}
       />
 
-      <EnvironmentSwitcherDialog open={envDialogOpen} onOpenChange={setEnvDialogOpen} />
+      <EnvironmentSwitcherDialog /* @uxid src/Blazorly.Harness.App/src/components/layout/AppShell::AppShell.environmentswitcherdialog */ open={envDialogOpen} onOpenChange={setEnvDialogOpen} />
     </div>
   );
 }
